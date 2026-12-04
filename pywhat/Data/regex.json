@@ -1,5 +1,74 @@
 [
    {
+    "Name": "GCP Service Account Private Key",
+    "Regex": "^(-----BEGIN RSA PRIVATE KEY-----|-----BEGIN PRIVATE KEY-----)$",
+    "plural_name": false,
+    "Description": "Google Cloud Platform Service Account private key block used for authenticating GCP API calls.",
+    "Rarity": 1.0,
+    "URL": "https://cloud.google.com/iam/docs/creating-managing-service-account-keys",
+    "Tags": [
+        "Cloud",
+        "Credentials",
+        "Bug Bounty",
+        "GCP",
+        "API Keys"
+    ],
+    "Examples": {
+        "Valid": [
+            "-----BEGIN RSA PRIVATE KEY-----"
+        ],
+        "Invalid": [
+            "-----HELLO WORLD-----"
+        ]
+    }
+  },
+  {
+    "Name": "Azure Shared Access Signature (SAS) Token",
+    "Regex": "^(sv=[0-9]{4}-[0-9]{2}-[0-9]{2}&s[a-z]=.+&sp=[a-z]+&se=.+&st=.+&spr=https&sig=[A-Za-z0-9%+/=]+)$",
+    "plural_name": false,
+    "Description": "Azure SAS token granting time-limited delegated access to Azure Storage resources such as blobs, queues, and tables.",
+    "Rarity": 1.0,
+    "URL": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+    "Tags": [
+        "Cloud",
+        "Credentials",
+        "Bug Bounty",
+        "Azure",
+        "API Keys"
+    ],
+    "Examples": {
+        "Valid": [
+            "sv=2022-11-02&ss=b&srt=c&sp=rwdlaciytfx&se=2024-01-01T00:00:00Z&st=2023-01-01T00:00:00Z&spr=https&sig=abc123%2Fxyz%3D"
+        ],
+        "Invalid": [
+            "sv=not-a-date&sig=bad"
+        ]
+    }
+  },
+  {
+    "Name": "AWS Session Token (STS Temporary Credential)",
+    "Regex": "^(AQoD|AQoX|AQoE|AROU|ASIA)[A-Z0-9]{16,}$",
+    "plural_name": false,
+    "Description": "Temporary AWS Security Token Service (STS) session token issued alongside short-lived IAM access key credentials for cross-account or federated access.",
+    "Rarity": 1.0,
+    "URL": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
+    "Tags": [
+        "Cloud",
+        "Credentials",
+        "Bug Bounty",
+        "AWS",
+        "API Keys"
+    ],
+    "Examples": {
+        "Valid": [
+            "AQoXDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCD"
+        ],
+        "Invalid": [
+            "BXYZ1234567890"
+        ]
+    }
+  },
+   {
       "Name": "PGP Public Key",
       "Regex": "^(?:-----BEGIN PGP PUBLIC KEY BLOCK-----\\n?(?:(?:(?:Version|Comment|MessageID|Hash|Charset):.*)\\n?)*[a-zA-Z0-9\\/\\.\\n\\:\\+\\=]+-----END PGP PUBLIC KEY BLOCK-----)$",
       "plural_name": false,
