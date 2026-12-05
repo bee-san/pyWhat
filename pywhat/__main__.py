@@ -14,9 +14,6 @@ if __name__ == "__main__":
         )
         sys.exit(1)
 
-    from pywhat import what
+    from pywhat import cli
 
-    if len(sys.argv) == 1:
-        what.main(["--help"])
-
-    what.main()
+    cli.main(sys.argv[1:] or ["--help"], prog_name="python -m pywhat")

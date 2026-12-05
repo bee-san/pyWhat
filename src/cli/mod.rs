@@ -1,6 +1,6 @@
 //! The `what` and `pywhat` commands, with the options, the output and the exit codes of
 //! the Python package's CLI (`pywhat/what.py`): `pywhat::cli::main` is what both binaries
-//! run, and what the Python package's commands call.
+//! run, and `pywhat::cli::main_python` is what the Python package's commands call.
 //!
 //! ```no_run
 //! // src/bin/what.rs
@@ -42,6 +42,32 @@ where
     I: IntoIterator<Item = T>,
     T: Into<OsString>,
 {
+    main_with(args, false)
+}
+
+/// [`main`] for the `pywhat` and `what` commands of the Python package, which runs
+/// `--interactive` in Python: `None` where the command asks for it and its options are
+/// valid, so that the package runs its click CLI instead. Nothing has been printed or read
+/// from stdin then. Otherwise the exit code, as `main` returns it.
+pub fn main_python<I, T>(args: I) -> Option<i32>
+where
+    I: IntoIterator<Item = T>,
+    T: Into<OsString>,
+{
+    match main_with(args, true) {
+        PYTHON_INTERACTIVE => None,
+        code => Some(code),
+    }
+}
+
+/// What `execute` returns where the Python package runs `--interactive` (never an exit code).
+const PYTHON_INTERACTIVE: i32 = -1;
+
+fn main_with<I, T>(args: I, python: bool) -> i32
+where
+    I: IntoIterator<Item = T>,
+    T: Into<OsString>,
+{
     let mut args = args.into_iter().map(|arg| {
         arg.into()
             .into_string()
@@ -51,7 +77,10 @@ where
         .next()
         .map_or_else(|| "what".to_string(), |arg0| program_name(&arg0));
     let args: Vec<String> = args.collect();
-    let env = Environment::detect();
+    let env = Environment {
+        python,
+        ..Environment::detect()
+    };
     let mut stdin = io::stdin();
     let mut stdout = io::BufWriter::with_capacity(1 << 16, io::stdout());
     let mut stderr = io::stderr();
@@ -89,6 +118,8 @@ struct Environment {
     stdin: StreamInfo,
     stdout: StreamInfo,
     stderr: StreamInfo,
+    /// Run by the Python package, which runs `--interactive` itself
+    python: bool,
 }
 
 /// The environment variables that the Python CLI (click and rich) reads.
@@ -145,6 +176,7 @@ impl Environment {
             stdin: stream_info(io::stdin()),
             stdout: stream_info(io::stdout()),
             stderr: stream_info(io::stderr()),
+            python: false,
         }
     }
 
@@ -636,6 +668,9 @@ fn main_command(
         }
     }
     if interactive {
+        if env.python {
+            return Ok(PYTHON_INTERACTIVE);
+        }
         streams.stdout.flush()?;
         writeln!(
             streams.stderr,
@@ -928,6 +963,7 @@ mod tests {
             stdin: pipe(),
             stdout,
             stderr,
+            python: false,
         }
     }
 
@@ -978,8 +1014,20 @@ mod tests {
 
     /// Runs the command with `stdin` and returns (exit code, stdout, stderr).
     fn run_with(args: &[&str], stdin: &[u8], verifier: &GoogleVerifier) -> (i32, String, String) {
+        run_in(args, stdin, verifier, false)
+    }
+
+    fn run_in(
+        args: &[&str],
+        stdin: &[u8],
+        verifier: &GoogleVerifier,
+        python: bool,
+    ) -> (i32, String, String) {
         let args: Vec<String> = args.iter().map(|arg| arg.to_string()).collect();
-        let env = env(pipe(), pipe());
+        let env = Environment {
+            python,
+            ..env(pipe(), pipe())
+        };
         let (mut stdin, mut stdout, mut stderr) = (stdin, Vec::new(), Vec::new());
         let mut streams = Streams {
             stdin: &mut stdin,
@@ -996,6 +1044,27 @@ mod tests {
 
     fn what(args: &[&str]) -> (i32, String, String) {
         run_with(args, b"", &GoogleVerifier::default())
+    }
+
+    #[test]
+    fn interactive_in_the_python_package() {
+        let python = |args: &[&str]| run_in(args, b"stdin", &GoogleVerifier::default(), true);
+        // Handed to Python, with nothing printed and stdin not read
+        assert_eq!(
+            python(&["--interactive"]),
+            (PYTHON_INTERACTIVE, String::new(), String::new())
+        );
+        assert_eq!(
+            python(&["-r", "0:", "--interactive", "x"]),
+            (PYTHON_INTERACTIVE, String::new(), String::new())
+        );
+        // Invalid options are reported by Rust, as Python would
+        let (code, _, stderr) = python(&["--interactive", "--stream", "x"]);
+        assert_eq!(code, 1);
+        assert_eq!(stderr, "--stream cannot be used with --interactive\n");
+        assert_eq!(python(&["--rarity", "a:", "--interactive"]).0, 1);
+        // Everything else runs in Rust
+        assert_eq!(python(&["-db", "THM{x}"]), what(&["-db", "THM{x}"]));
     }
 
     #[test]

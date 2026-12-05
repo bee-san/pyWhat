@@ -2,7 +2,8 @@
 //!
 //! `pywhat.regex_identifier` searches with `finditer(pattern, text)` instead of
 //! `re.finditer(pattern, text, re.MULTILINE)`, so the Python API finds what the crate's
-//! `Identifier` finds, with the same engines (see `pywhat::engine`).
+//! `Identifier` finds, with the same engines (see `pywhat::engine`). The package's `pywhat`
+//! and `what` commands run the crate's CLI with `cli_main(argv)`.
 
 use pyo3::create_exception;
 use pyo3::exceptions::{PyRuntimeError, PyValueError};
@@ -10,6 +11,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyString;
 use pywhat::engine::Pattern;
 use std::collections::HashMap;
+use std::ffi::OsString;
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 
 create_exception!(
@@ -134,9 +136,19 @@ fn finditer(
     }
 }
 
+/// Runs the `what` command of the pywhat crate with argv (sys.argv: the program name, then
+/// the arguments), printing to the process's stdout and stderr, and returns its exit code.
+/// Returns None, having printed nothing, where argv asks for --interactive with valid
+/// options: pywhat.what.main runs that. Releases the GIL while it runs.
+#[pyfunction]
+fn cli_main(py: Python<'_>, argv: Vec<OsString>) -> Option<i32> {
+    py.detach(|| pywhat::cli::main_python(argv))
+}
+
 #[pymodule]
 fn _pywhat(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(finditer, module)?)?;
+    module.add_function(wrap_pyfunction!(cli_main, module)?)?;
     module.add_class::<Text>()?;
     module.add("MatchError", module.py().get_type::<MatchError>())?;
     Ok(())

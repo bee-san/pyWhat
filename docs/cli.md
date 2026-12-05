@@ -3,7 +3,10 @@
 `cargo install pywhat` installs `what` and `pywhat`: the command line of the Python package in
 Rust, with the same options, defaults, help, error messages and exit codes (`what --help`), and the
 same output. `pywhat::cli::main(std::env::args_os())` runs it and returns the exit code. Both
-binaries do just that, and the Python package's commands can call it too. It is the crate's `cli`
+binaries do just that. The `pywhat` and `what` commands of the Python package (`pywhat/cli.py`)
+run it too, through `pywhat._pywhat.cli_main` and `pywhat::cli::main_python`, apart from
+`--interactive` (see below); with `PYWHAT_PYTHON_CLI=1`, or without the extension module, they
+run the click CLI of `pywhat/what.py` instead. It is the crate's `cli`
 feature, and `--verify` is its `verify` feature (both are default features, and add nothing on
 wasm32).
 
@@ -23,7 +26,10 @@ wasm32).
   [Errno 111] Connection refused>`). It trusts the operating system's root certificates, as Python
   does (rustls-platform-verifier), and has no list of its own. The verifier is `pywhat::cli::verify::GoogleApiKeyVerifier`, a
   `Processor` whose `with_http` takes the HTTP call, so that tests don't send anything.
-- `--interactive` is only in the Python package: `what --interactive` says so and exits with 2.
+- `--interactive` is only in the Python package: the Rust binaries say so and exit with 2. In the
+  Python package, `main_python` checks the options first (`--interactive --stream` is still an
+  error), then returns `None` without printing anything or reading stdin, and the package runs
+  the click CLI, which runs the interactive mode.
 
 ## Differences from the Python CLI
 

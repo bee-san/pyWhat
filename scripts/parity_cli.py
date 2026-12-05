@@ -42,10 +42,14 @@ from typing import Any, Dict, Iterator, List, NamedTuple, Optional, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 PROG = "python -m pywhat"
 
-# python -m pywhat, with glob listing every directory in name order (see above)
+# python -m pywhat, with glob listing every directory in name order (see above), and on
+# the click CLI: with the extension module built, python -m pywhat runs the Rust CLI
 PYTHON_CLI = """\
 import glob
+import os
 import runpy
+
+os.environ["PYWHAT_PYTHON_CLI"] = "1"
 
 files_of = glob._iterdir
 
