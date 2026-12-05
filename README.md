@@ -33,6 +33,12 @@ or
 $ pip3 install pywhat[optimize] 
 ```
 
+## 🦀 Using Cargo
+
+From pyWhat 6 (not released yet), `What` is written in Rust, and the `pywhat` crate installs the same `what` and `pywhat` commands without Python:
+
+```$ cargo install pywhat```
+
 ## 🔨 On Mac?
 
 ```$ brew install pywhat```
@@ -237,6 +243,35 @@ def show(progress):
 
 id.identify("big.log", only_text=False, progress=show)
 ```
+
+# 🦀 Rust
+
+From pyWhat 6 (not released yet), the search, the filters and the `what` command are in Rust. `pip install pywhat` installs a wheel built from the Rust crate at the root of this repository, and `cargo install pywhat` installs the commands on their own. Both read the same data files, `pywhat/Data`, so they find exactly the same things, and the Python API above doesn't change. Only `--interactive` still runs in Python.
+
+To use it from Rust:
+
+```toml
+[dependencies]
+pywhat = "6"
+```
+
+```rust
+use pywhat::Identifier;
+
+for found in Identifier::default().identify("bee@skerritt.blog\nthm{a_flag}") {
+    println!("{} is a {}", found.matched, found.regex.name);
+}
+```
+
+[docs/rust.md](docs/rust.md) has the whole API and how it maps to the Python API, and [docs/cli.md](docs/cli.md) has the few differences between the command and pyWhat 5's.
+
+How much faster is it? Measured with hyperfine on a shared 64-core machine:
+
+| Command | Rust | Python |
+|---|---|---|
+| `what --json --no-progress` on a 4.2 MB text file | 3.05 s | 22.87 s |
+| `what --json --no-progress fixtures/file` | 0.14 s | 0.36 s |
+| `what --no-progress 'THM{a}'` | 0.12 s | 0.30 s |
 
 # 👾 Contributing
 
