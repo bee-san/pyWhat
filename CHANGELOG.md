@@ -2,6 +2,9 @@
 
 ## 6.0.0 (unreleased)
 
+The first alpha, 6.0.0a1 on PyPI and 6.0.0-alpha.1 on crates.io, has everything below.
+docs/releasing.md says how pyWhat is released.
+
 pyWhat 6 adds a Rust crate, `pywhat`, that finds exactly what the Python package finds, from the
 same data. The Python API doesn't change. The `pywhat` and `what` commands are now the Rust
 CLI, with the same options and output, and several times faster; `--interactive` stays in
