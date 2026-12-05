@@ -3,8 +3,9 @@
 ## 6.0.0 (unreleased)
 
 pyWhat 6 adds a Rust crate, `pywhat`, that finds exactly what the Python package finds, from the
-same data. The Python API doesn't change. The crate is published first, as `6.0.0-alpha.1`; the
-Rust CLI and the Python wheel built on it follow before 6.0.0.
+same data. The Python API doesn't change. The `pywhat` and `what` commands are now the Rust
+CLI, with the same options and output, and several times faster; `--interactive` stays in
+Python.
 
 ### Removed
 
@@ -33,6 +34,18 @@ Rust CLI and the Python wheel built on it follow before 6.0.0.
   classes of `\s`, `\w`, `\b`, `(?i)` and `\d`, and combining marks next to a match;
   directories are read in name order instead of the file system's; unreadable files are
   skipped instead of raising an error.
+
+### The `what` command in Rust (#291, #305, #308)
+
+- `pywhat` and `what`, from `pip install pywhat` or `cargo install pywhat`, run the crate's CLI:
+  the options, defaults, help, error messages and exit codes of the click CLI, and the same
+  bytes for raw, `--format`, `--json` and `--stream` output (`scripts/parity_cli.py` compares
+  299 command lines on every pull request). On a 4.2 MB text, `--json` takes 3.05 s instead of
+  22.87 s. docs/cli.md lists the differences: the matched text isn't taken for rich markup,
+  and `-v` prints the crate's version.
+- `--interactive` still runs in Python. `PYWHAT_PYTHON_CLI=1` runs every command on the click CLI
+  of `pywhat/what.py`, as before.
+- `--verify` trusts the operating system's root certificates.
 
 ### Changed
 
