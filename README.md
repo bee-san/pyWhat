@@ -35,9 +35,11 @@ $ pip3 install pywhat[optimize]
 
 ## 🦀 Using Cargo
 
-From pyWhat 6 (not released yet), `What` is written in Rust, and the `pywhat` crate installs the same `what` and `pywhat` commands without Python:
+From pyWhat 6, `What` is written in Rust, and the `pywhat` crate installs the same `what` and `pywhat` commands without Python:
 
 ```$ cargo install pywhat```
+
+pyWhat 6 is in alpha: try it with `pip3 install --pre pywhat` or `cargo install pywhat --version 6.0.0-alpha.1`.
 
 ## 🔨 On Mac?
 
@@ -246,7 +248,7 @@ id.identify("big.log", only_text=False, progress=show)
 
 # 🦀 Rust
 
-From pyWhat 6 (not released yet), the search, the filters and the `what` command are in Rust. `pip install pywhat` installs a wheel built from the Rust crate at the root of this repository, and `cargo install pywhat` installs the commands on their own. Both read the same data files, `pywhat/Data`, so they find exactly the same things, and the Python API above doesn't change. Only `--interactive` still runs in Python.
+From pyWhat 6 (in alpha), the search, the filters and the `what` command are in Rust. `pip install pywhat` installs a wheel built from the Rust crate at the root of this repository, and `cargo install pywhat` installs the commands on their own. Both read the same data files, `pywhat/Data`, so they find exactly the same things, and the Python API above doesn't change. Only `--interactive` still runs in Python.
 
 To use it from Rust:
 
