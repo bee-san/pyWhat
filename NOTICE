@@ -81,6 +81,11 @@ Three are based on patterns proposed in pull requests to gf (#273): IPv4 CIDR Bl
 nikitastupin), Log4Shell (Log4j JNDI Lookup) Payload (#61 by jreisinger) and Tox ID (#84 by
 johndoe-sh).
 
+Most of the token regexes in pywhat/Data/regexes/cloud.json are based on the rules of
+gitleaks v8.30.1 (https://github.com/gitleaks/gitleaks, config/gitleaks.toml):
+  Copyright (c) 2019 Zachary Rice, under the MIT License.
+docs/regex-sources.md lists which.
+
 The Uniform Resource Locator (URL) regex contains the list of top-level domains that IANA
 publishes (https://data.iana.org/TLD/tlds-alpha-by-domain.txt, fetched by
 scripts/get_tlds.py). IANA states no licence for this list.

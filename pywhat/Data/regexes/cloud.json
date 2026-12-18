@@ -1,1 +1,770 @@
-[]
+[
+   {
+      "Name": "Azure Shared Access Signature (SAS) Token",
+      "Alternative Names": [
+         "Azure SAS Token"
+      ],
+      "Regex": "^((?:[a-z]{2,6}=[A-Za-z0-9%:+/=.,_-]*&)*sv=[0-9]{4}-[0-9]{2}-[0-9]{2}(?:&[a-z]{2,6}=[A-Za-z0-9%:+/=.,_-]*)*&sig=[A-Za-z0-9%+/=]{43,120}(?:&[a-z]{2,6}=[A-Za-z0-9%:+/=.,_-]*)*)$",
+      "plural_name": false,
+      "Description": "A query string that grants time-limited access to Azure Storage (blobs, queues, tables, files). Anyone with it has the permissions in sp= until se=.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sv=2022-11-02&ss=b&srt=c&sp=rwdlaciytfx&se=2024-01-01T00:00:00Z&st=2023-01-01T00:00:00Z&spr=https&",
+               "sig=QEUOG1fyOQIEhVKrVYnqL812RRNqvBglS2V2Nnte%2FUuf%3D"
+            ],
+            [
+               "sp=r&st=2025-03-01T09:00:00Z&se=2025-03-02T09:00:00Z&spr=https&sv=2022-11-02&sr=b&",
+               "sig=8CepmkZr52aM8ISG3lb1BuZO8aVFHnfiZk2D27f2FmM%3D"
+            ]
+         ],
+         "Invalid": [
+            "sv=not-a-date&sig=bad",
+            "sv=2022-11-02&ss=b&srt=c&sp=rl&se=2024-01-01T00:00:00Z",
+            "sv=2022-11-02&sig=short%3D"
+         ]
+      }
+   },
+   {
+      "Name": "Amazon Web Services Session Token",
+      "Alternative Names": [
+         "AWS Session Token",
+         "AWS STS Token"
+      ],
+      "Regex": "^((?:FwoGZXIvYXdzE|IQoJb3JpZ2luX2Vj)[A-Za-z0-9/+]{100,}={0,2})$",
+      "plural_name": false,
+      "Description": "The session token of temporary AWS credentials from STS (AssumeRole, GetSessionToken, SSO, instance roles). It is used with an ASIA... access key and its secret key until it expires.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "AWS",
+         "Amazon"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "IQoJb3JpZ2luX2Vj",
+               "EJr//////////wEaCXVzLWVhc3QtMSJHMEUCIQg4cYhx0uZBUTpqI5+4i6wHh24O0Yjskro5ZnpuLsAHEeyO6rVfHp9hj7TTJzcx/GrYdtBWZocOq5RmgqvgbsMbGNbhJs7pnExVuDNgLcPmu5GR5TGL3FZSPhJRDEGnvutuOcOvw5Lpeu4RwAyt5wkoJGMj6EkWIea7OQxhImJ0szyotYphqp/C4Rjbnd0hoPD+pFiuogPBQoGgf3E2eHsiWOc7WWeOvLf5pa/6B0DOJByWS5=="
+            ],
+            [
+               "FwoGZXIvYXdzE",
+               "BkaGL2Gf7lmchSJV8fI8FlNYMqk8G7vx5/0cMbZKitdtVysv1bqaOZXnQ1ZQc34SCq/bsvhgW8dpGZpBG9RlkNTV98RxSgZJ0MlK0egqAqqnEwe7UrzlTfD1awWZ1JZz6/xWit6QketxTqnPuiSuUvsSqLBbjsrucT/dtZRC48NlLYfMO4gDsly7lPO+MxZIFwa9nRul/TG3uS1ilSYxQIjDs047aSA0dR5Fr/u+XNzy0P1jALqlbXobzTWcyK/2LuOOXLhsWklu59SFGRgkEfa7Zkt0nULKUzoi88NV0PJVSVx"
+            ]
+         ],
+         "Invalid": [
+            "IQoJb3JpZ2luX2VjEJr",
+            "AQoXDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCD",
+            "IQoJb3JpZ2luX2Vj!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+         ]
+      }
+   },
+   {
+      "Name": "Google Cloud Platform Service Account Email",
+      "Alternative Names": [
+         "GCP Service Account Email"
+      ],
+      "Regex": "^([a-z][a-z0-9-]{4,28}[a-z0-9]@[a-z][a-z0-9-]{4,28}[a-z0-9]\\.iam\\.gserviceaccount\\.com)$",
+      "plural_name": false,
+      "Description": "The identity of a Google Cloud service account: its account ID and project ID. It is the client_email of the service account's JSON key, and names whose permissions a leaked key has.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Bug Bounty",
+         "Google Cloud",
+         "Google"
+      ],
+      "Examples": {
+         "Valid": [
+            "deploy-bot@my-project-123456.iam.gserviceaccount.com",
+            "terraform@acme-prod.iam.gserviceaccount.com"
+         ],
+         "Invalid": [
+            "ab@my-project-123456.iam.gserviceaccount.com",
+            "deploy-bot@1project.iam.gserviceaccount.com",
+            "deploy-bot@my-project-123456.gserviceaccount.com"
+         ]
+      }
+   },
+   {
+      "Name": "GitHub Fine-Grained Personal Access Token",
+      "Regex": "^(github_pat_[A-Za-z0-9_]{82})$",
+      "plural_name": false,
+      "Description": "A GitHub personal access token with permissions limited to chosen repositories.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitHub"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "github_pat_",
+               "GgcTK0lQmFNwCUamZZ9r2F_bPwkmBD21ZsCcopLXgAT735nvkruoX4tJsnIVKHXu7aPo8byMdUy3e9b2zu"
+            ]
+         ],
+         "Invalid": [
+            [
+               "github_pat_",
+               "Sysz1o0NoFWkRtbMiXDf4r4SNWnQJnXANi5hvIKYPp3qeOSrTxxJ8Q1J51OHOKroXO9Yd56zuPRxVsAES"
+            ],
+            [
+               "github_pa_",
+               "7R4NVBMG4SCu3aUyvpFRrKBXnwD12IY3x5E9y0Us7qtPhPW8jFoeg7V9zyGBo69LYNnpHjMiaWDTNTi6kr"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Personal Access Token",
+      "Alternative Names": [
+         "GitLab PAT"
+      ],
+      "Regex": "^(glpat-[A-Za-z0-9_-]{20})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glpat-",
+               "6XB5BY5ZXL1YgqElRdbP"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glpat-",
+               "krRsqyXkvqM3gTUeAMm"
+            ],
+            [
+               "glpta-",
+               "8N4fHrgp3208Qn5GgPW0"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Pipeline Trigger Token",
+      "Regex": "^(glptt-[0-9a-f]{40})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glptt-",
+               "994ee2ae8e94fc92c536c672731f8c60d395701a"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glptt-",
+               "bb80b14f14881444356c17019281a4afec6eea0"
+            ],
+            [
+               "glptt-",
+               "D6D4F51392B3A3F6F53CD273C4795E0EF1B74A1A"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Runner Authentication Token",
+      "Regex": "^(glrt-[A-Za-z0-9_-]{20})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glrt-",
+               "Gwla6_ltXamE1Pa24a-d"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glrt-",
+               "FGFBeEziTICUgBEcAYo"
+            ],
+            [
+               "glrt_",
+               "B8LLD1oDL9E17Pf7K0GT"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "OpenAI API Key",
+      "Regex": [
+         "^(sk-(?:proj|svcacct|admin)-(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58})T3BlbkFJ(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58}))$",
+         "^(sk-[A-Za-z0-9]{20}T3BlbkFJ[A-Za-z0-9]{20})$"
+      ],
+      "plural_name": false,
+      "Description": "An OpenAI API key: a project, service account or admin key, or a legacy user key.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "OpenAI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk-proj-",
+               "VSPc03fESs00SclJF-W8nFIZP3y-z2eUU6jF2rMfQ4GIgRf9w4cMb709PPzLmfcB3wdghVWKB5T3BlbkFJCFiH2EyNSRjkZUwWLRpHZDc_u-zN6r9QWPVikAzQ6rAns6aBQ8BV1STSQc1rat_MvA4fNiAcPV"
+            ],
+            [
+               "sk-svcacct-",
+               "8hcD0IC39BW-J_GTJKNY08WJU7Lf0uFVu37XeQ1K5pWvkVKhUwi-fG-lWnT3BlbkFJiDBHyrCsq0Id5DlomJ9S4Vttcq6a72BY5XoD-SQth3nJFfZbLDGgywL7NW"
+            ],
+            [
+               "sk-",
+               "t3FmlphoprDNHICrtlVXT3BlbkFJp2eel34V9hzZttnwTVlv"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk-proj-",
+               "QsiQTwGsOCRCxdwsa15zOCMZhaxd3aQZVpVeo3oCfFST1MdcTDWaXjqz3PeflkOS9Q6sb3j5RET3BlbkFjDU181kDWpeOTE14Vg2avd7DcizozYyG5XrDwqGxTM7YZtbdC3RdEkzE2pHjdZttD37fXL0Ey1X"
+            ],
+            [
+               "sk-",
+               "AaExD8KXP6ZWnB3nLJr2ZcNc9n8R95MOmp7faA3JDGAh8nGm"
+            ],
+            [
+               "sk-",
+               "QD0BFVXxoL7IJ53xyy3KT3BlbkFJdCq1XV5g9v66IZODFmZ"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Anthropic API Key",
+      "Regex": "^(sk-ant-api03-[A-Za-z0-9_-]{93}AA)$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Anthropic"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk-ant-",
+               "api03-DtdXtgAyYHfIg5OFa47VeRlt5JNxLeRqrgOIjvpW9PKhhIogbB4JD0OuxkYOBkCeDQpQ42067vfbzaQsVldgxj8WgeBmhAA"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk-ant-",
+               "api03-_ge7wi9msY_GXQ070PGwEmvR7Y7Pc6xxG7zYyqK4fAgLtnAMq6ZF7o2JclnASW44t_PoT-dwmBZHoAqE1AoS9ztbZPMDAAB"
+            ],
+            [
+               "sk-ant-",
+               "api02-VVgXzcuKWZDcrFsOqSlnPRuUoClRO4hYoGJJI2NgOwh4je70gkmXPrynhZPmBKHx8dbjBfNMvSbNreFsP2lzOUvCelY7xAA"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Anthropic Admin API Key",
+      "Regex": "^(sk-ant-admin01-[A-Za-z0-9_-]{93}AA)$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Anthropic"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk-ant-",
+               "admin01-2sb3JFx_OB_Ds9KdJq_XO5y2DPMeobOWg9ZQ4qHqZGrUwd3XUcFYXL_lrytPI_4EhfX20IDMy6ajp1xACTU_wVgDYF1ALAA"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk-ant-",
+               "admin01-SMGj87aKsQLYEAs1dPVr4KovxaMM6duXmQ4i7jLaWewhuAXd1gWk4YIN02fOv2gNluVZIlE3VoKSXt9rrsWKfNi5hSJqAA"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Hugging Face Access Token",
+      "Regex": "^(hf_[A-Za-z]{34})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Hugging Face"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "hf_",
+               "QJEbanKsKusXWFkmeRoqtjnwczcoMFynzV"
+            ]
+         ],
+         "Invalid": [
+            [
+               "hf_",
+               "fujsQYQopSgbQLwbadIothcsvQbjBQPYZ"
+            ],
+            [
+               "hf_",
+               "LGczRaHVGpiMJzDADcNGPKVlTRKJuO1234"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "DigitalOcean Personal Access Token",
+      "Regex": "^(dop_v1_[0-9a-f]{64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "DigitalOcean"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dop_v1_",
+               "11e7c0e6b4800526e62bebd4890ba7ca36535da90c12de9e3fa1d4b5c3e1246f"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dop_v1_",
+               "302bf1dba3e4bf821ab59fe04a7d50a7125a84749d0dc2159f25ef90e20b760"
+            ],
+            [
+               "dop_v2_",
+               "385e86d7d2849d3127970c468f574151635f1c2f5d44932480b80624120bfbaa"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "DigitalOcean OAuth Access Token",
+      "Regex": "^(doo_v1_[0-9a-f]{64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "DigitalOcean"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "doo_v1_",
+               "20bcbd39ecb7f7f9fadba9db85286af47ce3436a975fce5a875f39c77b4dfad0"
+            ]
+         ],
+         "Invalid": [
+            [
+               "doo_v1_",
+               "5bac7828703178fa74e5d79e32e603e04ea72e5511f6a5ff0ebc23aeb97b85dg"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Postman API Key",
+      "Regex": "^(PMAK-[0-9a-fA-F]{24}-[0-9a-fA-F]{34})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Postman"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "PMAK-",
+               "ad5a8049f630cf3b2cbc6b8a-ad85d74e88144f064e97171812d87ef7ec"
+            ]
+         ],
+         "Invalid": [
+            [
+               "PMAK-",
+               "835505401270e2b1015c8ef4-72ddf6e5f190ce49e966535ada261db2f"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Doppler Personal Token",
+      "Regex": "^(dp\\.pt\\.[A-Za-z0-9]{43})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Doppler"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dp.pt.",
+               "C6Tx3ZSSmlYo6UKjpiw7tMtmWaldvLCRrI2Gm8stY1K"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dp.pt.",
+               "3FqpwFU3GLyxYwpugI0KSQK4VMIHTYVCFDMu8sWwyU"
+            ],
+            [
+               "dp.xx.",
+               "KeudfeF2kMxWmE7f67pvNyKKbFNQLYwDtaCmwDFllYz"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Linear API Key",
+      "Regex": "^(lin_api_[A-Za-z0-9]{40})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Linear"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "lin_api_",
+               "IL4DpZMk7LcjKet20oXgK43KaEvtvAsGnj0tWZsM"
+            ]
+         ],
+         "Invalid": [
+            [
+               "lin_api_",
+               "TN90kGI8RqgD5yFVoLu1p28oQbvFHfWlLyLinZf"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Grafana Service Account Token",
+      "Regex": "^(glsa_[A-Za-z0-9]{32}_[0-9a-fA-F]{8})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Grafana"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glsa_",
+               "vLmP51x5JH8pkRHekwdSGoZLPVMKPy0b_d132d15b"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glsa_",
+               "NxyAuKjpNoVDJzKx6ZbRSpzR8I06QA9N_ghijklmn"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Atlassian API Token",
+      "Regex": "^(ATATT3[A-Za-z0-9_=-]{186})$",
+      "plural_name": false,
+      "Description": "An API token of an Atlassian account (Jira, Confluence, Bitbucket), used with the account's email address.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Atlassian",
+         "Jira",
+         "Confluence"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ATATT3",
+               "u2S6fEpz50CbvB96ceX3sBsSE7oN4M6aS_EVlYnF6BWyX432T44Wup9Wkj3RJEtjXuw0PM0o-62MgudAcEMcbfgg2RQXZAOsb9dzJ5IyHTDhtL_2isD_SQIizG7MsOFQg3-ym1i2xKxL-VdGdudi2oB4gx5lwpo-0hqR7KL1ZsaX-JRw7H=092EC92"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ATATT3",
+               "inzX3We3Ii40qcuJd5RrGrA8p7eXCStvxLq931biEGVoEvvkVjJtprsDksFcEC9VNSNokZmPJEZNSEqBAzcCLsTsw5w7EUfKS4ndOtFa3Ys2ZodkU9wUVTse0gAGeh7p0A4Y5kNuqyWP6m2N6YDDCEPw3LRiyBOfiYXg5BfsuRQ7DYJDWEvzrudN5"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Sentry User Auth Token",
+      "Regex": "^(sntryu_[0-9a-f]{64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Sentry"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sntryu_",
+               "8f4e3d9f1bf68ef591dfa56994bbab7aa68e064967232b4d4a20ff307107b461"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sntryu_",
+               "a15077b1f68ef3ef74998012b4e5b088cd132da653f61e207cd2425f3c280b3"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Databricks API Token",
+      "Regex": "^(dapi[0-9a-f]{32}(?:-[0-9])?)$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Databricks"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dapi",
+               "0c16529d43c3c1d5acabbc80d3732aa8"
+            ],
+            [
+               "dapi",
+               "02d37746974f7da22581e48847293047-2"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dapi",
+               "c9253ba70f2a141d779e1f5efa7989e"
+            ],
+            [
+               "dapi",
+               "b77dbb4ae9aa0875b72a5e45a3d3fc1g"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Pulumi Access Token",
+      "Regex": "^(pul-[0-9a-f]{40})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Pulumi"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pul-",
+               "570d3a200161c6e4fef4fbc3e086b09f61b51348"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pul-",
+               "b070b5188aba4200cd332538b76bfbdc214806e"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "HashiCorp Vault Service Token",
+      "Regex": "^(hvs\\.[A-Za-z0-9_-]{90,120})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "HashiCorp",
+         "Vault"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "hvs.",
+               "CAESIwnMm99towJrqJGoHGCKU_-RcCzqbQ2jJbd0dz3UZnM9F4Bx8b5b8OMjCSNFJCJ_K-9lnIckNU_CpSvsAeFjlzBjfzk"
+            ]
+         ],
+         "Invalid": [
+            [
+               "hvs.",
+               "YgELH17R0HwoiNeiGAR8jI2S"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Terraform Cloud API Token",
+      "Alternative Names": [
+         "HCP Terraform API Token"
+      ],
+      "Regex": "^([A-Za-z0-9]{14}\\.atlasv1\\.[A-Za-z0-9_=-]{60,70})$",
+      "plural_name": false,
+      "Description": "An API token of HCP Terraform (Terraform Cloud) or Terraform Enterprise.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "HashiCorp",
+         "Terraform"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "iqo3Ph1o15GmuJ",
+               ".atlasv1.ka7qtaZy-P0u-v4GboeVVi30B1qDozECAfx_J8uPR8x7G5UsSoZlqycvTDQzM9aFK0L"
+            ]
+         ],
+         "Invalid": [
+            [
+               "IEhFT60I2VKhA",
+               ".atlasv1.PwhXrJp47q3Bh5CIXbTLldKLVq13BqQFiBUocNMHPZEprZaXVLo4kJu1SR0TGdRHCuo"
+            ],
+            [
+               "p6k5pcMV62YptU",
+               ".atlasv2.k4eL7Esf50ZwLQqlYSVL376QO5zODZeWahhDNyICJM91h7uSarhGzCfUFLPKRZMfFqY"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Telegram Bot Token",
+      "Regex": "^([0-9]{8,10}:AA[A-Za-z0-9_-]{33})$",
+      "plural_name": false,
+      "Description": "The token of a Telegram bot, which controls the bot through the Bot API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Telegram"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "7012345678",
+               ":AAiwp_V1IMRkvT2c1fD8VObKS62rP3yLRzm"
+            ],
+            [
+               "123456789",
+               ":AA8z7Q5KCWIAML4Qtm7jximayHUlNBejXkj"
+            ]
+         ],
+         "Invalid": [
+            [
+               "1234567",
+               ":AArzme8wnRhVdAUhAqpP0rsiTt2Tt4Qf24Q"
+            ],
+            [
+               "123456789",
+               ":BBjZDBCVl0irHcexUYrxHud46lm0npca7AA"
+            ]
+         ]
+      }
+   }
+]
