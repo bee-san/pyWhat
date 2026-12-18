@@ -21,7 +21,6 @@ repository.workspace = true
 rust-version.workspace = true
 authors = ["Bee <github@skerritt.blog>"]
 description = "Identify anything: emails, IP addresses, API keys, cryptocurrency wallets, CTF flags and more"
-homepage = "https://github.com/bee-san/pyWhat"
 documentation = "https://docs.rs/pywhat"
 readme = "README.md"
 keywords = ["identify", "regex", "ctf", "security", "forensics"]
@@ -80,13 +79,16 @@ wasm-bindgen = { version = "=0.2.130", optional = true }
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 comfy-table = { version = "8.0.1", optional = true }
 indicatif = { version = "0.18.6", optional = true, default-features = false, features = ["unicode-width"] }
-anstyle-query = { version = "1.1.5", optional = true }
 terminal_size = { version = "0.4.4", optional = true }
 # --verify (feature `verify`), without gzip, as Python's urllib. TLS with rustls and ring,
 # trusting the operating system's root certificates as Python does (platform-verifier), with
 # no list of root certificates of its own
 ureq = { version = "3.5.1", optional = true, default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
 rustls = { version = "0.23.46", optional = true, default-features = false, features = ["ring", "std", "tls12"] }
+
+# Turns on escape sequences in Windows consoles (feature `cli`)
+[target.'cfg(windows)'.dependencies]
+anstyle-query = { version = "1.1.5", optional = true }
 
 [dev-dependencies]
 serde_json = { version = "1.0.154", features = ["preserve_order"] }

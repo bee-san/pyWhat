@@ -158,8 +158,13 @@ def test_bars_appear_after_the_delay():
     console = terminal()
     with ProgressBars(console, delay=0.05) as bars:
         bars(Progress("file", 0, 1, 1, 4, "Email Address"))
+        # rich hides the cursor (\x1b[?25l) before it draws the bars, so wait for the
+        # bars themselves, not for the first output: a slow machine can be in between
         deadline = time.monotonic() + 10
-        while not console.file.getvalue() and time.monotonic() < deadline:
+        while (
+            "Email Address" not in console.file.getvalue()
+            and time.monotonic() < deadline
+        ):
             time.sleep(0.01)
         assert "Email Address" in console.file.getvalue()
 
