@@ -29,6 +29,7 @@ change different lines:
 
 | Regexes | Project | URL | Version | Licence |
 |---|---|---|---|---|
+| GitHub Fine-Grained Personal Access Token, GitLab Personal Access Token, GitLab Pipeline Trigger Token, GitLab Runner Authentication Token, OpenAI API Key, Anthropic API Key, Anthropic Admin API Key, Hugging Face Access Token, DigitalOcean Personal Access Token, DigitalOcean OAuth Access Token, Postman API Key, Doppler Personal Token, Linear API Key, Grafana Service Account Token, Atlassian API Token, Sentry User Auth Token, Databricks API Token, Pulumi Access Token, HashiCorp Vault Service Token, Terraform Cloud API Token, Telegram Bot Token (the token formats; Telegram Bot Token without gitleaks' keyword context) | gitleaks | https://github.com/gitleaks/gitleaks/blob/v8.30.1/config/gitleaks.toml | v8.30.1 | MIT |
 
 ## ctf
 
