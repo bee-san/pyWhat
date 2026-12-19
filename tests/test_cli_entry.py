@@ -1,6 +1,7 @@
 """
-The pywhat and what commands (pywhat.cli): the Rust CLI of the extension module, with
---interactive, a missing extension and PYWHAT_PYTHON_CLI on the click CLI.
+The pywhat and what commands (pywhat.cli): the Rust CLI of the extension module, its
+interactive mode included, with a missing extension and PYWHAT_PYTHON_CLI on the click
+CLI.
 """
 import os
 import subprocess
@@ -23,14 +24,16 @@ needs_extension = pytest.mark.skipif(
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def run(args: List[str], **env: str) -> "subprocess.CompletedProcess[str]":
+def run(
+    args: List[str], input: str = "", **env: str
+) -> "subprocess.CompletedProcess[str]":
     environment = {k: v for k, v in os.environ.items() if k != "PYWHAT_PYTHON_CLI"}
     environment.update(COLUMNS="10000", PYTHONIOENCODING="utf-8", **env)
     return subprocess.run(
         [sys.executable, "-m", "pywhat", *args],
         cwd=ROOT,
         env=environment,
-        input="",
+        input=input,
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -70,10 +73,24 @@ def test_version_is_the_crates() -> None:
 
 
 @needs_extension
-def test_cli_main_hands_interactive_to_python() -> None:
-    assert cli_main is not None
-    assert cli_main(["what", "--interactive"]) is None
-    assert cli_main(["what", "-r", "0:", "--interactive", "x"]) is None
+@pytest.mark.parametrize(
+    "args, commands",
+    [
+        (
+            ["--interactive", "fixtures/file"],
+            'include:"CTF Flag"\ntags\ntop 2\nmore\nnope:x\nhelp top\nquit\n',
+        ),
+        (["--interactive"], "search\nload THM{x} 1.1.1.1\ninclude IP\n"),
+        (["--interactive", "--json", "-r", "1:", "THM{x}"], "search\nrarity:abc\n"),
+    ],
+)
+def test_interactive_mode_prints_what_python_prints(
+    args: List[str], commands: str
+) -> None:
+    rust = run(args, input=commands)
+    python = run(args, input=commands, PYWHAT_PYTHON_CLI="1")
+    assert rust.stdout.startswith("pyWhat interactive mode.")
+    assert (rust.returncode, rust.stdout) == (python.returncode, python.stdout)
 
 
 @needs_extension
@@ -113,14 +130,27 @@ def click_main(monkeypatch: pytest.MonkeyPatch) -> ClickMain:
 
 
 @needs_extension
-def test_interactive_runs_on_click(
-    click_main: ClickMain, monkeypatch: pytest.MonkeyPatch
+def test_interactive_runs_in_rust(
+    click_main: ClickMain,
+    monkeypatch: pytest.MonkeyPatch,
+    capfd: pytest.CaptureFixture[str],
 ) -> None:
     monkeypatch.delenv("PYWHAT_PYTHON_CLI", raising=False)
-    cli.main(["--interactive", "THM{x}"], prog_name="what")
-    assert click_main.calls == [
-        {"args": ["--interactive", "THM{x}"], "prog_name": "what"}
-    ]
+    # Interactive mode reads its commands from the stdin of the process: none
+    stdin = os.dup(0)
+    with open(os.devnull) as devnull:
+        os.dup2(devnull.fileno(), 0)
+    try:
+        with pytest.raises(SystemExit) as exit:
+            cli.main(["--interactive", "THM{x}"], prog_name="what")
+    finally:
+        os.dup2(stdin, 0)
+        os.close(stdin)
+    assert exit.value.code == 0
+    assert click_main.calls == []
+    output = capfd.readouterr().out
+    assert output.startswith("pyWhat interactive mode.")
+    assert output.endswith("pywhat> \n")
 
 
 @pytest.mark.parametrize("value", ["1", "yes"])

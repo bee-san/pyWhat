@@ -4,9 +4,9 @@
 Rust, with the same options, defaults, help, error messages and exit codes (`what --help`), and the
 same output. `pywhat::cli::main(std::env::args_os())` runs it and returns the exit code. Both
 binaries do just that. The `pywhat` and `what` commands of the Python package (`pywhat/cli.py`)
-run it too, through `pywhat._pywhat.cli_main` and `pywhat::cli::main_python`, apart from
-`--interactive` (see below); with `PYWHAT_PYTHON_CLI=1`, or without the extension module, they
-run the click CLI of `pywhat/what.py` instead. It is the crate's `cli`
+run it too, through `pywhat._pywhat.cli_main` and `pywhat::cli::main_python`, `--interactive`
+included; with `PYWHAT_PYTHON_CLI=1`, or without the extension module, they run the click CLI of
+`pywhat/what.py` instead. It is the crate's `cli`
 feature, and `--verify` is its `verify` feature (both are default features, and add nothing on
 wasm32).
 
@@ -26,10 +26,23 @@ wasm32).
   [Errno 111] Connection refused>`). It trusts the operating system's root certificates, as Python
   does (rustls-platform-verifier), and has no list of its own. The verifier is `pywhat::cli::verify::GoogleApiKeyVerifier`, a
   `Processor` whose `with_http` takes the HTTP call, so that tests don't send anything.
-- `--interactive` is only in the Python package: the Rust binaries say so and exit with 2. In the
-  Python package, `main_python` checks the options first (`--interactive --stream` is still an
-  error), then returns `None` without printing anything or reading stdin, and the package runs
-  the click CLI, which runs the interactive mode.
+- `--interactive` runs the interactive mode of `src/cli/interactive.rs` and `src/cli/query.rs`,
+  a port of `pywhat/interactive.py`: the same commands, searches, error messages, paging and
+  output, with the options of the command line (`--rarity`, `--include` and `--exclude` are the
+  search to start with). It prints what the Python version printed, including rich's wrapping
+  of its messages at the width of the terminal and its columns of tags.
+  - On a terminal (stdin and stdout), rustyline reads the lines, with a history of the session
+    and Tab completion of commands, search keys, tags and names, rarities and paths. Only
+    whitespace separates words, as the Python version set readline up, so that
+    `include:"Bug Bo` is completed as a whole. Tab completes the longest common prefix of the
+    matches, and the next Tab lists them (readline wanted one more Tab when the first one had
+    added to the line).
+  - Without a terminal, the prompt is written to stdout and the lines are read from stdin (ending
+    with `\n`, `\r\n` or `\r`), as Python's `input()` does: `printf 'tags\n' | what --interactive
+    file` works.
+  - Ctrl-C cancels the line, or the command that runs, without leaving interactive mode: a load
+    stops before its next regex search, and what was loaded before is kept. Ctrl-D, `quit`,
+    `exit` and the end of stdin leave it.
 
 ## Differences from the Python CLI
 
@@ -63,6 +76,11 @@ wasm32).
 - Ctrl-C ends the command at once (exit code 130), and can leave the last line of the progress
   bars on the terminal; Python prints `Aborted!` and exits with 1.
 - Without arguments, `what` reads stdin, as `pywhat` does; `python -m pywhat` shows the help.
+- Interactive mode completes with Tab on Windows too, where Python had no readline. A tag in the
+  columns of `tags` that is wider than the terminal stays on one line, where rich wraps it inside
+  its column. Ctrl-C doesn't stop the printing of a search's matches once it has started, and
+  does nothing at the prompt when stdin is not a terminal; in Python both raised
+  `KeyboardInterrupt`, which cancelled the command or the line.
 
 ## Parity tests
 

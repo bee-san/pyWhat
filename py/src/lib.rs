@@ -137,11 +137,11 @@ fn finditer(
 }
 
 /// Runs the `what` command of the pywhat crate with argv (sys.argv: the program name, then
-/// the arguments), printing to the process's stdout and stderr, and returns its exit code.
-/// Returns None, having printed nothing, where argv asks for --interactive with valid
-/// options: pywhat.what.main runs that. Releases the GIL while it runs.
+/// the arguments), reading the process's stdin and printing to its stdout and stderr, and
+/// returns its exit code. `--interactive` runs the crate's interactive mode, which reads its
+/// commands from stdin. Releases the GIL while it runs.
 #[pyfunction]
-fn cli_main(py: Python<'_>, argv: Vec<OsString>) -> Option<i32> {
+fn cli_main(py: Python<'_>, argv: Vec<OsString>) -> i32 {
     py.detach(|| pywhat::cli::main_python(argv))
 }
 

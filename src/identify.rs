@@ -443,8 +443,9 @@ pub(crate) fn check(text: &str, search: &Search<'_>) -> Result<Vec<Match>, Match
 
 /// Called with each regex when its search starts (`false`) and when it is done (`true`),
 /// for progress bars. For a large text the regexes are searched for in parallel, so it is
-/// called from rayon's threads.
-pub(crate) type OnRegex<'a> = &'a (dyn Fn(&'static RegexEntry, bool) + Sync);
+/// called from rayon's threads. When a search starts, it returns whether to search for the
+/// regex at all: `false` skips it (and its end isn't reported), to stop a search early.
+pub(crate) type OnRegex<'a> = &'a (dyn Fn(&'static RegexEntry, bool) -> bool + Sync);
 
 /// [`check`], calling `on_regex` when each regex search starts and ends.
 pub(crate) fn check_with(
@@ -570,8 +571,8 @@ fn find_spans(
 ) -> Result<Vec<Vec<(usize, usize)>>, MatchError> {
     let can = can_match(text, search);
     let spans_of = |((entry, &boundaryless), &can): ((&&'static RegexEntry, &bool), &bool)| {
-        if let Some(on_regex) = on_regex {
-            on_regex(entry, false);
+        if !on_regex.is_none_or(|on_regex| on_regex(entry, false)) {
+            return Ok(Vec::new());
         }
         let form = form_of(boundaryless);
         let search = || -> Result<Vec<(usize, usize)>, MatchError> {
@@ -585,7 +586,7 @@ fn find_spans(
         };
         let spans = search();
         if let Some(on_regex) = on_regex {
-            on_regex(entry, true);
+            let _ = on_regex(entry, true);
         }
         spans
     };
