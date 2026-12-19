@@ -2300,4 +2300,297 @@ mod tests {
         );
         assert!(shell.is_err());
     }
+
+    // The tests of interactive mode in tests/test_ranking.py: top and more
+
+    /// The matched texts in raw output.
+    fn matched_texts(output: &str) -> Vec<&str> {
+        output
+            .lines()
+            .filter_map(|line| line.strip_prefix("Matched on: "))
+            .collect()
+    }
+
+    /// The names of the matches in raw output.
+    fn shown_names(output: &str) -> Vec<&str> {
+        output
+            .lines()
+            .filter_map(|line| line.strip_prefix("Name: "))
+            .collect()
+    }
+
+    /// The names of the `count` most likely matches of the search.
+    fn most_likely_names(shell: &Shell<Vec<u8>>, count: usize) -> Vec<String> {
+        let mut likely: Vec<&Match> = shell.found().into_iter().map(|(_, found)| found).collect();
+        likely.sort_by(|a, b| crate::ranking::likelihood_order(a, b));
+        likely
+            .into_iter()
+            .take(count)
+            .map(|found| found.regex.name.clone())
+            .collect()
+    }
+
+    #[test]
+    fn top_and_more() {
+        let (shell, outputs) =
+            run_shell(&["include:\"CTF Flag\"", "top 2", "more", "more", "more"]);
+        let found = shell.search().len();
+        assert_eq!(found, matched_texts(&outputs[1]).len());
+        assert!(found > 4, "{found}");
+        assert!(outputs[2].contains(&format!("Showing the 2 most likely of {found} matches.")));
+        assert!(outputs[2].contains("Type 'more' to see the next 2."));
+        assert_eq!(matched_texts(&outputs[2]).len(), 2);
+        assert!(outputs[3].contains(&format!("Showing matches 3 to 4 of {found}.")));
+        assert_eq!(matched_texts(&outputs[3]).len(), 2);
+        // Every match is shown once
+        let mut shown = Vec::new();
+        let mut output = 2;
+        while !outputs[output].contains(NO_MORE) {
+            shown.extend(matched_texts(&outputs[output]));
+            output += 1;
+        }
+        let mut all = matched_texts(&outputs[1]);
+        all.sort_unstable();
+        shown.sort_unstable();
+        assert_eq!(shown, all);
+    }
+
+    #[test]
+    fn top_shows_the_most_likely_matches() {
+        let (shell, outputs) = run_shell(&["top 3"]);
+        assert_eq!(shown_names(&outputs[1]), most_likely_names(&shell, 3));
+        assert!(outputs[1].contains("Search: "));
+    }
+
+    #[test]
+    fn more_shows_the_rest() {
+        let (shell, outputs) = run_shell(&["include:Email", "top 2", "more", "more"]);
+        let found = shell.search().len();
+        assert_eq!(found, 3);
+        assert!(outputs[3].contains(&format!("Showing matches 3 to 3 of {found}.")));
+        assert!(!outputs[3].contains("Type 'more'"));
+        assert!(outputs[4].contains(NO_MORE));
+    }
+
+    #[test]
+    fn top_percent() {
+        let (shell, outputs) = run_shell(&["top 5%"]);
+        let found = shell.search().len();
+        let shown = (found * 5).div_ceil(100);
+        assert_eq!(matched_texts(&outputs[1]).len(), shown);
+        assert!(outputs[1].contains(&format!(
+            "Showing the {shown} most likely of {found} matches."
+        )));
+    }
+
+    #[test]
+    fn top_of_a_directory() {
+        let (_, outputs) = run_shell_on(&["top 1", "rarity:0.7"], Some(&["fixtures"]), |_| {});
+        // The most likely matches of all files
+        let sep = std::path::MAIN_SEPARATOR;
+        assert!(
+            outputs[1].contains(&format!("File: {sep}file")),
+            "{}",
+            outputs[1]
+        );
+        assert!(!outputs[1].contains(&format!("File: {sep}test{sep}file")));
+        assert_eq!(matched_texts(&outputs[2]).len(), 1);
+    }
+
+    #[test]
+    fn new_search_starts_again() {
+        let (_, outputs) = run_shell(&["top 1", "more", "include:Email"]);
+        assert!(outputs[2].contains("Showing matches 2 to 2"));
+        assert!(outputs[3].contains("Showing the 1 most likely of 3 matches."));
+    }
+
+    #[test]
+    fn top_all() {
+        let (shell, outputs) = run_shell(&["top 2", "top all", "more", "top"]);
+        assert_eq!(matched_texts(&outputs[2]).len(), shell.search().len());
+        assert!(!outputs[2].contains("Showing"));
+        assert!(outputs[3].contains("All matches of the search are shown."));
+        assert!(outputs[4].contains("Searches show all of their matches."));
+    }
+
+    #[test]
+    fn describe_top() {
+        let (_, outputs) = run_shell_on(&["top", "top 10", "top", "top 5%", "top"], None, |_| {});
+        assert!(outputs[1].contains("Searches show all of their matches."));
+        assert!(outputs[3].contains("Searches show the most likely 10 matches"));
+        assert!(outputs[5].contains("Searches show the most likely 5% of their matches"));
+    }
+
+    #[test]
+    fn invalid_top() {
+        let (shell, outputs) = run_shell(&["top 2", "top 0", "more"]);
+        assert!(outputs[2].contains("Invalid top '0'"));
+        // The top is not changed
+        assert_eq!(shell.top, Some(Top::Number(2)));
+        assert!(outputs[3].contains("Showing matches 3 to 4"));
+    }
+
+    #[test]
+    fn more_when_nothing_is_loaded() {
+        let (_, outputs) = run_shell_on(&["more", "top 1", "more"], None, |_| {});
+        assert!(outputs[1].contains(NOTHING_LOADED));
+        assert!(outputs[3].contains(NOTHING_LOADED));
+    }
+
+    #[test]
+    fn more_without_top() {
+        let (_, outputs) = run_shell(&["more"]);
+        assert!(outputs[1].contains("All matches of the search are shown."));
+    }
+
+    #[test]
+    fn suggests_top() {
+        // "There are 157 results, would you like to only show the top 10?"
+        let (shell, outputs) = run_shell(&["search", "search", "include:\"CTF Flag\""]);
+        let found = shell.search().len();
+        let suggestion =
+            format!("Type 'top {SUGGESTED_TOP}' to only see the {SUGGESTED_TOP} most likely");
+        assert!(outputs[1].contains(&suggestion), "{}", outputs[1]);
+        // Only once
+        assert!(!outputs[2].contains(&suggestion));
+        assert!(found < 20);
+        assert!(!outputs[3].contains(&suggestion));
+    }
+
+    #[test]
+    fn does_not_suggest_top_for_few_matches() {
+        let (_, outputs) = run_shell(&["include:\"CTF Flag\""]);
+        assert!(!outputs[1].contains("Type 'top"));
+    }
+
+    #[test]
+    fn top_option() {
+        let (shell, outputs) = run_shell_on(&["search", "more"], Some(&["fixtures/file"]), |o| {
+            o.top = Some(Top::parse("2").unwrap());
+        });
+        assert_eq!(shell.top, Some(Top::Number(2)));
+        assert_eq!(matched_texts(&outputs[1]).len(), 2);
+        assert!(outputs[2].contains("Showing matches 3 to 4"));
+    }
+
+    #[test]
+    fn more_does_not_show_file_signatures_again() {
+        let directory = std::env::temp_dir().join(format!(
+            "pywhat-top-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        std::fs::create_dir_all(&directory).unwrap();
+        let image = directory.join("flags.png");
+        std::fs::write(&image, b"\x89PNG\r\n\x1a\n\nTHM{a}\nTHM{b}\nTHM{c}\n").unwrap();
+        let image_path = image.to_string_lossy().into_owned();
+        let (_, outputs) = run_shell_on(&["top 1", "more"], Some(&[image_path.as_str()]), |_| {});
+        std::fs::remove_dir_all(&directory).unwrap();
+        assert!(
+            outputs[1].contains("File Identified: flags.png"),
+            "{}",
+            outputs[1]
+        );
+        assert_eq!(matched_texts(&outputs[1]), ["THM{a}"]);
+        assert!(!outputs[2].contains("File Identified"));
+        assert_eq!(matched_texts(&outputs[2]), ["THM{b}"]);
+    }
+
+    #[test]
+    fn load_starts_again() {
+        let (_, outputs) = run_shell(&["top 1", "more", "load fixtures/file", "more"]);
+        assert!(outputs[2].contains("Showing matches 2 to 2"));
+        assert!(outputs[4].contains("Showing the 1 most likely of"));
+    }
+
+    #[test]
+    fn top_json() {
+        let (_, outputs) = run_shell_on(&["top 2"], Some(&["fixtures/file"]), |o| o.json = true);
+        let line = outputs[1]
+            .lines()
+            .find(|line| line.starts_with('{'))
+            .expect("JSON output");
+        let identified: serde_json::Value = serde_json::from_str(line).unwrap();
+        assert_eq!(identified["Regexes"]["file"].as_array().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn top_and_key() {
+        let (shell, outputs) =
+            run_shell_on(&["top 4"], Some(&["fixtures/file"]), |o| o.key = Key::Name);
+        let mut likely = most_likely_names(&shell, 4);
+        likely.sort();
+        assert_eq!(shown_names(&outputs[1]), likely);
+    }
+
+    #[test]
+    fn top_completion() {
+        let (shell, _) = run_shell(&[]);
+        let completion = shell.completion();
+        assert_eq!(
+            completion.complete_top("", "top ", 4, 4),
+            [
+                SUGGESTED_TOP.to_string(),
+                "5%".to_string(),
+                "all".to_string()
+            ]
+        );
+        assert_eq!(completion.complete_top("a", "top a", 4, 5), ["all"]);
+        assert!(completion
+            .completenames("to", "to", 0, 2)
+            .contains(&"top".to_string()));
+        assert!(completion
+            .completenames("mo", "mo", 0, 2)
+            .contains(&"more".to_string()));
+    }
+
+    #[test]
+    fn help_of_top_and_more() {
+        let (_, outputs) = run_shell(&["help", "help top", "help more"]);
+        assert!(outputs[1].contains("top") && outputs[1].contains("more"));
+        assert!(
+            outputs[2].starts_with("top [N, N% or all]\n"),
+            "{}",
+            outputs[2]
+        );
+        assert!(outputs[3].starts_with("more\n"), "{}", outputs[3]);
+    }
+
+    // The tests of interactive mode in tests/test_processors.py
+
+    const TIMESTAMPS_SEARCH: &str = "include:\"UNIX Timestamp\", rarity:\"0:\"";
+    /// The date of 1637093119 (issue #234).
+    const DATE: &str = "Date: November 16, 2021 8:05:19 PM UTC";
+
+    fn unix_timestamp_description() -> String {
+        crate::data::regexes()
+            .iter()
+            .find(|entry| entry.name == "Unix Timestamp")
+            .and_then(|entry| entry.description.clone())
+            .expect("the description of Unix Timestamp")
+    }
+
+    #[test]
+    fn adds_dates_to_unix_timestamps() {
+        let (_, outputs) = run_shell_on(&[TIMESTAMPS_SEARCH], Some(&["1637093119"]), |_| {});
+        let description = unix_timestamp_description();
+        assert!(outputs
+            .concat()
+            .contains(&format!("Description: {description}. {DATE}\n")));
+    }
+
+    #[test]
+    fn disable_processing() {
+        let (_, outputs) = run_shell_on(&[TIMESTAMPS_SEARCH], Some(&["1637093119"]), |o| {
+            o.identifier = Identifier::new(
+                Filter::default().with_min_rarity(0.0),
+                Filter::default(),
+                Vec::new(),
+            );
+        });
+        let output = outputs.concat();
+        let description = unix_timestamp_description();
+        assert!(output.contains(&format!("Description: {description}\n")));
+        assert!(!output.contains("Date:"));
+    }
 }

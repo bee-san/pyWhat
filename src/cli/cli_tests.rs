@@ -282,3 +282,19 @@ fn cli_map_with_verify() {
     assert!(output.contains(GOOGLE_VALID));
     assert_eq!(requests.lock().unwrap().len(), 1);
 }
+
+#[test]
+fn cli_verify_interactive() {
+    // tests/test_google_api_key.py::test_cli_verify_interactive
+    let (key, _) = google_keys();
+    let (google, requests) = invalid_google();
+    let (code, stdout, stderr) = run_with(
+        &["--interactive", "--verify", &key],
+        b"include:\"Google\"\n",
+        &google,
+    );
+    assert_eq!(code, 0, "{stdout}{stderr}");
+    let output = stdout.split_whitespace().collect::<Vec<_>>().join(" ");
+    assert!(output.contains(GOOGLE_INVALID), "{output}");
+    assert_eq!(*requests.lock().unwrap(), [key]);
+}
