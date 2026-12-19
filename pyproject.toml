@@ -24,17 +24,12 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Rust",
 ]
-dependencies = [
-    "click>=8.0.0,<9.0.0",
-    "rich>=11.0.0",
-]
-
-[project.optional-dependencies]
-optimize = ["orjson>=3.6.1,<4.0.0"]
+# Everything is in the extension module (Rust): no dependencies
+dependencies = []
 
 [project.scripts]
-pywhat = "pywhat.cli:main"
-what = "pywhat.cli:main"
+pywhat = "pywhat._pywhat:main"
+what = "pywhat._pywhat:main"
 
 [project.urls]
 Documentation = "https://github.com/bee-san/pyWhat/wiki"
@@ -63,18 +58,8 @@ line_length = 88
 
 [tool.mypy]
 ignore_missing_imports = true
-# mypy 0.990 stopped making the arguments whose default is None Optional, which the
-# code relies on (identifier.py)
-implicit_optional = true
-
-[[tool.mypy.overrides]]
-# Cmd.default() returns what onecmd() returns, a flag that stops the shell, but typeshed
-# says it returns None
-module = "pywhat.interactive"
-disable_error_code = ["override"]
 
 [tool.pytest.ini_options]
 addopts = "--black --isort --flake8 --mypy"
-# pytest's defaults, and target/, where cargo builds the Rust crate (and scripts/golden.py
-# copies the repository)
+# pytest's defaults, and target/, where cargo builds the Rust crate
 norecursedirs = ["*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}", "target"]

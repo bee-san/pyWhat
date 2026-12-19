@@ -175,6 +175,31 @@ impl Filter {
         }
     }
 
+    /// Whether something with this rarity, these tags and these names is in the filter, as
+    /// `regex in filter` is for any regex dict in Python (a processor may have changed its
+    /// tags). With every tag included, it needs one of the database's tags.
+    pub fn contains_labels(&self, rarity: f64, tags: &[&str], names: &[&str]) -> bool {
+        if !(self.min_rarity <= rarity && rarity <= self.max_rarity) {
+            return false;
+        }
+        let labels = || tags.iter().chain(names).copied();
+        let included = match &self.tags {
+            Some(included) => !included.is_disjoint(labels()),
+            None => !Labels::new(crate::data::tags()).is_disjoint(labels()),
+        };
+        included && self.exclude_tags.is_disjoint(labels())
+    }
+
+    /// The included tags and names, in lower case, or `None` for every tag.
+    pub fn included_tags(&self) -> Option<Vec<&str>> {
+        self.tags.as_ref().map(|tags| tags.iter().collect())
+    }
+
+    /// The excluded tags and names, in lower case.
+    pub fn excluded_tags(&self) -> Vec<&str> {
+        self.exclude_tags.iter().collect()
+    }
+
     /// The regexes in the filter, in database order (`Distribution(filter).get_regexes()`).
     pub fn regexes(&self) -> Vec<&'static RegexEntry> {
         regexes()

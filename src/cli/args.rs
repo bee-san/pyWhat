@@ -1,4 +1,4 @@
-//! The command line, parsed the way click 8.1 parses `pywhat/what.py`'s options: long
+//! The command line, parsed the way click 8.1 parsed pyWhat 5's options (`pywhat/what.py`): long
 //! options with `=` or the next argument as their value, multi-letter "short" options
 //! such as `-br` (click treats them as long options), clusters of one-letter options
 //! (`-ok name`), `--` before inputs that start with `-`, and unknown options taken as

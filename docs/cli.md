@@ -1,14 +1,13 @@
-# The `what` command in Rust
+# The `what` command
 
-`cargo install pywhat` installs `what` and `pywhat`: the command line of the Python package in
-Rust, with the same options, defaults, help, error messages and exit codes (`what --help`), and the
-same output. `pywhat::cli::main(std::env::args_os())` runs it and returns the exit code. Both
-binaries do just that. The `pywhat` and `what` commands of the Python package (`pywhat/cli.py`)
-run it too, through `pywhat._pywhat.cli_main` and `pywhat::cli::main_python`, `--interactive`
-included; with `PYWHAT_PYTHON_CLI=1`, or without the extension module, they run the click CLI of
-`pywhat/what.py` instead. It is the crate's `cli`
-feature, and `--verify` is its `verify` feature (both are default features, and add nothing on
-wasm32).
+`cargo install pywhat` installs `what` and `pywhat`: pyWhat's command line, with the options,
+defaults, help, error messages and exit codes of pyWhat 5's click CLI (`what --help`), and the same
+output. `pywhat::cli::main(std::env::args_os())` runs it and returns the exit code. Both binaries
+do just that. The `pywhat` and `what` commands of the Python package run it too
+(`pywhat._pywhat.main`, through `pywhat::cli::main_python`), and so does `python -m pywhat`. It is
+the crate's `cli` feature, and `--verify` is its `verify` feature (both are default features, and
+add nothing on wasm32). Until 6.0 (#291), the Python package had its own CLI on click and rich;
+"the Python CLI" below is that one.
 
 - The arguments are parsed the way click parses them: `-br`, `-db` and the other options with
   several letters after one `-`, clusters such as `-ok name`, `--top=5`, `--` before inputs that
@@ -27,7 +26,7 @@ wasm32).
   does (rustls-platform-verifier), and has no list of its own. The verifier is `pywhat::cli::verify::GoogleApiKeyVerifier`, a
   `Processor` whose `with_http` takes the HTTP call, so that tests don't send anything.
 - `--interactive` runs the interactive mode of `src/cli/interactive.rs` and `src/cli/query.rs`,
-  a port of `pywhat/interactive.py`: the same commands, searches, error messages, paging and
+  a port of the Python package's `pywhat/interactive.py`: the same commands, searches, error messages, paging and
   output, with the options of the command line (`--rarity`, `--include` and `--exclude` are the
   search to start with). It prints what the Python version printed, including rich's wrapping
   of its messages at the width of the terminal and its columns of tags.
@@ -82,22 +81,13 @@ wasm32).
   does nothing at the prompt when stdin is not a terminal; in Python both raised
   `KeyboardInterrupt`, which cancelled the command or the line.
 
-## Parity tests
+## Tests
 
-`scripts/parity_cli.py` runs 288 command lines with both CLIs and compares their stdout, their
-stderr (unless Python stops with a traceback) and their exit codes: every case of
-`tests/test_click.py` (read from it), every option on `fixtures/file`, the examples of the README
-and of the help, and corner cases of the argument parser, of stdin, of files and of markup. Python runs with glob listing directories in name order, so that the output of directories
-can be compared byte for byte. `tests/conftest.py` runs `tests/test_click.py` against the binary
-when `PYWHAT_CLI` is set:
-
-```sh
-cargo build --release
-python scripts/parity_cli.py
-PYWHAT_CLI=target/release/what pytest -o addopts="" tests/test_click.py
-```
-
-The Rust workflow runs both on every pull request.
+`tests/cli.rs` (and `tests/cli/`) runs the `what` binary: the cases of the Python CLI's test file
+`tests/test_click.py`, ported (#319), the argument parser, the output formats and interactive
+mode. Until the Python CLI was removed, `scripts/parity_cli.py` also compared the stdout, stderr
+and exit codes of 299 command lines with it on every pull request: 289 were the same, and the 10
+others are the differences above.
 
 ## Measurements
 

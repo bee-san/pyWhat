@@ -144,3 +144,36 @@ fn and_with_names_selects_the_regex() {
     ));
     assert_eq!(names_of(&both), ["Ethereum (ETH) Wallet Address"]);
 }
+
+// What the Python package's Filter asks of a filter (py/src/filter.rs)
+
+#[test]
+fn contains_labels_of_a_changed_regex() {
+    // `regex in filter` for a regex dict that a processor changed: its own tags and rarity
+    let networking = filter(Some(&["Networking"]), &["IPv4"], 0.1, 1.0);
+    let name = "Internet Protocol (IP) Address Version 6";
+    assert!(networking.contains_labels(0.5, &["Networking"], &[name]));
+    assert!(!networking.contains_labels(0.05, &["Networking"], &[name]));
+    assert!(!networking.contains_labels(0.5, &["Networking", "IPv4"], &[name]));
+    assert!(!networking.contains_labels(0.5, &["Finance"], &["Not a name"]));
+    // A name counts like a tag, case-insensitively
+    assert!(networking.contains_labels(0.5, &[], &["networking"]));
+    // Every tag: anything with one of the database's tags
+    let every = Filter::default();
+    assert!(every.contains_labels(0.5, &["Finance"], &[]));
+    assert!(!every.contains_labels(0.5, &["Not a tag"], &["Not a name"]));
+}
+
+#[test]
+fn included_and_excluded_tags() {
+    let f = filter(Some(&["Networking", "BTC Wallet"]), &["IPv4"], 0.1, 1.0);
+    let mut included = f.included_tags().unwrap();
+    included.sort_unstable();
+    assert_eq!(included, ["btc wallet", "networking"]);
+    assert_eq!(f.excluded_tags(), ["ipv4"]);
+    assert_eq!(Filter::default().included_tags(), None);
+    assert!(Filter::default().excluded_tags().is_empty());
+    assert!(tags()
+        .iter()
+        .all(|tag| Filter::default().contains_labels(1.0, &[tag], &[])));
+}

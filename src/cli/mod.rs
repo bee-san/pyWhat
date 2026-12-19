@@ -1,6 +1,6 @@
 //! The `what` and `pywhat` commands, with the options, the output and the exit codes of
-//! the Python package's CLI (`pywhat/what.py`): `pywhat::cli::main` is what both binaries
-//! run, and `pywhat::cli::main_python` is what the Python package's commands call.
+//! pyWhat 5's CLI (`pywhat/what.py`, on click and rich): `pywhat::cli::main` is what both
+//! binaries run, and `pywhat::cli::main_python` is what the Python package's commands call.
 //!
 //! ```no_run
 //! // src/bin/what.rs

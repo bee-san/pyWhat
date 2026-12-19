@@ -511,6 +511,7 @@ mod tests {
             fragment: false,
             start: 0,
             end: matched.len(),
+            extension: None,
         }
     }
 

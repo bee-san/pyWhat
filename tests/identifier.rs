@@ -750,6 +750,150 @@ mod files {
         }
     }
 
+    /// What a search finds, as (kind, location, matched text or file extension).
+    fn described(item: &Found) -> (&'static str, String, String) {
+        match item {
+            Found::Match { location, found } => ("match", location.clone(), found.matched.clone()),
+            Found::FileSignature {
+                location,
+                signature,
+            } => (
+                "signature",
+                location.clone(),
+                signature["Filename Extension"].to_string(),
+            ),
+        }
+    }
+
+    #[test]
+    fn search_inputs_finds_what_iter_identify_finds() {
+        let identifier = Identifier::default();
+        let inputs = inputs(&["fixtures", "THM{hello}", "fixtures/test/file"]);
+        let mut expected = Vec::new();
+        identifier.iter_identify(
+            &inputs,
+            FILES,
+            &mut |item| {
+                expected.push(described(&item));
+                true
+            },
+            &mut |_, _| panic!("unreadable"),
+        );
+        let found: Vec<_> = identifier
+            .search_inputs(inputs, FILES)
+            .map(|item| described(&item.unwrap()))
+            .collect();
+        assert!(!found.is_empty());
+        assert_eq!(found, expected);
+    }
+
+    #[test]
+    fn search_inputs_is_lazy() {
+        // A text is searched when the iterator gets to it
+        let dir = TempDir::new("lazy");
+        for name in ["a", "b", "c"] {
+            std::fs::write(dir.0.join(name), format!("THM{{{name}}}")).unwrap();
+        }
+        let searched = Mutex::new(Vec::new());
+        let mut search = Identifier::default()
+            .search_inputs(vec![dir.text()], FILES)
+            .with_progress(Box::new(|p: Progress<'_>| {
+                searched.lock().unwrap().push(p.location.to_string())
+            }));
+        let first = described(&search.next().unwrap().unwrap());
+        assert_eq!(first, ("match", format!("{SEP}a"), "THM{a}".to_string()));
+        let mut locations = searched.lock().unwrap().clone();
+        locations.dedup();
+        assert_eq!(locations, [format!("{SEP}a")]);
+        let rest: Vec<_> = search.map(|item| described(&item.unwrap()).2).collect();
+        assert_eq!(rest, ["THM{b}", "THM{c}"]);
+    }
+
+    #[test]
+    fn search_inputs_stops() {
+        // Interactive mode's Ctrl-C: `stop` is asked before every file and regex search
+        let dir = TempDir::new("stop");
+        for name in ["a", "b"] {
+            std::fs::write(dir.0.join(name), format!("THM{{{name}}}")).unwrap();
+        }
+        let files_started = AtomicUsize::new(0);
+        let found: Vec<_> = Identifier::default()
+            .search_inputs(vec![dir.text()], FILES)
+            .with_progress(Box::new(|p: Progress<'_>| {
+                if p.regex.is_none() {
+                    files_started.fetch_add(1, Ordering::SeqCst);
+                }
+            }))
+            .with_stop(Box::new(|| files_started.load(Ordering::SeqCst) >= 1))
+            .map(|item| described(&item.unwrap()).2)
+            .collect();
+        // The first file is searched, the second never starts
+        assert_eq!(found, ["THM{a}"]);
+        let stopped_at_once: Vec<_> = Identifier::default()
+            .search_inputs(vec![dir.text()], FILES)
+            .with_stop(Box::new(|| true))
+            .collect();
+        assert!(stopped_at_once.is_empty());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn search_inputs_reports_unreadable_files() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = TempDir::new("unreadable");
+        let path = dir.0.join("secret");
+        std::fs::write(&path, "THM{x}").unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o000)).unwrap();
+        if std::fs::read(&path).is_ok() {
+            return; // root reads it anyway
+        }
+        let path_text = path.to_string_lossy().into_owned();
+        let items: Vec<_> = Identifier::default()
+            .search_inputs(vec![path_text.clone(), "THM{y}".to_string()], FILES)
+            .collect();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
+        let unreadable = items[0].as_ref().unwrap_err();
+        assert_eq!(unreadable.location, path_text);
+        assert_eq!(unreadable.path, path);
+        assert_eq!(
+            unreadable.error.kind(),
+            std::io::ErrorKind::PermissionDenied
+        );
+        assert_eq!(described(items[1].as_ref().unwrap()).2, "THM{y}");
+    }
+
+    #[test]
+    fn progress_tells_every_regex_start_once() {
+        // Over 4 KB the regexes are searched for in parallel, and the calls that report the
+        // end of a search are mixed in: `started` tells the start of every regex search, once,
+        // which is what Python's progress callback gets (py/src/identifier.rs)
+        let identifier = Identifier::default();
+        let started = Mutex::new(Vec::new());
+        let text = "thm{x} 192.168.0.1 ".repeat(1000);
+        identifier.iter_identify_with_progress(
+            &[text],
+            TEXT,
+            &mut |_| true,
+            &mut |_, _| {},
+            &|p: Progress<'_>| {
+                if let Some(name) = p.started {
+                    assert_eq!(p.files_done, 0);
+                    started.lock().unwrap().push(name);
+                }
+            },
+        );
+        let mut started = started.into_inner().unwrap();
+        started.sort_unstable();
+        let mut names: Vec<&str> = identifier
+            .filter()
+            .regexes()
+            .iter()
+            .map(|e| e.name.as_str())
+            .collect();
+        names.sort_unstable();
+        assert_eq!(started, names);
+    }
+
     #[test]
     fn identify_progress_texts_of_a_file() {
         // Every regex is searched for in the name of the file too

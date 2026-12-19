@@ -180,3 +180,23 @@ fn checksums_filter_out_wrong_matches() {
         );
     }
 }
+
+#[test]
+fn every_validator_has_a_name() {
+    // pywhat.validators.VALIDATORS in Python: every validator that a regex names, once
+    let names: Vec<&str> = pywhat::validators::validators()
+        .map(|(name, _)| name)
+        .collect();
+    let mut unique = names.clone();
+    unique.sort_unstable();
+    unique.dedup();
+    assert_eq!(unique.len(), names.len());
+    for entry in regexes() {
+        if let Some(name) = &entry.validator {
+            assert!(names.contains(&name.as_str()), "{name}");
+        }
+    }
+    for (name, function) in pywhat::validators::validators() {
+        assert_eq!(validator(name).map(|v| v as usize), Some(function as usize));
+    }
+}

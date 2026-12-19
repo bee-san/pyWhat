@@ -1,6 +1,7 @@
 //! Tests of the `what` command: its argument parser and its output formats. They run the
 //! binary that cargo built, without a terminal, so there are no colours and no progress
-//! bars. `scripts/parity_cli.py` compares the output with the Python CLI's.
+//! bars. The cases of the Python CLI's tests (tests/test_click.py, until #291 removed it) are in
+//! tests/cli/.
 //!
 //! Without the `cli` feature there is no binary, and nothing to test. (A `[[test]]` entry with
 //! `required-features` would do the same, but the sdist of the Python package has no `tests/`,

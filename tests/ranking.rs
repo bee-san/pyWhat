@@ -26,6 +26,7 @@ fn found(name: &str, rarity: f64, fragment: bool) -> Match {
         fragment,
         start: 0,
         end: 1,
+        extension: None,
     }
 }
 

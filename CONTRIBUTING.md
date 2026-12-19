@@ -23,7 +23,13 @@ Secret scanners take fake API keys, like a Stripe or Shopify key, for leaked sec
 
 ## Running the tests
 
-The Python package searches with the regex engine of the Rust crate at the root of the repository, through its extension module `pywhat._pywhat` (`py/`). Building it needs [Rust](https://rustup.rs):
+pyWhat is the Rust crate at the root of the repository; the Python package is its extension module `pywhat._pywhat` (`py/`) and the modules that re-export it. Building either needs [Rust](https://rustup.rs). Most tests are the crate's:
+
+```console
+$ cargo test
+```
+
+The tests of the Python API are in `tests/python/`:
 
 ```console
 $ pip install -r requirements.txt
@@ -31,4 +37,4 @@ $ pip install -e .     # builds the extension into pywhat/; run it again after c
 $ pytest
 ```
 
-`nox` runs the tests the way CI does. The Rust crate has tests of its own (`cargo test`), see [docs/rust.md](docs/rust.md).
+`nox` runs the Python tests the way CI does. [docs/rust.md](docs/rust.md) has the crate's API and how the Python package maps onto it.

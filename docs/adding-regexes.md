@@ -93,9 +93,8 @@ key.
 
 ## Examples
 
-- Valid examples are run as tests in both packages (`tests/test_regex_identifier.py`,
-  `tests/examples.rs`): a valid example must be identified as this regex, an invalid one must
-  not be.
+- The examples are run as tests (`tests/examples.rs`): a valid example must be identified as
+  this regex, an invalid one must not be.
 - Add invalid examples that are near misses: one character too few or too many, a wrong
   prefix, a wrong checksum, the wrong case.
 - Write fake API keys as a list of parts (`["sk_live_", "abc..."]`), which pyWhat joins when it
@@ -104,8 +103,8 @@ key.
 ## Validators (checksums)
 
 If the format has a checksum, the regex must name it in `Validator`, and its matches must pass
-it (`ValidatorProcessor` in Python, `processors::Validator` in Rust, both default processors).
-The validators in `pywhat/validators/__init__.py` and `src/validators/mod.rs`:
+it (`processors::Validator`, `ValidatorProcessor` in Python, a default processor). The
+validators in `src/validators/mod.rs`, which Python has as `pywhat.validators`:
 
 | Validator | For | Random strings that pass |
 |---|---|---|
@@ -119,22 +118,18 @@ The validators in `pywhat/validators/__init__.py` and `src/validators/mod.rs`:
 A new checksum (ISBN, ISSN, IBAN mod-97, VIN, Bech32, ...) goes into the files of its area,
 which no other area's pull request changes:
 
-- `pywhat/validators/<area>.py`: the function and its name in that module's `VALIDATORS`;
-- `src/validators/<area>.rs`: the same function in Rust, with the same results, in that
-  module's table;
-- `tests/test_validators_<area>.py` (a new file) and a `#[cfg(test)]` module in
-  `src/validators/<area>.rs`: valid and invalid cases, the same in both;
+- `src/validators/<area>.rs`: the function and its name in that module's `VALIDATORS` table
+  (`pywhat.validators` in Python gets it from there);
+- a `#[cfg(test)]` module in `src/validators/<area>.rs`: valid and invalid cases;
 - its factor in the `<area>` block of `area_validator_factor` in `tests/charset_only.rs`: the
   share of the regex's random matches that pass the validator (not of all random strings:
   if the regex already fixes part of the checksum, the share is higher).
 
-Validators use the Python standard library and pure Rust only: the crate builds for wasm32 and
-the wheel has no dependencies for them. Don't add crates to `Cargo.toml` or Python packages for
+Validators are pure Rust: the crate builds for wasm32. Don't add crates to `Cargo.toml` for
 them without the maintainers' agreement: two areas that each add one conflict in `Cargo.toml` and
-`Cargo.lock`. (Keccak-256 for EIP-55 isn't in `hashlib`, whose
-`sha3_256` is NIST SHA-3; write it out or leave the checksum out.) Add an invalid example
-with a wrong checksum, and document the validator in its module's docstring rather than in the
-table above.
+`Cargo.lock`. (Keccak-256 for EIP-55 would have to be written out, or the checksum left out.)
+Add an invalid example with a wrong checksum, and document the validator in its module's doc
+comment rather than in the table above.
 
 ## Rarity
 
@@ -177,15 +172,9 @@ none. Put the before and after numbers in the pull request.
 
 - `cargo xtask format-regex` writes the regex files in their format (`json.dumps(indent=3)`,
   non-ASCII characters as `\uXXXX`); it must leave them unchanged.
-- Python: `pytest` on Python 3.8 and 3.10, as CI runs it (`nox`).
 - Rust: `cargo fmt --all -- --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`
   (the examples, the regex-crate allowlist and the `Charset Only` tags).
-- The golden test, which checks that Rust finds exactly what Python finds:
+- Python: `pytest` (`tests/python/`, the Python API) on Python 3.8 and 3.10, as CI runs it
+  (`nox`).
 
-  ```sh
-  python scripts/golden.py    # writes target/golden.jsonl and target/golden-files.jsonl
-  PYWHAT_GOLDEN=target/golden.jsonl PYWHAT_GOLDEN_FILES=target/golden-files.jsonl \
-      cargo test --release --test golden -- --nocapture
-  ```
-
-  It must report 0 differences. CI runs all of these on every pull request.
+CI runs all of these on every pull request.

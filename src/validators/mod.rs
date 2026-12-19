@@ -1,4 +1,4 @@
-//! Checksums of the formats that have one, a port of `pywhat/validators/`. A regex names
+//! Checksums of the formats that have one. A regex names
 //! its validator in its `"Validator"` in the regex files, and
 //! [`crate::processors::Validator`] filters out the matches that fail it.
 
@@ -17,17 +17,38 @@ const CASHADDR_GENERATOR: [u64; 5] = [
     0x1E_4F43_E470,
 ];
 
+/// The validators of the regex files that aren't in an area's module.
+const VALIDATORS: Table = &[
+    ("luhn", luhn),
+    ("base58check", base58check),
+    ("ripple-base58check", ripple_base58check),
+    ("cashaddr", cashaddr),
+    ("tc-kimlik", tc_kimlik),
+    ("facebook-access-token", facebook_access_token),
+];
+
 /// The validator called `name` in the regex files, if there is one.
 pub fn validator(name: &str) -> Option<fn(&str) -> bool> {
-    Some(match name {
-        "luhn" => luhn,
-        "base58check" => base58check,
-        "ripple-base58check" => ripple_base58check,
-        "cashaddr" => cashaddr,
-        "tc-kimlik" => tc_kimlik,
-        "facebook-access-token" => facebook_access_token,
-        _ => return area_validator(name),
-    })
+    validators()
+        .find(|(validator, _)| *validator == name)
+        .map(|(_, function)| function)
+}
+
+/// Every validator, with the name that the regex files call it by.
+pub fn validators() -> impl Iterator<Item = (&'static str, fn(&str) -> bool)> {
+    [
+        VALIDATORS,
+        crypto::VALIDATORS,
+        cloud::VALIDATORS,
+        ctf::VALIDATORS,
+        network::VALIDATORS,
+        ids::VALIDATORS,
+        files::VALIDATORS,
+        social::VALIDATORS,
+    ]
+    .into_iter()
+    .flatten()
+    .copied()
 }
 
 /// A table of validators: their names in the regex files, and their functions.
@@ -43,16 +64,6 @@ mod files;
 mod ids;
 mod network;
 mod social;
-
-fn area_validator(name: &str) -> Option<fn(&str) -> bool> {
-    crypto::validator(name)
-        .or_else(|| cloud::validator(name))
-        .or_else(|| ctf::validator(name))
-        .or_else(|| network::validator(name))
-        .or_else(|| ids::validator(name))
-        .or_else(|| files::validator(name))
-        .or_else(|| social::validator(name))
-}
 
 /// The Luhn check of payment card numbers. Whitespace and dashes between the digits are
 /// ignored; anything else that isn't an ASCII digit fails.

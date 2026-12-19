@@ -425,6 +425,7 @@ mod tests {
             regexes_done: 3,
             regexes: 10,
             regex: Some("Uniform Resource Locator (URL)"),
+            started: Some("Uniform Resource Locator (URL)"),
         });
         std::thread::sleep(Duration::from_millis(300));
         assert_eq!(*terminal.0.lock().unwrap(), "", "nothing before {DELAY:?}");
@@ -452,6 +453,7 @@ mod tests {
             regexes_done: 0,
             regexes: 10,
             regex: Some("URL"),
+            started: Some("URL"),
         });
         bars.finish();
         assert!(started.elapsed() < DELAY);

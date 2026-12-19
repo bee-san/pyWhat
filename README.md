@@ -26,13 +26,6 @@ Well, with `what` all you have to do is ask `what "0x52908400098527886E0F7030069
 
 ```$ pip3 install pywhat```
 
-or
-
-```shell
-# installs optional dependencies that may improve the speed
-$ pip3 install pywhat[optimize] 
-```
-
 ## 🦀 Using Cargo
 
 From pyWhat 6, `What` is written in Rust, and the `pywhat` crate installs the same `what` and `pywhat` commands without Python:
@@ -225,7 +218,7 @@ To verify keys with the API, like `--verify`, add the verifiers to the processor
 
 To link coordinates to OpenStreetMap, like `--map osm`, add `OpenStreetMapProcessor()` from `pywhat.processors` to the processors. The link of a match is then its `"Link"`, and `pywhat.printer.get_link(match)` gives the link of any match.
 
-To get the matches while a search goes on, `iter_identify()` is a generator which yields what `identify()` finds as soon as it is found, as `(kind, location, value)`: `kind` is `"File Signatures"` or `"Regexes"`, `location` is the file (or `"text"`) and `value` is the file signature or the match. `identify()`, `identify_inputs()` and `iter_identify()` also call `progress`, if it is given, with a `Progress` before every regex they search for and once a file has been searched:
+To get the matches while a search goes on, `iter_identify()` is an iterator which yields what `identify()` finds as soon as a text or file has been searched, as `(kind, location, value)`: `kind` is `"File Signatures"` or `"Regexes"`, `location` is the file (or `"text"`) and `value` is the file signature or the match. `identify()`, `identify_inputs()` and `iter_identify()` also call `progress`, if it is given, with a `Progress` before every regex they search for and once a file has been searched:
 
 ```python
 from pywhat import Identifier
@@ -248,7 +241,7 @@ id.identify("big.log", only_text=False, progress=show)
 
 # 🦀 Rust
 
-From pyWhat 6 (in alpha), the search, the filters and the `what` command are in Rust. `pip install pywhat` installs a wheel built from the Rust crate at the root of this repository, and `cargo install pywhat` installs the commands on their own. Both read the same data files, `pywhat/Data`, so they find exactly the same things, and the Python API above doesn't change. Both commands are the Rust CLI, interactive mode included.
+From pyWhat 6 (in alpha), pyWhat is written in Rust: the crate at the root of this repository. `pip install pywhat` installs a wheel built from it, with the Python API above as a thin layer over the crate (processors, sort keys and progress callbacks written in Python still work), and no other dependencies; `cargo install pywhat` installs the commands on their own. Both are the same code, so they find exactly the same things, and both commands are the same CLI, interactive mode included.
 
 To use it from Rust:
 
@@ -265,9 +258,9 @@ for found in Identifier::default().identify("bee@skerritt.blog\nthm{a_flag}") {
 }
 ```
 
-[docs/rust.md](docs/rust.md) has the whole API and how it maps to the Python API, and [docs/cli.md](docs/cli.md) has the few differences between the command and pyWhat 5's.
+[docs/rust.md](docs/rust.md) has the whole API and how the Python API maps onto it, and [docs/cli.md](docs/cli.md) has the few differences between the command and pyWhat 5's.
 
-How much faster is it? Measured with hyperfine on a shared 64-core machine:
+How much faster is it? Measured with hyperfine on a shared 64-core machine, against the Python implementation that pyWhat 6 replaced:
 
 | Command | Rust | Python |
 |---|---|---|
