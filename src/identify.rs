@@ -962,4 +962,211 @@ mod tests {
             .identify_whole(&github_token())
             .is_empty());
     }
+
+    // Fragments, processors_by_name() and run_processors(), as tests/test_ranking.py and
+    // tests/test_processors.py check them
+
+    #[test]
+    fn inside_a_word() {
+        // (text, span in bytes, whether the span is inside a longer word)
+        for (text, (start, end), expected) in [
+            ("abc 123 def", (4, 7), false),
+            ("abc123def", (3, 6), true),
+            ("abc123 def", (3, 6), true),
+            ("abc 123def", (4, 7), true),
+            ("123", (0, 3), false),
+            ("x_123", (2, 5), true),
+            ("(123)", (1, 4), false),
+            ("THM{hello}", (0, 10), false),
+            ("abcdTHM{hello}plze", (4, 14), true),
+            // The match does not start or end with a letter or digit
+            ("a{b}c", (1, 4), false),
+            ("\u{e9}123", (2, 5), true),
+            ("abc", (1, 1), false),
+        ] {
+            assert_eq!(
+                inside_word(text, start, end),
+                expected,
+                "{text} {start}..{end}"
+            );
+        }
+    }
+
+    /// A match of some regex at `start..end` of `text`, with `rarity`.
+    fn span(text: &str, rarity: f64, start: usize, end: usize) -> Match {
+        let mut found = new_match(&regexes()[0], text, start, end);
+        found.rarity = rarity;
+        found
+    }
+
+    fn fragments(text: &str, spans: &[(f64, usize, usize)]) -> Vec<bool> {
+        let mut found: Vec<Match> = spans
+            .iter()
+            .map(|&(rarity, start, end)| span(text, rarity, start, end))
+            .collect();
+        mark_fragments(text, &mut found);
+        found.iter().map(|m| m.fragment).collect()
+    }
+
+    #[test]
+    fn fragments_of_longer_matches() {
+        // An email address, the URL in it, and another URL
+        let text = "email github@skerritt.blog, see skerritt.blog";
+        assert_eq!(
+            fragments(text, &[(0.5, 6, 26), (0.7, 13, 26), (0.7, 32, 45)]),
+            [false, true, false]
+        );
+        // A phone number in a card number; matches of the same text are not fragments of
+        // each other
+        assert_eq!(
+            fragments(
+                "4111111111111111",
+                &[(0.5, 0, 13), (0.3, 0, 16), (0.3, 0, 16)]
+            ),
+            [true, false, false]
+        );
+        // Matches with a rarity of 0 match almost anything, nothing is inside them
+        assert_eq!(
+            fragments("key: github@skerritt.blog", &[(0.0, 0, 25), (0.5, 5, 25)]),
+            [false, false]
+        );
+        // The container that ends last is not the one that starts last
+        assert_eq!(
+            fragments(
+                "aaaa bbbb cccc",
+                &[(0.5, 0, 14), (0.5, 5, 9), (0.5, 10, 14)]
+            ),
+            [false, true, true]
+        );
+    }
+
+    /// Appends text to the descriptions of the matches of its regexes, and counts its calls.
+    struct Append {
+        names: Vec<&'static str>,
+        text: &'static str,
+        calls: std::sync::atomic::AtomicUsize,
+    }
+
+    impl Append {
+        fn new(text: &'static str, names: &[&'static str]) -> Append {
+            Append {
+                names: names.to_vec(),
+                text,
+                calls: Default::default(),
+            }
+        }
+
+        fn calls(&self) -> usize {
+            self.calls.load(std::sync::atomic::Ordering::SeqCst)
+        }
+    }
+
+    impl Processor for Append {
+        fn names(&self) -> &[&str] {
+            &self.names
+        }
+
+        fn process(&self, mut found: Match) -> Option<Match> {
+            self.calls.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            let description = found.description.take().unwrap_or_default();
+            found.description = Some(description + self.text);
+            Some(found)
+        }
+    }
+
+    /// Filters out every match.
+    struct DropAll;
+
+    impl Processor for DropAll {
+        fn names(&self) -> &[&str] {
+            &["TryHackMe Flag Format"]
+        }
+
+        fn process(&self, _: Match) -> Option<Match> {
+            None
+        }
+    }
+
+    /// Changes the rarity and the tags.
+    struct Change {
+        rarity: f64,
+        tags: Option<Vec<String>>,
+    }
+
+    impl Processor for Change {
+        fn names(&self) -> &[&str] {
+            &["TryHackMe Flag Format"]
+        }
+
+        fn process(&self, mut found: Match) -> Option<Match> {
+            found.rarity = self.rarity;
+            if let Some(tags) = &self.tags {
+                found.tags = tags.clone();
+            }
+            Some(found)
+        }
+    }
+
+    /// A match of the TryHackMe flag regex, with an empty description.
+    fn thm_match() -> Match {
+        let entry = regexes()
+            .iter()
+            .find(|entry| entry.name == "TryHackMe Flag Format")
+            .unwrap();
+        let mut found = new_match(entry, "THM{hello}", 0, 10);
+        found.description = Some(String::new());
+        found
+    }
+
+    #[test]
+    fn processors_of_each_regex() {
+        let first: Arc<dyn Processor> = Arc::new(Append::new("1", &["A", "B"]));
+        let second: Arc<dyn Processor> = Arc::new(Append::new("2", &["B"]));
+        let processors = [first.clone(), second.clone()];
+        let is = |found: &[&dyn Processor], expected: &[&Arc<dyn Processor>]| {
+            found.len() == expected.len()
+                && found
+                    .iter()
+                    .zip(expected)
+                    .all(|(a, b)| std::ptr::addr_eq(*a as *const dyn Processor, Arc::as_ptr(b)))
+        };
+        assert!(is(&processors_of(&processors, "A"), &[&first]));
+        assert!(is(&processors_of(&processors, "B"), &[&first, &second]));
+        assert!(processors_of(&processors, "C").is_empty());
+        assert!(processors_of(&[], "A").is_empty());
+    }
+
+    #[test]
+    fn run_processors_in_order() {
+        let (first, second) = (Append::new("1", &[]), Append::new("2", &[]));
+        let processed = run_processors(thm_match(), &[&first, &second], &Filter::default());
+        assert_eq!(processed.unwrap().description.as_deref(), Some("12"));
+    }
+
+    #[test]
+    fn filtering_stops_processing() {
+        let after = Append::new("1", &[]);
+        assert!(run_processors(thm_match(), &[&DropAll, &after], &Filter::default()).is_none());
+        assert_eq!(after.calls(), 0);
+    }
+
+    #[test]
+    fn run_processors_filters_by_the_new_rarity() {
+        for (rarity, kept) in [(0.05, false), (0.1, true), (0.5, true), (1.0, true)] {
+            let change = Change { rarity, tags: None };
+            let processed = run_processors(thm_match(), &[&change], &Filter::default());
+            assert_eq!(processed.is_some(), kept, "{rarity}");
+        }
+    }
+
+    #[test]
+    fn run_processors_filters_by_the_new_tags() {
+        let dist = Filter::new(Some(&["CTF Flag"]), &[], 0.1, 1.0).unwrap();
+        assert!(run_processors(thm_match(), &[], &dist).is_some());
+        let retag = Change {
+            rarity: 1.0,
+            tags: Some(vec!["Media".to_string()]),
+        };
+        assert!(run_processors(thm_match(), &[&retag], &dist).is_none());
+    }
 }

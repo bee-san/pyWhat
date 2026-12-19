@@ -965,4 +965,61 @@ mod tests {
     fn quoting() {
         assert_eq!(quote("a-b_c.d~e/f g"), "a-b_c.d~e%2Ff%20g");
     }
+
+    // The cases of tests/test_google_api_key.py that ask a fake Google: google_error_reason()
+    // and the command line's --verify
+
+    #[test]
+    fn google_error_reasons() {
+        let error = |code: u16, reason: &str| {
+            serde_json::json!({
+                "error": {
+                    "code": code,
+                    "message": "API key not valid. Please pass a valid API key.",
+                    "status": "INVALID_ARGUMENT",
+                    "details": [
+                        {
+                            "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+                            "reason": reason,
+                            "domain": "googleapis.com",
+                            "metadata": {"service": "youtube.googleapis.com"},
+                        },
+                        {
+                            "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+                            "locale": "en-US",
+                            "message": "API key not valid. Please pass a valid API key.",
+                        },
+                    ],
+                }
+            })
+            .to_string()
+            .into_bytes()
+        };
+        let reason = |reason: &str| Some(PyValue::Str(reason.to_string()));
+        assert_eq!(
+            google_error_reason(&error(400, "API_KEY_INVALID")),
+            reason("API_KEY_INVALID")
+        );
+        assert_eq!(
+            google_error_reason(&error(403, "SERVICE_DISABLED")),
+            reason("SERVICE_DISABLED")
+        );
+        for body in [
+            &br#"{"error": {"code": 500, "message": "Internal error"}}"#[..],
+            br#"{"error": {"details": ["x"]}}"#,
+            br#"{"error": "x"}"#,
+            br#"{"kind": "youtube#i18nLanguageListResponse"}"#,
+            b"[]",
+            b"<html>Bad Gateway</html>",
+            b"\xff\xfe",
+            b"",
+        ] {
+            assert_eq!(
+                google_error_reason(body),
+                None,
+                "{}",
+                String::from_utf8_lossy(body)
+            );
+        }
+    }
 }

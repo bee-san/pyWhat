@@ -457,4 +457,67 @@ mod tests {
         assert!(started.elapsed() < DELAY);
         assert_eq!(printable("a\x1b[1mb\u{85}"), "a[1mb");
     }
+
+    // The rendering cases of tests/test_progress.py
+
+    #[test]
+    fn lines_without_regexes() {
+        // e.g. if no regex has the tags of --include
+        let state = State {
+            seen: true,
+            location: "text".into(),
+            files_done: 0,
+            files: 1,
+            regexes_done: 0,
+            regexes: 0,
+            regex: None,
+        };
+        assert!(lines(&state, 0, 100, Colors::PLAIN)[0].contains(" 100% "));
+    }
+
+    #[test]
+    fn names_are_printed_literally() {
+        // Names are not markup, and control characters are left out
+        let state = State {
+            seen: true,
+            location: "[bold]a[/bold]\x1b[2J.txt".into(),
+            files_done: 0,
+            files: 2,
+            regexes_done: 0,
+            regexes: 10,
+            regex: Some("[/]"),
+        };
+        let output = lines(&state, 0, 100, Colors::PLAIN).join("\n");
+        assert!(output.contains("[bold]a[/bold][2J.txt"), "{output}");
+        assert!(output.contains("[/]"));
+        assert!(!output.contains('\x1b'));
+    }
+
+    #[test]
+    fn elapsed_time() {
+        assert_eq!(elapsed(65), "0:01:05");
+        let line = &lines(&state(1, 75, "a"), 65, 100, Colors::PLAIN)[0];
+        assert!(line.contains(" 0:01:05 "), "{line}");
+    }
+
+    #[test]
+    fn long_names_are_cut_off() {
+        // A bar is a line, names that are too long are cut off
+        let state = State {
+            seen: true,
+            location: "/a/very/long/path/".repeat(5),
+            files_done: 1,
+            files: 3,
+            regexes_done: 15,
+            regexes: 150,
+            regex: Some(Box::leak("Regex ".repeat(20).into_boxed_str())),
+        };
+        let lines = lines(&state, 0, 60, Colors::PLAIN);
+        assert_eq!(lines.len(), 2);
+        for line in &lines {
+            assert!(line.chars().count() <= 60 && line.ends_with('…'), "{line}");
+        }
+        assert!(lines[0].contains(" 1/3 "));
+        assert!(lines[1].contains(" 10% "));
+    }
 }

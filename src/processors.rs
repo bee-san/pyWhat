@@ -365,6 +365,66 @@ mod tests {
         );
     }
 
+    // The cases of tests/test_processors.py: timestamp_to_datetime() and format_datetime()
+
+    #[test]
+    fn timestamps_to_dates_like_python() {
+        for (timestamp, unit, date) in [
+            ("1637093119", 1_000_000, "November 16, 2021 8:05:19 PM"),
+            (
+                "1637093119.558717",
+                1_000_000,
+                "November 16, 2021 8:05:19.558717 PM",
+            ),
+            // Fractions smaller than a microsecond are cut off
+            (
+                "1637093119.123456789",
+                1_000_000,
+                "November 16, 2021 8:05:19.123456 PM",
+            ),
+            ("1637093119558", 1000, "November 16, 2021 8:05:19.558 PM"),
+            ("94694400", 1_000_000, "January 1, 1973 12:00:00 AM"),
+            ("9999999999", 1_000_000, "November 20, 2286 5:46:39 PM"),
+            ("0", 1_000_000, "January 1, 1970 12:00:00 AM"),
+        ] {
+            assert_eq!(
+                timestamp_to_date(timestamp, unit).as_deref(),
+                Some(date),
+                "{timestamp}"
+            );
+        }
+        // Not numbers, or after the year 9999
+        for timestamp in [
+            "not a number",
+            "",
+            "NaN",
+            "Infinity",
+            "99999999999999999999",
+        ] {
+            assert_eq!(timestamp_to_date(timestamp, 1_000_000), None, "{timestamp}");
+        }
+    }
+
+    #[test]
+    fn dates_formatted_like_python() {
+        // format_datetime() of the datetime of each timestamp
+        for (timestamp, date) in [
+            ("1637093119", "November 16, 2021 8:05:19 PM"),
+            ("0", "January 1, 1970 12:00:00 AM"),
+            ("1577880000", "January 1, 2020 12:00:00 PM"),
+            ("1234567890", "February 13, 2009 11:31:30 PM"),
+            ("1637093119.558", "November 16, 2021 8:05:19.558 PM"),
+            ("1637093119.558717", "November 16, 2021 8:05:19.558717 PM"),
+            ("951814987.000005", "February 29, 2000 9:03:07.000005 AM"),
+        ] {
+            assert_eq!(
+                timestamp_to_date(timestamp, 1_000_000).as_deref(),
+                Some(date),
+                "{timestamp}"
+            );
+        }
+    }
+
     #[test]
     fn osm_queries() {
         assert_eq!(

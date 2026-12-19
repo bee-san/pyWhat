@@ -318,4 +318,96 @@ mod tests {
         assert_eq!(Top::Number(10).of(3), 3);
         assert_eq!(Top::All.of(7), 7);
     }
+
+    // The cases of tests/test_ranking.py
+
+    #[test]
+    fn parse_top_like_python() {
+        for (text, expected) in [
+            ("10", Top::Number(10)),
+            (" 3 ", Top::Number(3)),
+            ("5%", Top::Percent("5".into())),
+            ("0.5%", Top::Percent("0.5".into())),
+            // Python's Decimal(".5"), kept as written
+            (".5 %", Top::Percent(".5".into())),
+            ("100%", Top::Percent("100".into())),
+            ("all", Top::All),
+            ("ALL", Top::All),
+        ] {
+            assert_eq!(Top::parse(text), Ok(expected), "{text:?}");
+        }
+        for text in ["0", "-1", "", "abc", "1.5", "0%", "150%", "5%%", "1e3", "%"] {
+            let error = Top::parse(text).unwrap_err();
+            assert!(error.starts_with("Invalid top"), "{text:?}: {error}");
+        }
+    }
+
+    #[test]
+    fn top_of_like_python() {
+        for (top, total, expected) in [
+            ("10", 157, 10),
+            ("10", 3, 3),
+            ("5%", 157, 8),
+            ("5%", 214, 11),
+            ("5%", 1, 1),
+            ("1.1%", 1000, 11),
+            ("100%", 7, 7),
+            ("5%", 0, 0),
+            ("all", 157, 157),
+        ] {
+            assert_eq!(
+                Top::parse(top).unwrap().of(total),
+                expected,
+                "{top} of {total}"
+            );
+        }
+        // Top() is all of them
+        assert_eq!(Top::default(), Top::All);
+        assert_ne!(Top::Number(1), Top::All);
+        assert_ne!(Top::Percent("1".into()), Top::All);
+    }
+
+    /// A match of the `index`th regex with `rarity`, a fragment or not.
+    fn a_match(index: usize, rarity: f64, fragment: bool) -> Match {
+        Match {
+            matched: "x".into(),
+            regex: &crate::regexes()[index],
+            description: None,
+            exploit: None,
+            url: None,
+            link: None,
+            rarity,
+            tags: Vec::new(),
+            fragment,
+            start: 0,
+            end: 1,
+        }
+    }
+
+    #[test]
+    fn select_the_next_most_likely() {
+        // (location, match), the matches told apart by their regex
+        let found: Vec<(&str, Match)> = vec![
+            ("/a", a_match(1, 0.3, false)),
+            ("/b", a_match(2, 1.0, false)),
+            ("/a", a_match(3, 0.7, false)),
+            ("/b", a_match(4, 0.5, true)),
+            ("/a", a_match(5, 0.5, false)),
+        ];
+        let selected = |top: &Top, start: usize| -> Vec<usize> {
+            select(&found, top, start, |(_, m)| m)
+                .iter()
+                .map(|(_, m)| m.regex.index)
+                .collect()
+        };
+        assert_eq!(selected(&Top::Number(3), 0), [2, 3, 5]);
+        // The next ones
+        assert_eq!(selected(&Top::Number(3), 3), [1, 4]);
+        assert!(selected(&Top::Number(3), 6).is_empty());
+        // All of them, in the order they were found
+        assert_eq!(selected(&Top::All, 0), [1, 2, 3, 4, 5]);
+        assert_eq!(selected(&Top::All, 2), [3, 4, 5]);
+        assert!(selected(&Top::Number(3), 5).is_empty());
+        assert_eq!(selected(&Top::Number(2), 3), [1, 4]);
+    }
 }

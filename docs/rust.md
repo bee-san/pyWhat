@@ -122,6 +122,8 @@ the regexes that the text could match.
   failing (a UK postcode and a browser user agent next to U+0301 differ today).
 - Directories are searched in the order of their names, not in the order of the file system.
 - A file that can't be read is skipped (Python raises an error).
+- `iter_identify` gives the matches of a text once every regex has been searched for in it, before
+  the next text; Python yields each match as soon as its regex has found it.
 
 ## The golden test
 

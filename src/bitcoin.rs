@@ -196,4 +196,199 @@ mod tests {
         assert_eq!(base58_decode("1112").unwrap(), vec![0, 0, 0, 1]);
         assert!(base58_decode("0").is_none());
     }
+
+    // The cases of tests/test_bitcoin.py: Bitcoin Core's Base58 vectors, BIP 173 and BIP 350
+
+    fn hex(text: &str) -> Vec<u8> {
+        (0..text.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&text[i..i + 2], 16).unwrap())
+            .collect()
+    }
+
+    #[test]
+    fn base58_decode_vectors() {
+        for (data, text) in [
+            ("", ""),
+            ("61", "2g"),
+            ("626262", "a3gV"),
+            (
+                "73696d706c792061206c6f6e6720737472696e67",
+                "2cFupjhnEsSn59qHXstmK2ffpLv2",
+            ),
+            (
+                "00eb15231dfceb60925886b67d065299925915aeb172c06647",
+                "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJDE9L",
+            ),
+            ("00000000000000000000", "1111111111"),
+            ("271f359f", "zzzzz"),
+            ("271f35a0", "211111"),
+        ] {
+            assert_eq!(base58_decode(text), Some(hex(data)), "{text}");
+        }
+    }
+
+    #[test]
+    fn base58_decode_rejects_other_characters() {
+        for text in ["0", "O", "I", "l", "1KFHE7w8BhaENAswwryaoccDb6qcT6DbY+"] {
+            assert_eq!(base58_decode(text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn base58check_decode_payloads() {
+        assert_eq!(
+            base58check_decode("1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"),
+            Some(hex("0062e907b15cbf27d5425399ebf6f0fb50ebb88f18"))
+        );
+        assert_eq!(
+            base58check_decode("3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy"),
+            Some(hex("05b472a266d0bd89c13706a4132ccfb16f7c3b9fcb"))
+        );
+    }
+
+    #[test]
+    fn base58check_decode_wrong_checksums() {
+        for text in [
+            "3F3F3F3F3F3F3F3F3F3F3F3F3F3F3F3F3F",
+            "",
+            "1",
+            "2g",
+            "zzzzz",
+            "0x52908400098527",
+        ] {
+            assert_eq!(base58check_decode(text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn segwit_decode_vectors() {
+        for (address, hrp, version, program) in [
+            (
+                "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+                "bc",
+                0,
+                "751e76e8199196d454941c45d1b3a323f1433bd6",
+            ),
+            (
+                "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7",
+                "tb",
+                0,
+                "1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262",
+            ),
+            (
+                "bc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kt5nd6y",
+                "bc",
+                1,
+                "751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6",
+            ),
+            ("BC1SW50QGDZ25J", "bc", 16, "751e"),
+            (
+                "bc1zw508d6qejxtdg4y5r3zarvaryvaxxpcs",
+                "bc",
+                2,
+                "751e76e8199196d454941c45d1b3a323",
+            ),
+            (
+                "tb1qqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesrxh6hy",
+                "tb",
+                0,
+                "000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433",
+            ),
+            (
+                "tb1pqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesf3hn0c",
+                "tb",
+                1,
+                "000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433",
+            ),
+            (
+                "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0",
+                "bc",
+                1,
+                "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+            ),
+        ] {
+            assert_eq!(
+                segwit_decode(address),
+                Some((hrp.to_string(), version, hex(program))),
+                "{address}"
+            );
+            assert!(is_bitcoin_address(address), "{address}");
+        }
+    }
+
+    #[test]
+    fn segwit_decode_invalid() {
+        let too_long = format!("bc1{}", "q".repeat(88));
+        for address in [
+            // Bech32 instead of Bech32m
+            "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqh2y7hd",
+            "tb1z0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqglt7rf",
+            "BC1S0XLXVLHEMJA6C4DQV22UAPCTQUPFHLXM9H8Z3K2E72Q4K9HCZ7VQ54WELL",
+            // Bech32m instead of Bech32
+            "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kemeawh",
+            "tb1q0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vq24jc47",
+            // Invalid character in checksum
+            "bc1p38j9r5y49hruaue7wxjce0updqjuyyx0kh56v8s25huc6995vvpql3jow4",
+            // Invalid witness version
+            "BC130XLXVLHEMJA6C4DQV22UAPCTQUPFHLXM9H8Z3K2E72Q4K9HCZ7VQ7ZWS8R",
+            // Invalid program lengths: 1 byte, 41 bytes, 16 bytes for version 0
+            "bc1pw5dgrnzv",
+            "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7v8n0nx0muaewav253zgeav",
+            "BC1QR508D6QEJXTDG4Y5R3ZARVARYV98GJ9P",
+            // Mixed case
+            "tb1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vq47Zagq",
+            // Zero padding of more than 4 bits, non-zero padding
+            "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7v07qwwzcrf",
+            "tb1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vpggkg4j",
+            // Empty data section
+            "bc1gmk9yu",
+            // No separator, empty human-readable part, too long
+            "bcqw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+            "1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+            &too_long,
+        ] {
+            assert_eq!(segwit_decode(address), None, "{address}");
+            assert!(!is_bitcoin_address(address), "{address}");
+        }
+    }
+
+    #[test]
+    fn other_base58check_addresses_decode() {
+        // Other cryptocurrencies, and a 19 byte hash: valid Base58Check, not Bitcoin
+        for address in [
+            "LRX8rSPVjifTxoLeoJtLf2JYdJFTQFcE7m",
+            "DANHz6EQVoWyZ9rER56DwTXHWUxfkv9k2o",
+            "12D2adLM3UKy4Z4giRbReR6gjWx1w6Dz",
+        ] {
+            assert!(base58check_decode(address).is_some(), "{address}");
+            assert!(!is_bitcoin_address(address), "{address}");
+        }
+    }
+
+    #[test]
+    fn segwit_address_of_another_network() {
+        // A valid Bech32m checksum, but "tc" is not Bitcoin (BIP 350)
+        let address = "tc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vq5zuyut";
+        let (hrp, version, _) = segwit_decode(address).unwrap();
+        assert_eq!((hrp.as_str(), version), ("tc", 1));
+        assert!(!is_bitcoin_address(address));
+    }
+
+    #[test]
+    fn convert_bits_like_bip_173() {
+        let data: Vec<u8> = "w508d6qejxtdg4y5r3zarvary0c5xw7k"
+            .bytes()
+            .map(|c| BECH32_CHARSET.iter().position(|&b| b == c).unwrap() as u8)
+            .collect();
+        assert_eq!(
+            convert_bits(&data, 5, 8),
+            Some(hex("751e76e8199196d454941c45d1b3a323f1433bd6"))
+        );
+        assert_eq!(convert_bits(&[0, 0], 5, 8), Some(vec![0]));
+        assert_eq!(convert_bits(&[], 5, 8), Some(vec![]));
+        // A whole 5 bit group of padding, non-zero padding
+        assert_eq!(convert_bits(&[31], 5, 8), None);
+        assert_eq!(convert_bits(&[0, 1], 5, 8), None);
+    }
 }

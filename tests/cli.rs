@@ -52,6 +52,18 @@ fn names(output: &str) -> Vec<&str> {
         .collect()
 }
 
+// The command line cases of the Python test files, grouped like them
+#[path = "cli/click.rs"]
+mod click;
+#[path = "cli/output.rs"]
+mod output;
+#[path = "cli/processors.rs"]
+mod processors;
+#[path = "cli/ranking.rs"]
+mod ranking;
+#[path = "cli/regexes.rs"]
+mod regexes;
+
 // The argument parser
 
 #[test]
