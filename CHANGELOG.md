@@ -47,11 +47,11 @@ CLI, with the same options and output, and several times faster, interactive mod
   22.87 s. docs/cli.md lists the differences: the matched text isn't taken for rich markup,
   and `-v` prints the crate's version.
 - Interactive mode, `--interactive`, runs in Rust too, on every platform, and `cargo install
-  pywhat` has it (#291 phase 8; 6.0.0a1 ran it in Python). The commands, searches, messages and
-  output are the Python version's. On a terminal, rustyline reads the lines, with the session's
-  history and Tab completion, on Windows too, where Python had no readline. docs/cli.md lists
-  the differences. `PYWHAT_PYTHON_CLI=1` runs every command on the click CLI of
-  `pywhat/what.py`, as before.
+  pywhat` has it (#291 phase 8, #318; 6.0.0a1 ran it in Python). The commands, searches,
+  messages and output are the Python version's. On a terminal, rustyline reads the lines, with
+  the session's history and Tab completion, on Windows too, where Python had no readline.
+  docs/cli.md lists the differences. `PYWHAT_PYTHON_CLI=1` runs every command on the click CLI
+  of `pywhat/what.py`, as before.
 - `--verify` trusts the operating system's root certificates.
 
 ### Changed
