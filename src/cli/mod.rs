@@ -9,15 +9,17 @@
 //!
 //! What it does differently from the Python CLI: it prints the matched text and the file
 //! names as they are, where the Python CLI takes them for rich markup (`thm{[bold]x[/bold]}`
-//! or `:smile:`); `--interactive` needs the Python package; and a file that can't be read
-//! is reported and skipped.
+//! or `:smile:`); and a file that can't be read is reported and skipped. `--interactive`
+//! runs the interactive mode of `interactive.rs`.
 
 mod args;
 mod help;
+mod interactive;
 mod markup;
 mod output;
 mod progress;
 mod python;
+mod query;
 mod style;
 mod table;
 pub mod verify;
@@ -42,28 +44,21 @@ where
     I: IntoIterator<Item = T>,
     T: Into<OsString>,
 {
-    main_with(args, false)
+    main_with(args)
 }
 
-/// [`main`] for the `pywhat` and `what` commands of the Python package, which runs
-/// `--interactive` in Python: `None` where the command asks for it and its options are
-/// valid, so that the package runs its click CLI instead. Nothing has been printed or read
-/// from stdin then. Otherwise the exit code, as `main` returns it.
-pub fn main_python<I, T>(args: I) -> Option<i32>
+/// [`main`] for the `pywhat` and `what` commands of the Python package
+/// (`pywhat._pywhat.cli_main`). It is `main`, `--interactive` included: the Python package
+/// has no CLI of its own any more.
+pub fn main_python<I, T>(args: I) -> i32
 where
     I: IntoIterator<Item = T>,
     T: Into<OsString>,
 {
-    match main_with(args, true) {
-        PYTHON_INTERACTIVE => None,
-        code => Some(code),
-    }
+    main_with(args)
 }
 
-/// What `execute` returns where the Python package runs `--interactive` (never an exit code).
-const PYTHON_INTERACTIVE: i32 = -1;
-
-fn main_with<I, T>(args: I, python: bool) -> i32
+fn main_with<I, T>(args: I) -> i32
 where
     I: IntoIterator<Item = T>,
     T: Into<OsString>,
@@ -77,10 +72,7 @@ where
         .next()
         .map_or_else(|| "what".to_string(), |arg0| program_name(&arg0));
     let args: Vec<String> = args.collect();
-    let env = Environment {
-        python,
-        ..Environment::detect()
-    };
+    let env = Environment::detect();
     let mut stdin = io::stdin();
     let mut stdout = io::BufWriter::with_capacity(1 << 16, io::stdout());
     let mut stderr = io::stderr();
@@ -118,8 +110,10 @@ struct Environment {
     stdin: StreamInfo,
     stdout: StreamInfo,
     stderr: StreamInfo,
-    /// Run by the Python package, which runs `--interactive` itself
-    python: bool,
+    /// The streams are the process's: interactive mode catches Ctrl-C (which cancels a
+    /// command) and edits lines on the terminal. Not in tests, which have streams of their
+    /// own.
+    interrupts: bool,
 }
 
 /// The environment variables that the Python CLI (click and rich) reads.
@@ -176,7 +170,7 @@ impl Environment {
             stdin: stream_info(io::stdin()),
             stdout: stream_info(io::stdout()),
             stderr: stream_info(io::stderr()),
-            python: false,
+            interrupts: true,
         }
     }
 
@@ -454,13 +448,17 @@ fn collect(identified: &mut Identified, found: Found) {
 /// reads it may be writing to the terminal too.
 fn progress_bars(env: &Environment, enabled: bool) -> Option<(progress::Bars, progress::Target)> {
     let (target, stream) = bars_target(env, enabled)?;
-    // rich's width (COLUMNS), else the width of the terminal that the bars are on
-    let width = match env.var("COLUMNS").and_then(|columns| python::int(&columns)) {
+    let bars = progress::Bars::start(target, bars_width(env, stream), env.colors(stream));
+    Some((bars, target))
+}
+
+/// The width of progress bars on `stream`: rich's width (`COLUMNS`), else the width of the
+/// terminal that the bars are on.
+fn bars_width(env: &Environment, stream: &StreamInfo) -> usize {
+    match env.var("COLUMNS").and_then(|columns| python::int(&columns)) {
         Some(columns) if columns > 0 => env.rich_width(),
         _ => stream.columns.filter(|&columns| columns > 0).unwrap_or(80),
-    };
-    let bars = progress::Bars::start(target, width, env.colors(stream));
-    Some((bars, target))
+    }
 }
 
 /// Where the progress bars go, if anywhere, and the stream that is there.
@@ -668,15 +666,9 @@ fn main_command(
         }
     }
     if interactive {
-        if env.python {
-            return Ok(PYTHON_INTERACTIVE);
-        }
-        streams.stdout.flush()?;
-        writeln!(
-            streams.stderr,
-            "Error: --interactive is only in the Python package of pyWhat: pip install pywhat"
-        )?;
-        return Ok(2);
+        let options = interactive_options(command, boundaryless, processors, key, top);
+        let inputs = Some(command.inputs.clone()).filter(|inputs| !inputs.is_empty());
+        return interactive::run(options, inputs, env, streams);
     }
 
     let search = SearchRun {
@@ -705,6 +697,41 @@ fn main_command(
         width: env.rich_width(),
     };
     complete_search(search, &output, streams)
+}
+
+/// The options of interactive mode (`InteractiveShell(...)` in `what.py`): --rarity,
+/// --include and --exclude are the search to start with, the input is identified with
+/// every regex, and the other options work as usual.
+fn interactive_options(
+    command: &Command<'_>,
+    boundaryless: Filter,
+    processors: Vec<Box<dyn Processor>>,
+    key: Key,
+    top: Option<Top>,
+) -> interactive::Options {
+    interactive::Options {
+        query: query::query_from_options(
+            Some(command.value(Param::Rarity).unwrap_or("0.1:1")),
+            command.value(Param::Include),
+            command.value(Param::Exclude),
+        ),
+        identifier: Identifier::new(
+            Filter::default().with_min_rarity(0.0),
+            boundaryless,
+            processors,
+        ),
+        input_options: InputOptions {
+            only_text: command.flag(Param::OnlyText),
+            include_filenames: command.flag(Param::IncludeFilenames),
+        },
+        key,
+        reverse: command.flag(Param::Reverse),
+        top,
+        json: command.flag(Param::Json),
+        format: command.value(Param::Format).map(str::to_string),
+        print_tags: command.flag(Param::PrintTags),
+        progress: !command.flag(Param::NoProgress),
+    }
 }
 
 /// A search of the inputs, with its progress bars.
@@ -963,7 +990,7 @@ mod tests {
             stdin: pipe(),
             stdout,
             stderr,
-            python: false,
+            interrupts: false,
         }
     }
 
@@ -1014,20 +1041,8 @@ mod tests {
 
     /// Runs the command with `stdin` and returns (exit code, stdout, stderr).
     fn run_with(args: &[&str], stdin: &[u8], verifier: &GoogleVerifier) -> (i32, String, String) {
-        run_in(args, stdin, verifier, false)
-    }
-
-    fn run_in(
-        args: &[&str],
-        stdin: &[u8],
-        verifier: &GoogleVerifier,
-        python: bool,
-    ) -> (i32, String, String) {
         let args: Vec<String> = args.iter().map(|arg| arg.to_string()).collect();
-        let env = Environment {
-            python,
-            ..env(pipe(), pipe())
-        };
+        let env = env(pipe(), pipe());
         let (mut stdin, mut stdout, mut stderr) = (stdin, Vec::new(), Vec::new());
         let mut streams = Streams {
             stdin: &mut stdin,
@@ -1047,24 +1062,91 @@ mod tests {
     }
 
     #[test]
-    fn interactive_in_the_python_package() {
-        let python = |args: &[&str]| run_in(args, b"stdin", &GoogleVerifier::default(), true);
-        // Handed to Python, with nothing printed and stdin not read
+    fn interactive_mode_runs_in_rust() {
+        let interactive =
+            |args: &[&str], stdin: &[u8]| run_with(args, stdin, &GoogleVerifier::default());
+        // The commands come from stdin, which is not the text to identify. The intro is
+        // wrapped at 80 columns, as rich wraps it.
+        let (code, stdout, stderr) = interactive(&["--interactive"], b"quit\n");
+        assert_eq!(code, 0);
         assert_eq!(
-            python(&["--interactive"]),
-            (PYTHON_INTERACTIVE, String::new(), String::new())
+            stdout,
+            format!(
+                "pyWhat interactive mode. Type 'help' for the commands, 'help search' for the \
+                 \nsearch syntax and 'quit' to leave.\n{}\n{}",
+                interactive::NOTHING_LOADED,
+                interactive::PROMPT
+            )
         );
-        assert_eq!(
-            python(&["-r", "0:", "--interactive", "x"]),
-            (PYTHON_INTERACTIVE, String::new(), String::new())
-        );
-        // Invalid options are reported by Rust, as Python would
-        let (code, _, stderr) = python(&["--interactive", "--stream", "x"]);
-        assert_eq!(code, 1);
+        assert_eq!(stderr, "");
+        // Invalid options are reported before it starts, as in Python
+        let (code, stdout, stderr) = interactive(&["--interactive", "--stream", "x"], b"");
+        assert_eq!((code, stdout.as_str()), (1, ""));
         assert_eq!(stderr, "--stream cannot be used with --interactive\n");
-        assert_eq!(python(&["--rarity", "a:", "--interactive"]).0, 1);
-        // Everything else runs in Rust
-        assert_eq!(python(&["-db", "THM{x}"]), what(&["-db", "THM{x}"]));
+        let (code, stdout, _) = interactive(&["--rarity", "a:", "--interactive"], b"");
+        assert_eq!(
+            (code, stdout.as_str()),
+            (1, "Invalid rarity argument (float expected)\n")
+        );
+        let (code, stdout, _) = interactive(&["--interactive", "--include", "nope", "x"], b"");
+        assert_eq!(code, 1);
+        assert!(
+            stdout.starts_with("Passed tags are not valid.\n"),
+            "{stdout}"
+        );
+        // main_python() is main()
+        assert_eq!(
+            main_python(["what", "--version"]),
+            main(["what", "--version"])
+        );
+    }
+
+    #[test]
+    fn interactive_options_of_the_command_line() {
+        let options = |args: &[&str]| {
+            let args: Vec<String> = args.iter().map(|arg| arg.to_string()).collect();
+            let parsed = args::parse(&args).unwrap();
+            let command = Command {
+                parsed: &parsed,
+                inputs: parsed.inputs.clone(),
+                map: "google",
+            };
+            interactive_options(&command, Filter::none(), Vec::new(), Key::None, None)
+        };
+        let defaults = options(&["--interactive", "x"]);
+        assert_eq!(defaults.query, "rarity:\"0.1:1\"");
+        assert!(defaults.progress);
+        assert_eq!(defaults.identifier.filter().min_rarity(), 0.0);
+        let given = options(&[
+            "--interactive",
+            "--no-progress",
+            "-i",
+            "CTF Flag",
+            "-e",
+            "Email",
+            "-r",
+            "0.5:",
+            "--json",
+            "--format",
+            "%m",
+            "-pt",
+            "-o",
+            "-if",
+            "--reverse",
+        ]);
+        // --no-progress turns the progress bars of loads off
+        assert!(!given.progress);
+        assert!(bars_target(&env(terminal(80), pipe()), true).is_some());
+        assert!(interactive::bars_on(&env(terminal(80), pipe()), given.progress).is_none());
+        assert!(interactive::bars_on(&env(terminal(80), pipe()), defaults.progress).is_some());
+        assert!(interactive::bars_on(&env(pipe(), terminal(80)), true).is_none());
+        assert_eq!(
+            given.query,
+            "include:\"CTF Flag\", exclude:\"Email\", rarity:\"0.5:\""
+        );
+        assert!(given.json && given.print_tags && given.reverse);
+        assert!(given.input_options.only_text && given.input_options.include_filenames);
+        assert_eq!(given.format.as_deref(), Some("%m"));
     }
 
     #[test]
@@ -1086,8 +1168,9 @@ mod tests {
             "--stream cannot sort the matches, so it cannot be used with --key\n"
         );
         let (code, stdout, stderr) = what(&["--interactive", "x"]);
-        assert_eq!((code, stdout.as_str()), (2, ""));
-        assert!(stderr.contains("pip install pywhat"), "{stderr}");
+        assert_eq!(code, 0);
+        assert!(stdout.starts_with("pyWhat interactive mode."), "{stdout}");
+        assert_eq!(stderr, "");
         let (code, _, stderr) = what(&["--map", "bing", "x"]);
         assert_eq!(code, 2);
         assert!(stderr.ends_with(

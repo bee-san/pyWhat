@@ -306,7 +306,7 @@ impl Identified {
 }
 
 /// `group_by_location()`.
-fn group_by_location(
+pub(crate) fn group_by_location(
     found: Vec<(String, Match)>,
     key: Key,
     reverse: bool,
@@ -350,7 +350,8 @@ impl Identifier {
         found: &mut dyn FnMut(Found) -> bool,
         error: &mut dyn FnMut(&str, std::io::Error),
     ) {
-        self.identify_sources(inputs, options, found, error, None);
+        let error = &mut |location: &str, _: &Path, e| error(location, e);
+        self.identify_sources(inputs, options, found, error, None, None);
     }
 
     /// [`Identifier::iter_identify`], calling `progress` when a regex search starts in a
@@ -366,7 +367,25 @@ impl Identifier {
         error: &mut dyn FnMut(&str, std::io::Error),
         progress: &(dyn Fn(Progress<'_>) + Sync),
     ) {
-        self.identify_sources(inputs, options, found, error, Some(progress));
+        let error = &mut |location: &str, _: &Path, e| error(location, e);
+        self.identify_sources(inputs, options, found, error, Some(progress), None);
+    }
+
+    /// [`Identifier::iter_identify_with_progress`] that `stop` can end early, for
+    /// interactive mode, whose Ctrl-C cancels a load: `stop` is asked before every file and
+    /// before every regex search, which are skipped once it returns `true`. `error` gets the
+    /// path of a file that can't be read too.
+    #[cfg(feature = "cli")]
+    pub(crate) fn iter_identify_until(
+        &self,
+        inputs: &[String],
+        options: InputOptions,
+        found: &mut dyn FnMut(Found) -> bool,
+        error: &mut dyn FnMut(&str, &Path, std::io::Error),
+        progress: Option<&(dyn Fn(Progress<'_>) + Sync)>,
+        stop: &(dyn Fn() -> bool + Sync),
+    ) {
+        self.identify_sources(inputs, options, found, error, progress, Some(stop));
     }
 
     fn identify_sources(
@@ -374,13 +393,18 @@ impl Identifier {
         inputs: &[String],
         options: InputOptions,
         found: &mut dyn FnMut(Found) -> bool,
-        error: &mut dyn FnMut(&str, std::io::Error),
+        error: &mut dyn FnMut(&str, &Path, std::io::Error),
         progress: Option<&(dyn Fn(Progress<'_>) + Sync)>,
+        stop: Option<&(dyn Fn() -> bool + Sync)>,
     ) {
         let search = self.search();
         let sources = sources(inputs, options.only_text);
         let files = sources.len();
+        let stopped = || stop.is_some_and(|stop| stop());
         for (files_done, source) in sources.into_iter().enumerate() {
+            if stopped() {
+                return;
+            }
             let (location, texts) = match source {
                 Source::Text(text) => ("text".to_string(), vec![text]),
                 Source::File { location, path } => {
@@ -397,7 +421,7 @@ impl Identifier {
                             (location, texts)
                         }
                         Err(e) => {
-                            error(&location, e);
+                            error(&location, &path, e);
                             continue;
                         }
                     }
@@ -409,7 +433,12 @@ impl Identifier {
             let running: std::sync::Mutex<(Vec<&'static str>, usize)> =
                 std::sync::Mutex::new((Vec::new(), 0));
             let on_regex = |entry: &'static crate::data::RegexEntry, done: bool| {
-                let Some(progress) = progress else { return };
+                if !done && stopped() {
+                    return false;
+                }
+                let Some(progress) = progress else {
+                    return true;
+                };
                 let mut running = running
                     .lock()
                     .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -420,7 +449,7 @@ impl Identifier {
                     }
                     *finished += 1;
                     if names.is_empty() {
-                        return; // the next regex reports when it starts
+                        return true; // the next regex reports when it starts
                     }
                 } else {
                     names.push(&entry.name);
@@ -433,9 +462,10 @@ impl Identifier {
                     regexes,
                     regex: names.first().copied(),
                 });
+                true
             };
             let on_regex: Option<crate::identify::OnRegex<'_>> =
-                progress.is_some().then_some(&on_regex);
+                (progress.is_some() || stop.is_some()).then_some(&on_regex);
             for text in &texts {
                 let matches = match check_with(text, &search, on_regex) {
                     Ok(matches) => matches,
