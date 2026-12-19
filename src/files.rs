@@ -220,6 +220,9 @@ pub struct Progress<'a> {
     /// The name of a regex that is searched for now (the one searched for the longest),
     /// `None` once the file has been searched.
     pub regex: Option<&'static str>,
+    /// The regex whose search starts, when that's what the call reports (it can also report
+    /// that a search ended while others still run, or that the file has been searched).
+    pub started: Option<&'static str>,
 }
 
 /// What [`Identifier::identify_inputs`] found, like the dict that Python returns.
@@ -325,6 +328,224 @@ pub(crate) fn group_by_location(
     regexes
 }
 
+/// A file that couldn't be read, which [`SearchInputs`] skips.
+#[derive(Debug)]
+pub struct Unreadable {
+    /// The location of the file, as matches in it would have.
+    pub location: String,
+    /// The path that couldn't be read.
+    pub path: PathBuf,
+    pub error: std::io::Error,
+}
+
+/// Called with the [`Progress`] of a search.
+pub type ProgressFn<'a> = Box<dyn Fn(Progress<'_>) + Send + Sync + 'a>;
+
+/// The file that [`SearchInputs`] is searching.
+struct FileSearch {
+    location: String,
+    /// The texts of the file that are still to be searched.
+    texts: std::collections::VecDeque<String>,
+    /// How many regex searches the file needs: the regexes times the texts.
+    regexes: usize,
+    /// The regexes whose search has started and isn't done, oldest first, and how many
+    /// searches are done.
+    running: std::sync::Mutex<(Vec<&'static str>, usize)>,
+}
+
+/// Everything found in some inputs, as it is found ([`Identifier::search_inputs`]).
+pub struct SearchInputs<'a> {
+    identifier: Identifier,
+    include_filenames: bool,
+    sources: std::vec::IntoIter<Source>,
+    /// How many sources there are, and the index of the next one.
+    files: usize,
+    index: usize,
+    file: Option<FileSearch>,
+    pending: std::collections::VecDeque<Result<Found, Unreadable>>,
+    progress: Option<ProgressFn<'a>>,
+    stop: Option<StopFn<'a>>,
+}
+
+/// Asked before every file and every regex search of a [`SearchInputs`]: once it returns
+/// `true`, the rest is skipped.
+pub type StopFn<'a> = Box<dyn Fn() -> bool + Send + Sync + 'a>;
+
+impl std::fmt::Debug for SearchInputs<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SearchInputs")
+            .field("files", &self.files)
+            .field("index", &self.index)
+            .finish_non_exhaustive()
+    }
+}
+
+impl<'a> SearchInputs<'a> {
+    /// Calls `progress` when a regex search starts in a file (and when one ends while others
+    /// still run), and once the file has been searched, like the `progress` callback of
+    /// Python's `iter_identify()`. For a large text the regexes are searched for in
+    /// parallel, so `progress` is called from rayon's threads, one call at a time.
+    pub fn with_progress<'b>(self, progress: ProgressFn<'b>) -> SearchInputs<'b>
+    where
+        'a: 'b,
+    {
+        SearchInputs {
+            identifier: self.identifier,
+            include_filenames: self.include_filenames,
+            sources: self.sources,
+            files: self.files,
+            index: self.index,
+            file: self.file,
+            pending: self.pending,
+            progress: Some(progress),
+            stop: self.stop,
+        }
+    }
+
+    /// Calls `stop` before every file and before every regex search, and skips them once it
+    /// returns `true` (interactive mode's Ctrl-C cancels a load). What was found until then
+    /// is still yielded.
+    pub fn with_stop(mut self, stop: StopFn<'a>) -> SearchInputs<'a> {
+        self.stop = Some(stop);
+        self
+    }
+
+    fn stopped(&self) -> bool {
+        self.stop.as_ref().is_some_and(|stop| stop())
+    }
+
+    /// Starts the next source: its texts, and its signature if it's a file. Returns `false`
+    /// when there is none.
+    fn next_source(&mut self) -> bool {
+        if self.stopped() {
+            return false;
+        }
+        let Some(source) = self.sources.next() else {
+            return false;
+        };
+        self.index += 1;
+        let (location, texts) = match source {
+            Source::Text(text) => ("text".to_string(), vec![text]),
+            Source::File { location, path } => match read_source(&path, self.include_filenames) {
+                Ok((texts, signature)) => {
+                    if let Some(signature) = signature {
+                        self.pending.push_back(Ok(Found::FileSignature {
+                            location: location.clone(),
+                            signature,
+                        }));
+                    }
+                    (location, texts)
+                }
+                Err(error) => {
+                    self.pending.push_back(Err(Unreadable {
+                        location,
+                        path,
+                        error,
+                    }));
+                    return true;
+                }
+            },
+        };
+        let regexes = self.identifier.search().regexes.len() * texts.len();
+        self.file = Some(FileSearch {
+            location,
+            texts: texts.into(),
+            regexes,
+            running: std::sync::Mutex::new((Vec::new(), 0)),
+        });
+        true
+    }
+
+    /// Searches the next text of the file, or reports that the file is done.
+    fn search_next_text(&mut self) {
+        let Some(file) = &mut self.file else { return };
+        let files_done = self.index - 1;
+        let files = self.files;
+        let Some(text) = file.texts.pop_front() else {
+            if let Some(progress) = &self.progress {
+                progress(Progress {
+                    location: &file.location,
+                    files_done: files_done + 1,
+                    files,
+                    regexes_done: file.regexes,
+                    regexes: file.regexes,
+                    regex: None,
+                    started: None,
+                });
+            }
+            self.file = None;
+            return;
+        };
+        let progress = self.progress.as_deref();
+        let stop = self.stop.as_deref();
+        let (location, regexes, running) = (&file.location, file.regexes, &file.running);
+        let on_regex = |entry: &'static crate::data::RegexEntry, done: bool| {
+            if !done && stop.is_some_and(|stop| stop()) {
+                return false;
+            }
+            let Some(progress) = progress else {
+                return true;
+            };
+            let mut running = running
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let (names, finished) = &mut *running;
+            let started = (!done).then_some(entry.name.as_str());
+            if done {
+                if let Some(index) = names.iter().position(|name| *name == entry.name) {
+                    names.remove(index);
+                }
+                *finished += 1;
+                if names.is_empty() {
+                    return true; // the next regex reports when it starts
+                }
+            } else {
+                names.push(&entry.name);
+            }
+            progress(Progress {
+                location,
+                files_done,
+                files,
+                regexes_done: *finished,
+                regexes,
+                regex: names.first().copied(),
+                started,
+            });
+            true
+        };
+        let on_regex: Option<crate::identify::OnRegex<'_>> =
+            (progress.is_some() || stop.is_some()).then_some(&on_regex);
+        let search = self.identifier.search();
+        let matches = match check_with(&text, &search, on_regex) {
+            Ok(matches) => matches,
+            Err(_) => self.identifier.identify(&text),
+        };
+        for found in matches {
+            self.pending.push_back(Ok(Found::Match {
+                location: location.clone(),
+                found,
+            }));
+        }
+    }
+}
+
+impl Iterator for SearchInputs<'_> {
+    type Item = Result<Found, Unreadable>;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        loop {
+            if let Some(item) = self.pending.pop_front() {
+                return Some(item);
+            }
+            if self.file.is_some() {
+                self.search_next_text();
+            } else if !self.next_source() {
+                return None;
+            }
+        }
+    }
+}
+
 /// The texts to search in a file, and its file signature.
 type Contents = (Vec<String>, Option<&'static Map<String, Value>>);
 
@@ -397,99 +618,49 @@ impl Identifier {
         progress: Option<&(dyn Fn(Progress<'_>) + Sync)>,
         stop: Option<&(dyn Fn() -> bool + Sync)>,
     ) {
-        let search = self.search();
-        let sources = sources(inputs, options.only_text);
-        let files = sources.len();
-        let stopped = || stop.is_some_and(|stop| stop());
-        for (files_done, source) in sources.into_iter().enumerate() {
-            if stopped() {
-                return;
-            }
-            let (location, texts) = match source {
-                Source::Text(text) => ("text".to_string(), vec![text]),
-                Source::File { location, path } => {
-                    match read_source(&path, options.include_filenames) {
-                        Ok((texts, signature)) => {
-                            if let Some(signature) = signature {
-                                if !found(Found::FileSignature {
-                                    location: location.clone(),
-                                    signature,
-                                }) {
-                                    return;
-                                }
-                            }
-                            (location, texts)
-                        }
-                        Err(e) => {
-                            error(&location, &path, e);
-                            continue;
-                        }
-                    }
-                }
-            };
-            let regexes = search.regexes.len() * texts.len();
-            // The regexes whose search has started and isn't done, oldest first, and how
-            // many searches are done
-            let running: std::sync::Mutex<(Vec<&'static str>, usize)> =
-                std::sync::Mutex::new((Vec::new(), 0));
-            let on_regex = |entry: &'static crate::data::RegexEntry, done: bool| {
-                if !done && stopped() {
-                    return false;
-                }
-                let Some(progress) = progress else {
-                    return true;
-                };
-                let mut running = running
-                    .lock()
-                    .unwrap_or_else(std::sync::PoisonError::into_inner);
-                let (names, finished) = &mut *running;
-                if done {
-                    if let Some(index) = names.iter().position(|name| *name == entry.name) {
-                        names.remove(index);
-                    }
-                    *finished += 1;
-                    if names.is_empty() {
-                        return true; // the next regex reports when it starts
-                    }
-                } else {
-                    names.push(&entry.name);
-                }
-                progress(Progress {
-                    location: &location,
-                    files_done,
-                    files,
-                    regexes_done: *finished,
-                    regexes,
-                    regex: names.first().copied(),
-                });
-                true
-            };
-            let on_regex: Option<crate::identify::OnRegex<'_>> =
-                (progress.is_some() || stop.is_some()).then_some(&on_regex);
-            for text in &texts {
-                let matches = match check_with(text, &search, on_regex) {
-                    Ok(matches) => matches,
-                    Err(_) => self.identify(text),
-                };
-                for m in matches {
-                    if !found(Found::Match {
-                        location: location.clone(),
-                        found: m,
-                    }) {
+        let mut search = self.search_inputs(inputs.to_vec(), options);
+        if let Some(progress) = progress {
+            search =
+                search.with_progress(Box::new(move |reported: Progress<'_>| progress(reported)));
+        }
+        if let Some(stop) = stop {
+            search = search.with_stop(Box::new(stop));
+        }
+        for item in search {
+            match item {
+                Ok(item) => {
+                    if !found(item) {
                         return;
                     }
                 }
+                Err(unreadable) => {
+                    error(&unreadable.location, &unreadable.path, unreadable.error);
+                }
             }
-            if let Some(progress) = progress {
-                progress(Progress {
-                    location: &location,
-                    files_done: files_done + 1,
-                    files,
-                    regexes_done: regexes,
-                    regexes,
-                    regex: None,
-                });
-            }
+        }
+    }
+
+    /// Everything found in the inputs, as an iterator: what [`Identifier::iter_identify`]
+    /// reports to its callbacks, a file that can't be read as an `Err`. A text is searched
+    /// when the iterator gets to it, so a caller that stops early saves the rest of the
+    /// search. The iterator owns what it needs (a clone of the identifier, which shares its
+    /// processors), so it can outlive `self`.
+    pub fn search_inputs(
+        &self,
+        inputs: Vec<String>,
+        options: InputOptions,
+    ) -> SearchInputs<'static> {
+        let sources = sources(&inputs, options.only_text);
+        SearchInputs {
+            identifier: self.clone(),
+            include_filenames: options.include_filenames,
+            files: sources.len(),
+            sources: sources.into_iter(),
+            index: 0,
+            file: None,
+            pending: std::collections::VecDeque::new(),
+            progress: None,
+            stop: None,
         }
     }
 

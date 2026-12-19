@@ -44,7 +44,13 @@ impl GoogleApiKeyVerifier {
     /// certificates, with the timeouts of Python's `urlopen(..., timeout=10)`: 10 s to connect
     /// and for every read and write.
     pub fn new() -> Self {
-        Self::with_http(Box::new(get))
+        Self::with_timeout(std::time::Duration::from_secs(10))
+    }
+
+    /// [`GoogleApiKeyVerifier::new`] with another timeout to connect and for every read and
+    /// write (`GoogleAPIKeyVerifier(timeout=...)` in Python).
+    pub fn with_timeout(timeout: std::time::Duration) -> Self {
+        Self::with_http(Box::new(move |url| get(url, timeout)))
     }
 
     /// A verifier that sends its requests with `get`, e.g. a fake Google in tests.
@@ -65,6 +71,18 @@ impl GoogleApiKeyVerifier {
             Ok((status, body)) => Self::describe_error(status, &body),
             Err(error) => format!("unknown, could not ask Google ({error})"),
         }
+    }
+
+    /// [`GoogleApiKeyVerifier::verify`], asking Google only the first time for each key.
+    pub fn verification(&self, key: &str) -> String {
+        let mut results = self
+            .results
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        results
+            .entry(key.to_string())
+            .or_insert_with(|| self.verify(key))
+            .clone()
     }
 
     /// The answer for a key that Google answered an error for.
@@ -97,21 +115,11 @@ impl Processor for GoogleApiKeyVerifier {
     }
 
     fn process(&self, mut found: Match) -> Option<Match> {
-        let result = {
-            let mut results = self
-                .results
-                .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            results
-                .entry(found.matched.clone())
-                .or_insert_with(|| self.verify(&found.matched))
-                .clone()
-        };
-        let result = format!("Verification: {result}");
-        found.description = Some(match found.description.as_deref() {
-            Some(description) if !description.is_empty() => format!("{description}. {result}"),
-            _ => result,
-        });
+        let result = format!("Verification: {}", self.verification(&found.matched));
+        found.description = Some(crate::processors::append_to_description(
+            found.description.as_deref(),
+            &result,
+        ));
         Some(found)
     }
 }
@@ -566,20 +574,19 @@ fn quote(text: &str) -> String {
 /// 10), and errors described the way `urllib` describes the common ones (`timed out`,
 /// `<urlopen error [Errno 111] Connection refused>`).
 #[cfg(feature = "verify")]
-fn get(url: &str) -> Answer {
-    use std::time::Duration;
+fn get(url: &str, timeout: std::time::Duration) -> Answer {
     // rustls with ring, and the root certificates of the operating system, which Python's
     // urllib trusts too (OpenSSL's store on Linux)
     let _ = rustls::crypto::ring::default_provider().install_default();
     let tls = ureq::tls::TlsConfig::builder()
         .root_certs(ureq::tls::RootCerts::PlatformVerifier)
         .build();
-    let ten = Some(Duration::from_secs(10));
+    let timeout = Some(timeout);
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .tls_config(tls)
-        .timeout_connect(ten)
-        .timeout_per_read(ten)
-        .timeout_per_write(ten)
+        .timeout_connect(timeout)
+        .timeout_per_read(timeout)
+        .timeout_per_write(timeout)
         .http_status_as_error(false)
         .max_redirects(0)
         .max_redirects_will_error(false)
@@ -688,7 +695,7 @@ fn urllib_error(error: ureq::Error) -> String {
 }
 
 #[cfg(not(feature = "verify"))]
-fn get(_url: &str) -> Answer {
+fn get(_url: &str, _timeout: std::time::Duration) -> Answer {
     Err("this pywhat was built without the verify feature".to_string())
 }
 
@@ -697,6 +704,9 @@ mod tests {
     use super::*;
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
+
+    #[cfg(feature = "verify")]
+    const TEN: std::time::Duration = std::time::Duration::from_secs(10);
 
     fn google_error(reason: &str) -> Vec<u8> {
         serde_json::json!({
@@ -907,7 +917,7 @@ mod tests {
             ("/nowhere", "HTTP/1.1 302 Found\r\nContent-Length: 5\r\nConnection: close\r\n\r\nmoved".to_string()),
             ("/valid", "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}".to_string()),
         ]);
-        let answer = get(&format!("{base}/invalid?key=K")).unwrap();
+        let answer = get(&format!("{base}/invalid?key=K"), TEN).unwrap();
         assert_eq!(answer, (400, invalid.into_bytes()));
         // The User-Agent of the Python package
         let first = requests.lock().unwrap()[0].clone();
@@ -921,18 +931,18 @@ mod tests {
         );
         // A redirect is followed, a redirect without a Location is the answer
         assert_eq!(
-            get(&format!("{base}/moved?key=K")).unwrap(),
+            get(&format!("{base}/moved?key=K"), TEN).unwrap(),
             (200, b"{}".to_vec())
         );
         assert_eq!(
-            get(&format!("{base}/nowhere?key=K")).unwrap(),
+            get(&format!("{base}/nowhere?key=K"), TEN).unwrap(),
             (302, b"moved".to_vec())
         );
         // Nothing listening: urllib's description of the error
         let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let port = closed.local_addr().unwrap().port();
         drop(closed);
-        let error = get(&format!("http://127.0.0.1:{port}/x")).unwrap_err();
+        let error = get(&format!("http://127.0.0.1:{port}/x"), TEN).unwrap_err();
         assert!(error.starts_with("<urlopen error [Errno "), "{error}");
         assert!(
             error.ends_with("] Connection refused>") || cfg!(windows),

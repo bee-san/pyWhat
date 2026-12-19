@@ -33,6 +33,20 @@ pub struct Match {
     /// The byte offsets of the match in the text it was found in.
     pub start: usize,
     pub end: usize,
+    /// What the code that uses the crate attached to the match, which the crate keeps with
+    /// it and otherwise ignores: the Python package keeps the dict that a processor written
+    /// in Python returned, with everything that the processor put in it.
+    pub extension: Option<Extension>,
+}
+
+/// Data attached to a [`Match`] by the code that uses the crate (see [`Match::extension`]).
+#[derive(Clone)]
+pub struct Extension(pub Arc<dyn std::any::Any + Send + Sync>);
+
+impl std::fmt::Debug for Extension {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Extension(..)")
+    }
 }
 
 impl Match {
@@ -400,6 +414,7 @@ fn new_match(entry: &'static RegexEntry, text: &str, start: usize, end: usize) -
         start,
         end,
         matched,
+        extension: None,
     }
 }
 
@@ -769,6 +784,13 @@ impl Identifier {
     /// The processors to run on the matches. `vec![]` turns processing off.
     pub fn with_processors(mut self, processors: Vec<Box<dyn Processor>>) -> Self {
         self.processors = processors.into_iter().map(Arc::from).collect();
+        self
+    }
+
+    /// [`Identifier::with_processors`] with processors that are shared with other code,
+    /// which keep their state between identifiers (the Python package's processor objects).
+    pub fn with_shared_processors(mut self, processors: Vec<Arc<dyn Processor>>) -> Self {
+        self.processors = processors;
         self
     }
 

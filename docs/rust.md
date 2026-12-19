@@ -1,10 +1,10 @@
 # pyWhat in Rust: the `pywhat` crate
 
-The crate at the root of this repository is pyWhat's identification in Rust: the same regexes,
-filters, processors and output as the Python package. It reads the data files of the Python
-package, `pywhat/Data/*.json` and `pywhat/Data/regexes/*.json`, at compile time (`include_str!`),
-so both always use the same regexes. Adding a regex is still a change to the data only
-([adding-regexes.md](adding-regexes.md)). Issue #291 is the plan.
+The crate at the root of this repository is pyWhat: the regexes, filters, processors, output and
+the `what` command. The Python package is a layer over it (see [The Python package](#the-python-package)).
+The crate reads the data files, `pywhat/Data/*.json` and `pywhat/Data/regexes/*.json`, at compile
+time (`include_str!`). Adding a regex is a change to the data only
+([adding-regexes.md](adding-regexes.md)). Issue #291 was the plan.
 
 ```toml
 [dependencies]
@@ -44,6 +44,7 @@ assert!(found.iter().any(|m| m.matched == "bee@skerritt.blog" && m.regex.name ==
 | `identifier.identify_inputs(&inputs, options, key, reverse)` (feature `files`) | `identify_inputs(inputs, only_text=..., include_filenames=..., key=..., reverse=...)` |
 | `identifier.iter_identify(&inputs, options, found, error)` (feature `files`) | `iter_identify(...)` |
 | `identifier.iter_identify_with_progress(&inputs, options, found, error, progress)` and `Progress` (feature `files`) | `iter_identify(..., progress=...)` and `Progress`: `progress` gets the file, how many of the files and of the file's regex searches are done, and a regex that is searched for. For texts over 4 KB the regexes are searched for in parallel, so it is called from rayon's threads, one call at a time |
+| `identifier.search_inputs(inputs, options)`, `SearchInputs::with_progress`, `with_stop` (feature `files`) | `iter_identify(...)` as an iterator: a file that can't be read is an `Err(Unreadable)`, where Python raises `OSError`. `Progress::started` names the regex whose search starts, which the Python package's `progress` calls are |
 | `Identified::to_json()` | `json.dumps(identify(...))`, byte for byte |
 | `Filter::new(tags, exclude_tags, min_rarity, max_rarity)`, `Filter::default()`, `Filter::none()`, `.and()`, `.or()` | `Filter({...})`, `&`, `\|` |
 | `Processor` (trait), `default_processors()`, `processors::OpenStreetMap`, `processors::Validator` | `Processor`, `default_processors()`, `OpenStreetMapProcessor`, `ValidatorProcessor` |
@@ -85,7 +86,7 @@ The data files and what is known about their sources are listed in
 ## How the regexes run
 
 Python's `re` and Rust's `regex` crate agree on what nearly every pyWhat regex matches. The
-golden test (below) checks that they find the same matches. 137 of the 154 regexes run on the
+golden test (below) checked that they found the same matches. 137 of the 154 regexes run on the
 `regex` crate. The other 17 need look-arounds or a back-reference, which the `regex` crate
 doesn't support:
 
@@ -112,39 +113,70 @@ with a byte it can't start with. For the fancy-regex regexes it then runs the `r
 superset, and compiles a regex only when a text gets past these checks, so a call only compiles
 the regexes that the text could match.
 
-### Differences from Python
+### Differences from pyWhat 5
 
-- **Unicode classes.** `\s` doesn't match U+001C to U+001F in Rust; `\w` and `\b` use Unicode's
-  word characters (Rust takes combining marks, Python takes `²` and `½`), so a match next to a
+What pyWhat 6 finds differs from what pyWhat 5's Python implementation found in these ways, in
+the crate and in the Python package:
+
+- **Unicode classes.** `\s` doesn't match U+001C to U+001F; `\w` and `\b` use Unicode's word
+  characters (combining marks are word characters, `²` and `½` aren't), so a match next to a
   combining mark such as U+0301 can differ; `(?i)` doesn't match `İ` (U+0130) and `ı` (U+0131)
-  with `i`; Rust's `\d` knows the digits added after Unicode 15.0. None of these occurred in the
-  corpus of #291. `scripts/golden.py` has texts with them, and reports their differences without
-  failing (a UK postcode and a browser user agent next to U+0301 differ today).
+  with `i`; `\d` knows the digits added after Unicode 15.0. None of these occurred in the corpus
+  of #291; the golden test had texts with them (a UK postcode and a browser user agent next to
+  U+0301 differed).
 - Directories are searched in the order of their names, not in the order of the file system.
-- A file that can't be read is skipped (Python raises an error).
+- A file that can't be read is skipped by the crate (`iter_identify` reports it to `error`, and
+  `SearchInputs` yields an `Unreadable`); the Python API raises an `OSError` for it, as before.
 - `iter_identify` gives the matches of a text once every regex has been searched for in it, before
-  the next text; Python yields each match as soon as its regex has found it.
+  the next text; the Python implementation yielded each match as soon as its regex had found it.
 
-## The golden test
+## The Python package
 
-```sh
-python scripts/golden.py    # writes target/golden.jsonl and target/golden-files.jsonl
-PYWHAT_GOLDEN=target/golden.jsonl PYWHAT_GOLDEN_FILES=target/golden-files.jsonl \
-    cargo test --release --test golden -- --nocapture
-```
+`pip install pywhat` installs a wheel of the module `pywhat._pywhat` (`py/`, PyO3, one abi3 wheel
+per platform for CPython 3.8 and newer) and the Python modules that re-export it. The Python API
+is pyWhat 5's: `Identifier`, `Filter`, `Distribution`, `Keys`, `Processor` and the processors,
+`load_regexes()`, `AvailableTags`, `CaseInsensitiveSet`, `InvalidTag`, `pywhat.ranking.top_matches`,
+`pywhat.printer.get_link` and `pywhat.validators`. A search runs in the crate, with the GIL
+released, and its matches become the dicts of pyWhat 5 (`{"Matched": ..., "Regex Pattern": {...},
+"Fragment": ...}`); every match has dicts and lists of its own. What is written in Python still
+works:
 
-`scripts/golden.py` runs the Python package on 40,587 texts: every example in `regex.json`, alone
-and with 20 different strings before it, after it and on both sides, the repository's text files,
-the Unicode texts above, 200 lines that are all candidates of the line prefilter, C1 control
-characters inside matches, and `$` and `\` inside matches that an exploit gets substituted into.
-It uses 10 sets of options (the API's and the CLI's defaults, `--rarity 0:`, `--include`,
-`--exclude`, `-dp`, `--map osm`, and filters combined with `&` and `|`), every sort key with and
-without `--reverse`, and `--top`. It also runs `identify_inputs` on `fixtures/`, a copy of the repository and generated
-files (UTF-8, UTF-16 and UTF-32 with byte order marks, invalid UTF-8, binary files with UTF-16LE
-strings, hidden files). `tests/golden.rs` compares every match (name, matched text, fragment,
-description, exploit and link, in order), and for 304 cases the `json.dumps()` output byte for
-byte. The test fails if the recording lacks an option set or compares nothing. The Rust workflow
-runs it on every pull request; it reports 0 differences.
+- **Processors.** pyWhat's own processors run in Rust. A processor written in Python (a subclass
+  of `Processor`, or of one of pyWhat's) gets each match of its regexes as a dict, from the
+  crate's search; the dict it returns is the match from then on, with any key it added, and the
+  crate reads its rarity and tags back, so a lowered rarity can take the match out of the
+  filter. An exception in `process()` stops the search and is raised to the caller.
+- **Sort keys.** `key=` takes any function of a match dict; `Keys.NAME`, `RARITY`, `MATCHED` and
+  `LIKELY` are such functions, and `Keys.NONE` doesn't sort.
+- **Progress.** `progress=` is called with a `Progress` before every regex search of a file, with
+  how many searches of the file started before it, and once the file has been searched. For a
+  text over 4 KB, whose regexes are searched for in parallel, the calls come from rayon's threads
+  (one at a time, holding the GIL).
+- **`iter_identify()`** is an iterator: a file is read, and its texts searched, when the iterator
+  gets to it.
+
+The package has no dependencies: click, rich and orjson are gone, and so are the modules of the
+Python implementation (`pywhat.regex_identifier`, `pywhat.what`, `pywhat.interactive`,
+`pywhat.magic_numbers`, ...). `tests/python/` tests what the Python layer adds: the dicts, the
+options, the callbacks, the errors and the commands.
+
+### How the Python implementation was replaced
+
+Until 6.0, the Python package had its own implementation of the search, the processors and the
+CLI, and the crate was checked against it on every pull request. The golden test
+(`scripts/golden.py` and `tests/golden.rs`) ran the Python package on 47,971 texts (every
+example in `regex.json`, alone and with 20 strings around it, the repository's text files,
+Unicode texts, candidates of the line prefilter) with 10 sets of options, every sort key and
+`--top`, and `identify_inputs` on generated files, and compared every match: 158,391
+comparisons, 0 differences. `scripts/parity_cli.py` did the same for the CLI ([cli.md](cli.md)).
+The Python tests were ported to Rust tests (#319) before the Python implementation was removed.
+
+The Python package on the crate was compared with the Python implementation through the API
+before it replaced it: 215,241 results of `identify()` (13 sets of options, among them
+processors written in Python that filter matches out, change descriptions, rarities and tags,
+and add keys), every sort key, `top_matches()`, `get_link()`, the `Progress` calls,
+`iter_identify()`, `identify_inputs()` on files and directories, and the filters. They were the
+same, apart from the order of directories (name order, above).
 
 ## Measurements
 

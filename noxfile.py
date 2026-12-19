@@ -11,13 +11,12 @@ if environ.get("CI", None) == "true":
 
 @nox.session
 def tests(session: Session) -> None:
-    """Run the test suite, on the Rust engine."""
+    """Run the tests of the Python API (the Rust crate has its own: cargo test)."""
     # The tools, at the versions in requirements.txt (see requirements.in)
     session.install("-r", "requirements.txt")
     # Builds the extension module pywhat._pywhat with maturin, which needs a Rust
     # toolchain (cargo). pytest imports pywhat from the checkout, which comes first on
-    # sys.path, so the install is editable: maturin puts the extension into pywhat/,
-    # and the coverage is that of the files of the checkout.
+    # sys.path, so the install is editable: maturin puts the extension into pywhat/.
     session.install("-e", ".")
     session.run("pytest", "--cov=./", "--cov-report=xml")
 

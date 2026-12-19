@@ -88,6 +88,16 @@ const MONTHS: [&str; 12] = [
 pub struct UnixTimestamp;
 
 impl UnixTimestamp {
+    /// What this processor adds to the description of a match of the regex called `name`:
+    /// "Date: November 16, 2021 8:05:19 PM UTC" for "1637093119", or `None` if the regex
+    /// isn't a timestamp regex or the match isn't a date.
+    pub fn date(name: &str, matched: &str) -> Option<String> {
+        let unit = Self::unit(name)?;
+        // None: the regex matched something that isn't a date
+        let date = timestamp_to_date(matched, unit)?;
+        Some(format!("Date: {date} UTC"))
+    }
+
     /// The number of microseconds in a unit of the timestamps, by regex name.
     fn unit(name: &str) -> Option<i128> {
         match name {
@@ -109,18 +119,19 @@ impl Processor for UnixTimestamp {
     }
 
     fn process(&self, mut found: Match) -> Option<Match> {
-        let Some(unit) = Self::unit(&found.regex.name) else {
-            return Some(found);
-        };
-        let Some(date) = timestamp_to_date(&found.matched, unit) else {
-            return Some(found); // the regex matched something that isn't a date
-        };
-        let date = format!("Date: {date} UTC");
-        found.description = Some(match found.description.as_deref() {
-            Some(description) if !description.is_empty() => format!("{description}. {date}"),
-            _ => date,
-        });
+        if let Some(date) = Self::date(&found.regex.name, &found.matched) {
+            found.description = Some(append_to_description(found.description.as_deref(), &date));
+        }
         Some(found)
+    }
+}
+
+/// A description with `addition` after it, as processors add to descriptions:
+/// "description. addition", or `addition` if there is no description.
+pub fn append_to_description(description: Option<&str>, addition: &str) -> String {
+    match description {
+        Some(description) if !description.is_empty() => format!("{description}. {addition}"),
+        _ => addition.to_string(),
     }
 }
 
@@ -236,6 +247,12 @@ pub struct OpenStreetMap;
 impl OpenStreetMap {
     pub const URL: &str = "https://www.openstreetmap.org/search?query=";
 
+    /// The link to the search of OpenStreetMap for coordinates, which this processor gives
+    /// their matches.
+    pub fn link(coordinates: &str) -> String {
+        format!("{}{}", Self::URL, quote(&Self::query(coordinates), b","))
+    }
+
     /// The text to search OpenStreetMap for (`OpenStreetMapProcessor.query()`).
     pub fn query(coordinates: &str) -> String {
         let without_plus = coordinates.replace('+', "");
@@ -300,18 +317,14 @@ impl Processor for OpenStreetMap {
 
     fn process(&self, mut found: Match) -> Option<Match> {
         found.url = Some(Self::URL.to_string());
-        found.link = Some(format!(
-            "{}{}",
-            Self::URL,
-            quote(&Self::query(&found.matched), b",")
-        ));
+        found.link = Some(Self::link(&found.matched));
         Some(found)
     }
 }
 
 /// `urllib.parse.quote(text, safe)`: percent-encodes the UTF-8 bytes of everything but
 /// ASCII letters, digits, `_.-~` and the bytes in `safe`.
-pub(crate) fn quote(text: &str, safe: &[u8]) -> String {
+pub fn quote(text: &str, safe: &[u8]) -> String {
     let mut out = String::with_capacity(text.len());
     for &b in text.as_bytes() {
         if b.is_ascii_alphanumeric() || b"_.-~".contains(&b) || safe.contains(&b) {

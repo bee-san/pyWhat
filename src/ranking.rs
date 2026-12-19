@@ -381,6 +381,7 @@ mod tests {
             fragment,
             start: 0,
             end: 1,
+            extension: None,
         }
     }
 

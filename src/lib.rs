@@ -40,8 +40,10 @@ pub use bitcoin::is_bitcoin_address;
 pub use data::{regexes, tags, RegexEntry, CHARSET_ONLY};
 pub use engine::{EngineKind, MatchError};
 #[cfg(feature = "files")]
-pub use files::{Found, Identified, InputOptions, Progress};
+pub use files::{
+    Found, Identified, InputOptions, Progress, ProgressFn, SearchInputs, StopFn, Unreadable,
+};
 pub use filter::{split_tags, Filter, InvalidTag};
-pub use identify::{compile_all, engine_of, Identifier, Match};
+pub use identify::{compile_all, engine_of, Extension, Identifier, Match};
 pub use processors::{default_processors, Processor};
 pub use ranking::{Key, Top};

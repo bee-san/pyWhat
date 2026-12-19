@@ -3,12 +3,12 @@
 ## 6.0.0 (unreleased)
 
 The first alpha, 6.0.0a1 on PyPI and 6.0.0-alpha.1 on crates.io, has everything below except
-interactive mode in Rust, which came after it.
+interactive mode in Rust and the Python package on the crate, which came after it.
 docs/releasing.md says how pyWhat is released.
 
-pyWhat 6 adds a Rust crate, `pywhat`, that finds exactly what the Python package finds, from the
-same data. The Python API doesn't change. The `pywhat` and `what` commands are now the Rust
-CLI, with the same options and output, and several times faster, interactive mode included.
+pyWhat 6 is written in Rust: the crate `pywhat` is the search, the filters, the processors and
+the `pywhat` and `what` commands, with the same options and output, several times faster. The
+Python package is a layer over the crate with pyWhat 5's API, and no dependencies.
 
 ### Removed
 
@@ -22,8 +22,9 @@ CLI, with the same options and output, and several times faster, interactive mod
 ### The Rust crate (#291, #299)
 
 - The crate `pywhat` (`Identifier`, `Filter`, processors, `identify_inputs`, JSON output equal
-  to `pywhat --json`) reads `pywhat/Data` at compile time. A golden test compares it with the
-  Python package on every pull request: 43,332 texts and 142,376 comparisons, 0 differences.
+  to `pywhat --json`) reads `pywhat/Data` at compile time. Until the Python implementation was
+  removed, a golden test compared it with it on every pull request: 47,971 texts and 158,391
+  comparisons, 0 differences.
 - For Ciphey, which moves from lemmeknow to this crate: `Identifier::identify_whole` (is the whole
   text a known format), lemmeknow's builder names (`min_rarity`, `max_rarity`, `include_tags`,
   `exclude_tags`, `boundaryless`), and `warm_up`. docs/rust.md has the migration.
@@ -44,20 +45,40 @@ CLI, with the same options and output, and several times faster, interactive mod
   `scripts/rarity_score.py`, `format_regex.py`, `get_file_sigs.py`, `get_tlds.py` and
   `bench_corpus.py`.
 
+### The Python package on the crate (#291)
+
+- The Python package's own implementation is gone: `pip install pywhat` installs the crate's
+  extension module (`py/`, PyO3) and modules that re-export it. `Identifier`, `Filter`,
+  `Distribution`, `Keys`, `Processor` and the processors, `load_regexes()`, `top_matches()`,
+  `get_link()` and `pywhat.validators` keep their names and behaviour, and the matches are the
+  same dicts. A processor written in Python, a `key=` function and a `progress=` callback still
+  work: the crate calls them. Compared through the API with the Python implementation on 47,971
+  texts and 13 sets of options (215,241 results), the only difference was the order of
+  directories (docs/rust.md, "The Python package").
+- `iter_identify()` is an iterator that reads a file when it gets to it, and gives a text's
+  matches once the text has been searched. `progress` is called before every regex search and
+  once a file has been searched, as before; for a large text, from rayon's threads.
+- Removed: the dependencies on click and rich, the `optimize` extra (orjson), `PYWHAT_PYTHON_CLI`
+  and the click CLI, and the modules of the Python implementation (`pywhat.regex_identifier`,
+  `pywhat.what`, `pywhat.interactive`, `pywhat.magic_numbers`, `pywhat.bitcoin`,
+  `pywhat.unicode`, `pywhat.progress`, `pywhat._pywhat.finditer` and `Text`).
+  `pywhat.printer.Printing` is gone; `get_link()` stays.
+- The golden test and `scripts/parity_cli.py`, which compared the crate with the Python
+  implementation, went with it; `tests/python/` tests the Python layer.
+
 ### The `what` command in Rust (#291, #305, #308)
 
 - `pywhat` and `what`, from `pip install pywhat` or `cargo install pywhat`, run the crate's CLI:
   the options, defaults, help, error messages and exit codes of the click CLI, and the same
-  bytes for raw, `--format`, `--json` and `--stream` output (`scripts/parity_cli.py` compares
-  299 command lines on every pull request). On a 4.2 MB text, `--json` takes 3.05 s instead of
+  bytes for raw, `--format`, `--json` and `--stream` output (`scripts/parity_cli.py` compared
+  299 command lines on every pull request, until the click CLI was removed). On a 4.2 MB text, `--json` takes 3.05 s instead of
   22.87 s. docs/cli.md lists the differences: the matched text isn't taken for rich markup,
   and `-v` prints the crate's version.
 - Interactive mode, `--interactive`, runs in Rust too, on every platform, and `cargo install
   pywhat` has it (#291 phase 8, #318; 6.0.0a1 ran it in Python). The commands, searches,
   messages and output are the Python version's. On a terminal, rustyline reads the lines, with
   the session's history and Tab completion, on Windows too, where Python had no readline.
-  docs/cli.md lists the differences. `PYWHAT_PYTHON_CLI=1` runs every command on the click CLI
-  of `pywhat/what.py`, as before.
+  docs/cli.md lists the differences.
 - `--verify` trusts the operating system's root certificates.
 
 ### Changed

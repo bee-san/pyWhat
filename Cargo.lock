@@ -657,6 +657,7 @@ version = "6.0.0-alpha.1"
 dependencies = [
  "pyo3",
  "pywhat",
+ "serde_json",
 ]
 
 [[package]]

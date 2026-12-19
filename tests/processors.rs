@@ -64,6 +64,7 @@ fn timestamp_match(matched: &str, name: &str, description: Option<&str>) -> Matc
         fragment: false,
         start: 0,
         end: matched.len(),
+        extension: None,
     }
 }
 

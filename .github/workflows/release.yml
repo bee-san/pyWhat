@@ -46,7 +46,14 @@ env:
     found = Identifier().identify("thm{a_flag}\nbee@skerritt.blog")["Regexes"]["text"]
     names = [match["Regex Pattern"]["Name"] for match in found]
     assert names == ["TryHackMe Flag Format", "Email Address"], names
-    assert _pywhat.finditer("[0-9]+", "\u00e9 12 \u20ac345") == [(2, 4), (6, 9)]
+    from pywhat.processors import Processor
+    class Drop(Processor):
+        names = ["Email Address"]
+        def process(self, match):
+            return None
+    found = Identifier(processors=[Drop()]).identify("bee@skerritt.blog")
+    assert found["Regexes"] is None, found
+    assert _pywhat.__version__ == distribution("pywhat").version
     files = distribution("pywhat").files or []
     licences = sorted(file.name for file in files if file.parent.name == "licenses")
     assert licences == sorted(os.environ["LICENCE_FILES"].split()), licences

@@ -9,17 +9,13 @@ certifi==2026.10.23
 charset-normalizer==3.5.2
     # via requests
 click==8.1.2
-    # via
-    #   -r requirements.in
-    #   black
+    # via black
 codecov==2.1.13
     # via -r requirements.in
 colorama==0.4.6 ; sys_platform == 'win32'
     # via
     #   click
     #   pytest
-commonmark==0.9.2
-    # via rich
 coverage==7.6.1 ; python_full_version < '3.9'
     # via
     #   codecov
@@ -124,12 +120,8 @@ pyflakes==4.0.3 ; python_full_version == '3.10.*'
     # via flake8
 pyflakes==4.1.0 ; python_full_version >= '3.11'
     # via flake8
-pygments==2.19.2 ; python_full_version < '3.9'
-    # via rich
 pygments==2.21.0 ; python_full_version >= '3.9'
-    # via
-    #   pytest
-    #   rich
+    # via pytest
 pytest==8.3.5 ; python_full_version < '3.9'
     # via
     #   -r requirements.in
@@ -163,19 +155,11 @@ pytest-mypy==1.0.1 ; python_full_version < '3.10'
 pytest-mypy==1.1.0 ; python_full_version >= '3.10'
     # via -r requirements.in
 requests==2.32.4 ; python_full_version < '3.9'
-    # via
-    #   -r requirements.in
-    #   codecov
+    # via codecov
 requests==2.32.5 ; python_full_version == '3.9.*'
-    # via
-    #   -r requirements.in
-    #   codecov
+    # via codecov
 requests==2.34.2 ; python_full_version >= '3.10'
-    # via
-    #   -r requirements.in
-    #   codecov
-rich==12.2.0
-    # via -r requirements.in
+    # via codecov
 toml==0.10.2
     # via pytest-black
 tomli==2.5.0 ; python_full_version < '3.11'
@@ -184,35 +168,19 @@ tomli==2.5.0 ; python_full_version < '3.11'
     #   coverage
     #   mypy
     #   pytest
-types-orjson==3.6.2
-    # via -r requirements.in
-types-requests==2.32.0.20241016 ; python_full_version < '3.9'
-    # via -r requirements.in
-types-requests==2.32.4.20260107 ; python_full_version == '3.9.*'
-    # via -r requirements.in
-types-requests==2.33.0.20261030 ; python_full_version >= '3.10'
-    # via -r requirements.in
 typing-extensions==4.13.2 ; python_full_version < '3.9'
     # via
     #   black
     #   exceptiongroup
     #   mypy
-    #   rich
 typing-extensions==4.16.0 ; python_full_version >= '3.9'
     # via
     #   black
     #   exceptiongroup
     #   mypy
-    #   rich
 urllib3==2.2.3 ; python_full_version < '3.9'
-    # via
-    #   requests
-    #   types-requests
+    # via requests
 urllib3==2.6.3 ; python_full_version == '3.9.*'
-    # via
-    #   requests
-    #   types-requests
+    # via requests
 urllib3==2.8.0 ; python_full_version >= '3.10'
-    # via
-    #   requests
-    #   types-requests
+    # via requests

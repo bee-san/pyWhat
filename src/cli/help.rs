@@ -6,7 +6,8 @@ use super::args::OPTIONS;
 use super::python;
 use std::sync::OnceLock;
 
-/// The help text of `pywhat/what.py`'s `main()`, as click cleans it (`inspect.cleandoc`).
+/// The help text of pyWhat 5's `main()` (`pywhat/what.py`), as click cleaned it
+/// (`inspect.cleandoc`).
 const HELP: &str = include_str!("help.txt");
 
 /// What `--help` shows after the program name in the usage line.
