@@ -175,6 +175,21 @@ The first call in a process compiles what it needs: 45–51 ms for lemmeknow and
 pywhat (5 processes each). `Identifier::warm_up()` compiles all the regexes of the identifier in
 65–105 ms on 4 threads.
 
+**Short texts, from the command line.** Most of the time of `what` on a short text was compiling
+regexes: about 0.35 s of CPU for all of them, more than half of it for Discord Webhook and
+Guilded Webhook, whose 68 and 86 repeated Unicode `\w` the `regex` crate turns into large state
+machines. Since #317, a regex that isn't compiled yet is skipped when the text lacks
+a literal that all its matches contain (`src/gate.rs`: 88 of 178 regexes have one, found in their
+syntax trees and searched for in one Aho-Corasick pass), and the rest are compiled in parallel.
+The results are the same (the golden test). On a 2-vCPU machine (Hetzner cx23, hyperfine):
+
+| | before | after |
+|---|---|---|
+| `what --no-progress 'THM{a}'` | 171 ms | 49 ms |
+| `what --json --no-progress fixtures/file` | 200 ms | 184 ms |
+
+Large files are unchanged: there the URL regex, on fancy-regex, is 67 to 77% of the time.
+
 **WebAssembly.** `cargo rustc --lib --release --target wasm32-unknown-unknown --no-default-features
 --features wasm --crate-type cdylib`, then `wasm-bindgen --target web` and `wasm-opt -Oz` (binaryen
 133):

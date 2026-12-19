@@ -26,6 +26,7 @@ pub mod engine;
 #[cfg(feature = "files")]
 pub mod files;
 pub mod filter;
+mod gate;
 pub mod identify;
 pub mod json;
 pub mod processors;

@@ -4,6 +4,7 @@
 use crate::data::{regexes, ChildrenMethod, RegexEntry};
 use crate::engine::{Compiled, EngineKind, MatchError, Whole};
 use crate::filter::Filter;
+use crate::gate::Gates;
 use crate::processors::{default_processors, Processor};
 use serde_json::Value;
 use std::sync::{Arc, OnceLock};
@@ -241,13 +242,21 @@ pub(crate) enum Form {
     Boundaryless,
 }
 
-fn compiled(entry: &RegexEntry, form: Form) -> Result<&'static Compiled, String> {
+fn cell(entry: &RegexEntry, form: Form) -> &'static OnceLock<Result<Compiled, String>> {
     let forms = &forms()[entry.index];
-    let (cell, pattern) = match form {
-        Form::Anchored => (&forms.anchored, &entry.regex),
-        Form::Boundaryless => (&forms.boundaryless, &entry.boundaryless_regex),
+    match form {
+        Form::Anchored => &forms.anchored,
+        Form::Boundaryless => &forms.boundaryless,
+    }
+}
+
+fn compiled(entry: &RegexEntry, form: Form) -> Result<&'static Compiled, String> {
+    let pattern = match form {
+        Form::Anchored => &entry.regex,
+        Form::Boundaryless => &entry.boundaryless_regex,
     };
-    cell.get_or_init(|| Compiled::new(pattern, true))
+    cell(entry, form)
+        .get_or_init(|| Compiled::new(pattern, true))
         .as_ref()
         .map_err(|error| format!("{}: {error}", entry.name))
 }
@@ -464,22 +473,111 @@ pub(crate) fn check_with(
     Ok(found)
 }
 
+/// Texts longer than this are searched for each regex in parallel (feature `parallel`).
+#[cfg_attr(not(feature = "parallel"), allow(dead_code))]
+const PARALLEL_SEARCH_LEN: usize = 4096;
+
+/// The literal gates of one form of every regex, made when the form is first searched for
+/// (about 5 ms for the 178 regexes on one thread).
+fn gates(form: Form) -> &'static Gates {
+    static ANCHORED: OnceLock<Gates> = OnceLock::new();
+    static BOUNDARYLESS: OnceLock<Gates> = OnceLock::new();
+    let (cell, pattern): (_, fn(&RegexEntry) -> &str) = match form {
+        Form::Anchored => (&ANCHORED, |entry| &entry.regex),
+        Form::Boundaryless => (&BOUNDARYLESS, |entry| &entry.boundaryless_regex),
+    };
+    cell.get_or_init(|| {
+        #[cfg(feature = "parallel")]
+        let literals: Vec<Option<String>> = {
+            use rayon::prelude::*;
+            regexes()
+                .par_iter()
+                .map(|entry| crate::gate::required_literal(pattern(entry)))
+                .collect()
+        };
+        #[cfg(not(feature = "parallel"))]
+        let literals: Vec<Option<String>> = regexes()
+            .iter()
+            .map(|entry| crate::gate::required_literal(pattern(entry)))
+            .collect();
+        Gates::new(literals)
+    })
+}
+
+fn gate_of(entry: &RegexEntry, form: Form) -> Option<usize> {
+    gates(form).gate(entry.index)
+}
+
+fn form_of(boundaryless: bool) -> Form {
+    if boundaryless {
+        Form::Boundaryless
+    } else {
+        Form::Anchored
+    }
+}
+
+/// Which regexes of `search` can match `text`. A regex that isn't compiled yet is skipped
+/// when `text` lacks the literal that all its matches contain (src/gate.rs), which saves
+/// compiling it; one that is compiled is searched, as its own search is as fast. With the
+/// `parallel` feature, the regexes that are needed and not compiled yet are compiled on
+/// rayon's thread pool, whatever the length of the text.
+fn can_match(text: &str, search: &Search<'_>) -> Vec<bool> {
+    let pending = |entry: &RegexEntry, form: Form| cell(entry, form).get().is_none();
+    let forms = || {
+        search
+            .regexes
+            .iter()
+            .zip(search.boundaryless.iter())
+            .map(|(&entry, &boundaryless)| (entry, form_of(boundaryless)))
+    };
+    // Which literals of each form's gates the text has, found when first needed
+    let present = [OnceLock::new(), OnceLock::new()];
+    let can: Vec<bool> = forms()
+        .map(|(entry, form)| {
+            if !pending(entry, form) {
+                return true;
+            }
+            gate_of(entry, form).is_none_or(|gate| {
+                present[usize::from(form == Form::Boundaryless)]
+                    .get_or_init(|| gates(form).present(text))[gate]
+            })
+        })
+        .collect();
+    // A larger text is searched on rayon's threads, which compile each regex as they come to
+    // it: a separate compile step first would only add a wait between the two.
+    #[cfg(feature = "parallel")]
+    if text.len() <= PARALLEL_SEARCH_LEN {
+        use rayon::prelude::*;
+        let to_compile: Vec<(&'static RegexEntry, Form)> = forms()
+            .zip(&can)
+            .filter(|&((entry, form), &can)| can && pending(entry, form))
+            .map(|(pair, _)| pair)
+            .collect();
+        if to_compile.len() > 1 {
+            to_compile.par_iter().for_each(|&(entry, form)| {
+                let _ = compiled(entry, form);
+            });
+        }
+    }
+    can
+}
+
 /// The spans of the matches of each regex of `search` in `text`.
 fn find_spans(
     text: &str,
     search: &Search<'_>,
     on_regex: Option<OnRegex<'_>>,
 ) -> Result<Vec<Vec<(usize, usize)>>, MatchError> {
-    let spans_of = |(entry, &boundaryless): (&&'static RegexEntry, &bool)| {
+    let can = can_match(text, search);
+    let spans_of = |((entry, &boundaryless), &can): ((&&'static RegexEntry, &bool), &bool)| {
         if let Some(on_regex) = on_regex {
             on_regex(entry, false);
         }
-        let form = if boundaryless {
-            Form::Boundaryless
-        } else {
-            Form::Anchored
-        };
+        let form = form_of(boundaryless);
         let search = || -> Result<Vec<(usize, usize)>, MatchError> {
+            if !can {
+                return Ok(Vec::new());
+            }
             let compiled = compiled(entry, form).map_err(MatchError)?;
             let mut spans = Vec::new();
             compiled.find_iter(text, &mut |start, end| spans.push((start, end)))?;
@@ -492,12 +590,13 @@ fn find_spans(
         spans
     };
     #[cfg(feature = "parallel")]
-    if text.len() > 4096 {
+    if text.len() > PARALLEL_SEARCH_LEN {
         use rayon::prelude::*;
         return search
             .regexes
             .par_iter()
             .zip(search.boundaryless.par_iter())
+            .zip(can.par_iter())
             .map(spans_of)
             .collect();
     }
@@ -505,6 +604,7 @@ fn find_spans(
         .regexes
         .iter()
         .zip(search.boundaryless.iter())
+        .zip(can.iter())
         .map(spans_of)
         .collect()
 }
