@@ -141,7 +141,7 @@ table above.
 Rarity is how unlikely a match is to be a false positive, from 0 to 1. The CLI and the API show
 regexes with a rarity of 0.1 or more by default.
 
-- `python scripts/rarity_score.py 'REGEX'` estimates it from the regex: the more specific
+- `cargo xtask rarity-score 'REGEX'` estimates it from the regex: the more specific
   characters a match has to have, the rarer it is. Start from its estimate
   (`--database` compares every regex file's rarities with their estimates).
 - 1 is for formats that something unique marks (a literal prefix like `ghp_`, a URL host).
@@ -175,6 +175,8 @@ none. Put the before and after numbers in the pull request.
 
 ## Checks before a pull request
 
+- `cargo xtask format-regex` writes the regex files in their format (`json.dumps(indent=3)`,
+  non-ASCII characters as `\uXXXX`); it must leave them unchanged.
 - Python: `pytest` on Python 3.8 and 3.10, as CI runs it (`nox`).
 - Rust: `cargo fmt --all -- --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`
   (the examples, the regex-crate allowlist and the `Charset Only` tags).

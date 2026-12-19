@@ -1,0 +1,3 @@
+[alias]
+# cargo xtask <task>: the maintenance tasks of the repository (xtask/src/main.rs)
+xtask = "run --package xtask --"

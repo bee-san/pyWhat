@@ -1,0 +1,16 @@
+[package]
+name = "xtask"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Maintenance tasks of the repository: cargo xtask <task> (see xtask/src/main.rs)"
+
+[dependencies]
+# The same versions and features as the pywhat crate's, so that Cargo.lock gets no new
+# packages. float_roundtrip parses floats exactly, as Python's json does.
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+regex = "1.13.1"
+ureq = { version = "3.5.1", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"] }

@@ -103,7 +103,8 @@ The Rust workflow runs both on every pull request.
 
 `hyperfine -N` (hyperfine 2.0.0), with 5 runs for the big file and 10 for the others, on a shared
 64-core machine with a load average of 61 to 83, JSON to `/dev/null`. `target/bench.txt` is the
-4.2 MB text that `python scripts/bench_corpus.py` writes (see [rust.md](rust.md#measurements)):
+4.2 MB text that `python scripts/bench_corpus.py` wrote then (see [rust.md](rust.md#measurements);
+`cargo xtask bench-corpus` writes it now, from the Rust tests instead of the Python ones):
 
 | | `what` (Rust) | `pywhat` (Python 3.10) |
 |---|---|---|

@@ -36,7 +36,13 @@ CLI, with the same options and output, and several times faster, interactive mod
 - Where the crate differs from Python (docs/rust.md, "Differences from Python"): the Unicode
   classes of `\s`, `\w`, `\b`, `(?i)` and `\d`, and combining marks next to a match;
   directories are read in name order instead of the file system's; unreadable files are
-  skipped instead of raising an error.
+  skipped instead of raising an error; `iter_identify` gives a text's matches once the text has
+  been searched.
+- Rust tests check everything that the Python tests checked (except what only concerns the
+  Python binding), and the maintenance scripts are `cargo xtask` tasks with the same output:
+  `rarity-score`, `format-regex`, `file-signatures`, `tlds` and `bench-corpus` replace
+  `scripts/rarity_score.py`, `format_regex.py`, `get_file_sigs.py`, `get_tlds.py` and
+  `bench_corpus.py`.
 
 ### The `what` command in Rust (#291, #305, #308)
 

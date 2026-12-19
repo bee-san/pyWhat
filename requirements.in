@@ -30,5 +30,5 @@ types-requests
 # The upload of the coverage (the "coverage" session, on CI)
 codecov
 
-# scripts/get_file_sigs.py and scripts/get_tlds.py
+# tests/test_google_api_key.py, tests/test_maps.py and tests/test_url.py
 requests

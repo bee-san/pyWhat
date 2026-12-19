@@ -6,7 +6,7 @@ positives), and its tests run in CI.
 The wiki (https://github.com/bee-san/pyWhat/wiki/Adding-your-own-Regex) predates the area files
 and the Rust crate: where it differs, follow docs/adding-regexes.md.
 
-To pick the rarity of a new regex, `python scripts/rarity_score.py 'REGEX'` estimates it from the regex.
+To pick the rarity of a new regex, `cargo xtask rarity-score 'REGEX'` estimates it from the regex. `cargo xtask format-regex` writes the regex files in their format.
 
 Every regex needs at least one valid example in its `"Examples"`, as the examples are run as tests. Please add invalid examples too, like values that look similar but must not match.
 
