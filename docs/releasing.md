@@ -52,10 +52,8 @@ writes pre-releases as `6.0.0-alpha.1`, and maturin turns that into PyPI's `6.0.
 
 - **Homebrew:** the `pywhat` formula builds a Python virtualenv. For 6.0.0 it can build the
   crate instead, like the lemmeknow formula: `depends_on "rust" => :build` and
-  `system "cargo", "install", *std_cargo_args`. That installs `what` and `pywhat` without
-  Python, but not `--interactive`, which needs the Python package. To keep that, the
-  formula can stay a virtualenv whose `pywhat` wheel is built with maturin, which needs
-  `depends_on "rust" => :build` as well. The same choice applies to MacPorts.
+  `system "cargo", "install", *std_cargo_args`. That installs `what` and `pywhat`, with
+  `--interactive`, without Python. The same applies to MacPorts.
 - **Ciphey:** bee-san/Ciphey#1159 moves Ciphey to this crate. It depends on `main` through
   git until the crate is on crates.io; then its two `pywhat = { git = ... }` lines become
   `version = "6"`.

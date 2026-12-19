@@ -42,6 +42,9 @@ cli = [
     "dep:indicatif",
     "dep:anstyle-query",
     "dep:terminal_size",
+    "dep:rustyline",
+    "dep:signal-hook",
+    "dep:unicode-width",
 ]
 # `what --verify`: asks Google whether the Google API keys found are valid (over HTTPS).
 verify = ["cli", "dep:ureq", "dep:rustls"]
@@ -82,6 +85,11 @@ wasm-bindgen = { version = "=0.2.130", optional = true }
 comfy-table = { version = "8.0.1", optional = true }
 indicatif = { version = "0.18.6", optional = true, default-features = false, features = ["unicode-width"] }
 terminal_size = { version = "0.4.4", optional = true }
+# --interactive: line editing with history and Tab completion on a terminal (without a
+# history file), and Ctrl-C, which cancels a command instead of ending the program
+rustyline = { version = "18.0.1", optional = true, default-features = false }
+signal-hook = { version = "0.4.6", optional = true, default-features = false }
+unicode-width = { version = "0.2.3", optional = true }
 # --verify (feature `verify`), without gzip, as Python's urllib. TLS with rustls and ring,
 # trusting the operating system's root certificates as Python does (platform-verifier), with
 # no list of root certificates of its own

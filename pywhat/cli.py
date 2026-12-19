@@ -3,9 +3,9 @@ The pywhat and what commands.
 
 They run the CLI of the Rust crate (pywhat._pywhat.cli_main), which has the
 options, the output and the exit codes of the click CLI in pywhat.what, and is
-faster. The click CLI runs --interactive, and every command when the extension
-module isn't built or the environment variable PYWHAT_PYTHON_CLI is set (to
-anything but 0).
+faster; its interactive mode too (--interactive). The click CLI runs every
+command when the extension module isn't built or the environment variable
+PYWHAT_PYTHON_CLI is set (to anything but 0).
 """
 
 import os
@@ -23,7 +23,8 @@ def _run_rust(argv: List[str]) -> Optional[int]:
     except ImportError:
         return None
     # Ctrl-C stops the search at once, as it would stop the Rust binary: Python
-    # would only raise KeyboardInterrupt once the search is over
+    # would only raise KeyboardInterrupt once the search is over. Interactive
+    # mode handles Ctrl-C itself, to cancel a command.
     sigint = signal.signal(signal.SIGINT, signal.SIG_DFL)
     try:
         return cli_main(argv)

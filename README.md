@@ -192,7 +192,7 @@ pywhat> location:"/src", include:"Bug Bounty", exclude:"Credit Card", rarity:"0.
 pywhat> load another/directory
 ```
 
-`tags` shows the tags of the current matches and how many matches have each of them, `include TAG` and `exclude TAG` narrow the search down. `top 10` only shows the 10 most likely matches of a search (`--top 10` does this from the start) and `more` the next 10. A search combines `location:`, `include:`, `exclude:`, `rarity:` and text to look for, and every part of it has to match. Where readline is available, Tab completes commands, search keys, tags, rarities and paths. Type `help` in interactive mode to see all commands.
+`tags` shows the tags of the current matches and how many matches have each of them, `include TAG` and `exclude TAG` narrow the search down. `top 10` only shows the 10 most likely matches of a search (`--top 10` does this from the start) and `more` the next 10. A search combines `location:`, `include:`, `exclude:`, `rarity:` and text to look for, and every part of it has to match. On a terminal, Tab completes commands, search keys, tags, rarities and paths, and the up and down arrows go through the lines typed before. Ctrl+C cancels a line or a long load, Ctrl+D or `quit` leaves. Type `help` in interactive mode to see all commands.
 
 
 # 🍕 API
@@ -248,7 +248,7 @@ id.identify("big.log", only_text=False, progress=show)
 
 # 🦀 Rust
 
-From pyWhat 6 (in alpha), the search, the filters and the `what` command are in Rust. `pip install pywhat` installs a wheel built from the Rust crate at the root of this repository, and `cargo install pywhat` installs the commands on their own. Both read the same data files, `pywhat/Data`, so they find exactly the same things, and the Python API above doesn't change. Only `--interactive` still runs in Python.
+From pyWhat 6 (in alpha), the search, the filters and the `what` command are in Rust. `pip install pywhat` installs a wheel built from the Rust crate at the root of this repository, and `cargo install pywhat` installs the commands on their own. Both read the same data files, `pywhat/Data`, so they find exactly the same things, and the Python API above doesn't change. Both commands are the Rust CLI, interactive mode included.
 
 To use it from Rust:
 

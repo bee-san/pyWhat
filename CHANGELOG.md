@@ -2,13 +2,13 @@
 
 ## 6.0.0 (unreleased)
 
-The first alpha, 6.0.0a1 on PyPI and 6.0.0-alpha.1 on crates.io, has everything below.
+The first alpha, 6.0.0a1 on PyPI and 6.0.0-alpha.1 on crates.io, has everything below except
+interactive mode in Rust, which came after it.
 docs/releasing.md says how pyWhat is released.
 
 pyWhat 6 adds a Rust crate, `pywhat`, that finds exactly what the Python package finds, from the
 same data. The Python API doesn't change. The `pywhat` and `what` commands are now the Rust
-CLI, with the same options and output, and several times faster; `--interactive` stays in
-Python.
+CLI, with the same options and output, and several times faster, interactive mode included.
 
 ### Removed
 
@@ -46,7 +46,11 @@ Python.
   299 command lines on every pull request). On a 4.2 MB text, `--json` takes 3.05 s instead of
   22.87 s. docs/cli.md lists the differences: the matched text isn't taken for rich markup,
   and `-v` prints the crate's version.
-- `--interactive` still runs in Python. `PYWHAT_PYTHON_CLI=1` runs every command on the click CLI
+- Interactive mode, `--interactive`, runs in Rust too, on every platform, and `cargo install
+  pywhat` has it (#291 phase 8, #318; 6.0.0a1 ran it in Python). The commands, searches,
+  messages and output are the Python version's. On a terminal, rustyline reads the lines, with
+  the session's history and Tab completion, on Windows too, where Python had no readline.
+  docs/cli.md lists the differences. `PYWHAT_PYTHON_CLI=1` runs every command on the click CLI
   of `pywhat/what.py`, as before.
 - `--verify` trusts the operating system's root certificates.
 

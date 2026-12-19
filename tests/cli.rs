@@ -189,12 +189,220 @@ fn errors_exit_with_1() {
     }
 }
 
+// Interactive mode: the tests of the command line in tests/test_interactive.py. Without a
+// terminal, the commands are read from stdin after the prompt, as Python's input() reads
+// them; the unit tests in src/cli/interactive.rs test the rest.
+
+/// The stdout of `what --interactive args`, with the commands on stdin.
+fn interactive(args: &[&str], commands: &[&str]) -> String {
+    let args: Vec<&str> = ["--interactive"].iter().chain(args).copied().collect();
+    let stdin: String = commands
+        .iter()
+        .map(|command| format!("{command}\n"))
+        .collect();
+    let (code, stdout, stderr) = what_with(&args, stdin.as_bytes(), &[]);
+    assert_eq!((code, stderr.as_str()), (0, ""), "{stdout}");
+    stdout
+}
+
 #[test]
-fn interactive_needs_python() {
-    let (code, stdout, stderr) = what(&["--interactive", "x"]);
-    assert_eq!((code, stdout.as_str()), (2, ""));
-    assert_eq!(stderr.lines().count(), 1);
-    assert!(stderr.contains("pip install pywhat"));
+fn interactive_mode() {
+    let stdout = interactive(&["fixtures/file"], &["include:\"CTF Flag\"", "quit"]);
+    assert!(stdout.starts_with("pyWhat interactive mode."), "{stdout}");
+    assert!(stdout.contains("Name: TryHackMe Flag Format"));
+    // A prompt for each line read, without a line break after it (the terminal would
+    // echo the line)
+    assert_eq!(stdout.matches("pywhat> ").count(), 2);
+    assert!(stdout.ends_with("\npywhat> "), "{stdout}");
+}
+
+#[test]
+fn interactive_mode_prints_what_python_printed() {
+    // Byte for byte what the Python version printed, with COLUMNS=60:
+    // printf '...' | python -m pywhat --interactive "THM{hello} github@skerritt.blog 1.1.1.1"
+    let commands = [
+        "tags",
+        "exclude Identifiers",
+        "top 1",
+        "clear",
+        "more",
+        "top",
+        "include nope",
+        "rarity:abc",
+        "help more",
+    ];
+    let stdin: String = commands
+        .iter()
+        .map(|command| format!("{command}\n"))
+        .collect();
+    let args = ["--interactive", "THM{hello} github@skerritt.blog 1.1.1.1"];
+    let (code, stdout, _) = what_with(&args, stdin.as_bytes(), &[("COLUMNS", "60")]);
+    assert_eq!(code, 0);
+    assert_eq!(
+        stdout,
+        "pyWhat interactive mode. Type 'help' for the commands, 'help\n\
+     search' for the search syntax and 'quit' to leave.\n\
+     Loaded 4 matches from the text.\n\
+     Search: rarity:\"0.1:1\" (4 of 4 matches)\n\
+     Identifiers (3)   Email (1)           IPv4 (1)      \n\
+     Bug Bounty (1)    Email Address (1)   Networking (1)\n\
+     Credentials (1)   IP (1)              URL (1)       \n\
+     CTF Flag (1)                                        \n\
+     pywhat> Search: rarity:\"0.1:1\" (4 of 4 matches)\n\
+     Identifiers (3)   Email (1)           IPv4 (1)      \n\
+     Bug Bounty (1)    Email Address (1)   Networking (1)\n\
+     Credentials (1)   IP (1)              URL (1)       \n\
+     CTF Flag (1)                                        \n\
+     pywhat> Search: exclude:\"Identifiers\", rarity:\"0.1:1\" (1 of 4 matches)\n\
+     Matched on: THM{hello}\n\
+     Name: TryHackMe Flag Format\n\
+     Description: Used for Capture The Flags at https://tryhackme.com\n\
+     pywhat> Search: exclude:\"Identifiers\", rarity:\"0.1:1\" (1 of 4 matches)\n\
+     Matched on: THM{hello}\n\
+     Name: TryHackMe Flag Format\n\
+     Description: Used for Capture The Flags at https://tryhackme.com\n\
+     pywhat> Search: rarity:\"0.1:1\" (4 of 4 matches)\n\
+     Matched on: THM{hello}\n\
+     Name: TryHackMe Flag Format\n\
+     Description: Used for Capture The Flags at https://tryhackme.com\n\
+     \n\
+     Showing the 1 most likely of 4 matches. Type 'more' to see \n\
+     the next 1.\n\
+     pywhat> Search: rarity:\"0.1:1\" (4 of 4 matches)\n\
+     Matched on: 1.1.1.1\n\
+     Name: Internet Protocol (IP) Address Version 4\n\
+     Link:  https://www.shodan.io/host/1.1.1.1\n\
+     \n\
+     Showing matches 2 to 2 of 4. Type 'more' to see the next 1.\n\
+     pywhat> Searches show the most likely 1 match, 'more' shows the next\n\
+     ones.\n\
+     pywhat> Unknown tag 'nope'. Press Tab to complete tags and names, or\n\
+     run 'pywhat --tags' and 'pywhat --names' to see all of them.\n\
+     pywhat> Invalid rarity 'abc', use a range such as 0.1:0.6 or 0.5: or\n\
+     a single rarity such as 0.5\n\
+     pywhat> more\n\
+     \n\
+     Show the next most likely matches of the search, after 'top N' showed\n\
+     the N most likely ones.\n\
+     pywhat> \n\
+     "
+    );
+}
+
+#[test]
+fn interactive_mode_without_input() {
+    // The commands come from stdin, it is not the text to identify
+    let stdout = interactive(&[], &["load fixtures/file", "include:\"CTF Flag\""]);
+    assert!(stdout.contains("Nothing is loaded yet, use 'load FILE, DIRECTORY or TEXT'.\n"));
+    assert!(stdout.contains("Loaded "));
+    assert!(stdout.contains("TryHackMe Flag Format"));
+    // The end of the input is Ctrl-D, which leaves with a line break
+    assert!(stdout.ends_with("pywhat> \n"), "{stdout}");
+}
+
+#[test]
+fn stdin_is_the_input_without_interactive_mode() {
+    let (code, stdout, _) = what_with(&["-db"], b"THM{hello}", &[]);
+    assert_eq!(code, 0);
+    assert!(stdout.contains("TryHackMe Flag Format"));
+}
+
+#[test]
+fn interactive_mode_with_several_inputs() {
+    // Issue #171
+    let stdout = interactive(
+        &["fixtures/file", "fixtures/test/file", "THM{hello}"],
+        &["location:test"],
+    );
+    assert!(stdout.contains("from 3 inputs."));
+    assert!(stdout.contains("File: fixtures/test/file\nMatched on: https://google.com"));
+}
+
+#[test]
+fn interactive_mode_with_one_input() {
+    let stdout = interactive(&["fixtures/file"], &[]);
+    assert!(stdout.contains("from file 'fixtures/file'."));
+}
+
+#[test]
+fn interactive_options_are_the_search_to_start_with() {
+    let args = ["--include", "CTF Flag", "--rarity", "0.5:", "fixtures/file"];
+    let stdout = interactive(&args, &["clear"]);
+    assert_eq!(
+        stdout
+            .matches("include:\"CTF Flag\", rarity:\"0.5:1\"")
+            .count(),
+        2
+    );
+}
+
+#[test]
+fn interactive_boundaryless() {
+    let stdout = interactive(&["abc118.103.238.230abc"], &["search"]);
+    assert!(stdout.contains("Internet Protocol"));
+    let stdout = interactive(&["-db", "abc118.103.238.230abc"], &["search"]);
+    assert!(!stdout.contains("Internet Protocol"));
+    assert!(stdout.contains("Nothing found!"));
+}
+
+#[test]
+fn interactive_json() {
+    let stdout = interactive(&["--json", "fixtures/file"], &["include:\"CTF Flag\""]);
+    let line = stdout.lines().find(|line| line.starts_with('{')).unwrap();
+    let identified: serde_json::Value = serde_json::from_str(line).unwrap();
+    let found = identified["Regexes"]["file"].as_array().unwrap();
+    assert!(!found.is_empty());
+    for found in found {
+        let tags = found["Regex Pattern"]["Tags"].as_array().unwrap();
+        assert!(tags.iter().any(|tag| tag == "CTF Flag"));
+    }
+}
+
+#[test]
+fn interactive_pretty() {
+    let stdout = interactive(
+        &["--format", "pretty", "fixtures/file"],
+        &["include:\"CTF Flag\""],
+    );
+    assert!(stdout.contains("Possible Identification"));
+    // The table may fold "TryHackMe Flag Format", depending on the width
+    assert!(stdout.contains("TryHackMe"));
+}
+
+#[test]
+fn interactive_format() {
+    let stdout = interactive(
+        &["--format", "%n: %m", "fixtures/file"],
+        &["include:\"CTF Flag\""],
+    );
+    assert!(stdout.contains("TryHackMe Flag Format: THM{this is a flag}"));
+}
+
+#[test]
+fn interactive_invalid_options() {
+    let (code, stdout, _) = what(&["--interactive", "--include", "nope", "fixtures/file"]);
+    assert_eq!(code, 1);
+    assert!(stdout.contains("Passed tags are not valid"));
+    let (code, stdout, stderr) = what(&["--interactive", "--stream", "fixtures/file"]);
+    assert_eq!((code, stdout.as_str()), (1, ""));
+    assert_eq!(stderr, "--stream cannot be used with --interactive\n");
+}
+
+#[test]
+fn pretty_format_of_a_file() {
+    // The pretty format of a file without file signatures (used by interactive mode too)
+    // raised KeyError: 'text' in Python
+    let (code, stdout, _) = what(&["--format", "pretty", "fixtures/file"]);
+    assert_eq!(code, 0);
+    assert!(stdout.contains("Possible Identification"));
+}
+
+#[test]
+fn interactive_mode_without_progress_bars() {
+    // test_no_load_progress: --no-progress is accepted (the bars are only drawn on a
+    // terminal; src/cli/mod.rs tests that the option turns them off)
+    let stdout = interactive(&["--no-progress", "fixtures/file"], &["quit"]);
+    assert!(stdout.contains("Loaded "));
 }
 
 #[test]
