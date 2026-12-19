@@ -721,7 +721,17 @@ mod files {
         let reported = progress(&identifier, &["fixtures"], FILES);
         let found = identifier.identify_inputs(&inputs(&["fixtures"]), FILES, Key::None, false);
         let regexes = regex_count(&identifier);
-        assert_eq!(reported.len(), 2 * (regexes + 1));
+        // Per file: one call before every regex, and one once the file has been searched.
+        // fixtures/file is over 4 KB, so its regexes are searched for in parallel, and the
+        // end of a search while others still run is reported too: up to regexes - 1 more
+        // calls, as many as the threads' timing gives.
+        let small = regexes + 1;
+        let large = regexes + 1..=2 * regexes;
+        assert!(
+            large.contains(&(reported.len() - small)),
+            "{} calls for {regexes} regexes",
+            reported.len()
+        );
         // Once every file has been searched
         let done: Vec<&Reported> = reported.iter().filter(|r| r.5.is_none()).collect();
         assert_eq!(done.iter().map(|r| r.1).collect::<Vec<_>>(), [1, 2]);
