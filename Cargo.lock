@@ -596,6 +596,7 @@ dependencies = [
 name = "pywhat"
 version = "6.0.0-alpha.1"
 dependencies = [
+ "aho-corasick",
  "anstyle-query",
  "comfy-table",
  "fancy-regex 0.20.0",

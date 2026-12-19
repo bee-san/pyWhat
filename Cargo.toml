@@ -64,6 +64,8 @@ wasm = ["dep:wasm-bindgen"]
 
 [dependencies]
 regex = "1.13.1"
+# The literal gates of src/gate.rs (already a dependency of regex)
+aho-corasick = "1.1.5"
 regex-syntax = "0.8.11"
 fancy-regex = "0.20.0"
 serde_json = { version = "1.0.154", features = ["preserve_order"] }
