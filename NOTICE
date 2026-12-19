@@ -15,10 +15,11 @@ Derived from the Wikipedia article "List of file signatures" by its contributors
   revision 1021969603 of 2021-05-07:
   https://en.wikipedia.org/w/index.php?title=List_of_file_signatures&oldid=1021969603
   authors: https://en.wikipedia.org/w/index.php?title=List_of_file_signatures&action=history
-Changes: scripts/get_file_sigs.py converted the article's table to JSON on 2021-05-09
-(commit 9a7d21d). An earlier YAML version (2021-04-01, commit 125d654) was converted from
-revision 1011793547 of 2021-03-12. In 2026 (#275), the byte order marks of big-endian UTF-16
-and UTF-32 were added and the descriptions of the little-endian ones were corrected.
+Changes: scripts/get_file_sigs.py (now cargo xtask file-signatures) converted the article's
+table to JSON on 2021-05-09 (commit 9a7d21d). An earlier YAML version (2021-04-01, commit
+125d654) was converted from revision 1011793547 of 2021-03-12. In 2026 (#275), the byte order
+marks of big-endian UTF-16 and UTF-32 were added and the descriptions of the little-endian ones
+were corrected.
 
 Licence: the revision is under the Creative Commons Attribution-ShareAlike 3.0 Unported
 licence (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/) and the GFDL.
@@ -88,6 +89,6 @@ docs/regex-sources.md lists which.
 
 The Uniform Resource Locator (URL) regex contains the list of top-level domains that IANA
 publishes (https://data.iana.org/TLD/tlds-alpha-by-domain.txt, fetched by
-scripts/get_tlds.py). IANA states no licence for this list.
+cargo xtask tlds). IANA states no licence for this list.
 
 The text of the MIT License is the one in LICENSE.

@@ -24,6 +24,9 @@ mod style;
 mod table;
 pub mod verify;
 
+#[cfg(test)]
+mod cli_tests;
+
 use crate::files::{Found, Identified, InputOptions};
 use crate::filter::{split_tags, Filter};
 use crate::processors::{default_processors, OpenStreetMap, Processor};

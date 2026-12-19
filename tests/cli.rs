@@ -52,6 +52,18 @@ fn names(output: &str) -> Vec<&str> {
         .collect()
 }
 
+// The command line cases of the Python test files, grouped like them
+#[path = "cli/click.rs"]
+mod click;
+#[path = "cli/output.rs"]
+mod output;
+#[path = "cli/processors.rs"]
+mod processors;
+#[path = "cli/ranking.rs"]
+mod ranking;
+#[path = "cli/regexes.rs"]
+mod regexes;
+
 // The argument parser
 
 #[test]
@@ -842,4 +854,58 @@ fn closed_output_ends_quietly() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
+}
+
+// Interactive mode with the options of tests/test_ranking.py, tests/test_processors.py and
+// tests/test_maps.py
+
+/// The words of `output` (rich wrapped long lines).
+fn words(output: &str) -> String {
+    output.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+#[test]
+fn interactive_top() {
+    let output = interactive(
+        &["--top", "1", "fixtures/file"],
+        &["include:\"CTF Flag\"", "more"],
+    );
+    assert!(output.contains("Showing the 1 most likely of"), "{output}");
+    assert!(output.contains("Showing matches 2 to 2 of"), "{output}");
+}
+
+#[test]
+fn interactive_invalid_top() {
+    let (code, stdout, stderr) = what(&["--interactive", "--top", "0", "fixtures"]);
+    assert_eq!(code, 1);
+    assert!(
+        format!("{stdout}{stderr}").contains("Invalid top '0'"),
+        "{stdout}{stderr}"
+    );
+}
+
+#[test]
+fn interactive_disable_processing() {
+    let search = "include:\"UNIX Timestamp\", rarity:\"0:\"";
+    let output = words(&interactive(&["1637093119"], &[search]));
+    assert!(
+        output.contains("Date: November 16, 2021 8:05:19 PM UTC"),
+        "{output}"
+    );
+    let output = words(&interactive(&["-dp", "1637093119"], &[search]));
+    assert!(output.contains("Name: Unix Timestamp"), "{output}");
+    assert!(!output.contains("Date:"), "{output}");
+}
+
+#[test]
+fn interactive_map() {
+    let output = words(&interactive(
+        &["--map", "osm", "-db", "52.6169586, -1.9779857"],
+        &["include:Coords"],
+    ));
+    assert!(
+        output.contains("Link: https://www.openstreetmap.org/search?query=52.6169586,-1.9779857"),
+        "{output}"
+    );
+    assert!(!output.contains("google"), "{output}");
 }

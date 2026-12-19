@@ -281,7 +281,7 @@ How much faster is it? Measured with hyperfine on a shared 64-core machine:
 
 If a regex is known by other names, such as an abbreviation, list them in its optional `"Alternative Names"` in [regex.json](pywhat/Data/regex.json) rather than adding them as tags. Tags are for groups of regexes, like `Bug Bounty`.
 
-Not sure which rarity to give your regex? `python scripts/rarity_score.py 'REGEX'` estimates it from the regex itself: the more specific characters a match has to contain, like the `ghp_` of a GitHub token, the rarer it is. `python scripts/rarity_score.py --database` compares the rarities in `regex.json` with their estimates, and `--help` explains how the estimate works.
+Not sure which rarity to give your regex? `cargo xtask rarity-score 'REGEX'` estimates it from the regex itself: the more specific characters a match has to contain, like the `ghp_` of a GitHub token, the rarer it is. `cargo xtask rarity-score --database` compares the rarities in `regex.json` with their estimates, and `--help` explains how the estimate works.
 
 Every regex needs examples in `regex.json`, which are run as tests. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add fake API keys as examples.
 

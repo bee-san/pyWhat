@@ -1,7 +1,8 @@
 name: Rust
 # The pywhat crate at the root of the repository: formatting, lints, tests on the three OSes,
 # the WebAssembly build, and the golden test, which checks that the crate finds exactly what
-# the Python package finds (scripts/golden.py, tests/golden.rs).
+# the Python package finds (scripts/golden.py, tests/golden.rs). The lint and test jobs also
+# check the maintenance tasks (xtask/).
 on:
   push:
     branches: [main]
@@ -29,6 +30,8 @@ jobs:
       - run: cargo clippy --locked --all-targets --no-default-features -- -D warnings
       - run: cargo clippy --locked --all-targets --no-default-features --features children -- -D warnings
       - run: cargo clippy --locked --lib --no-default-features --features wasm -- -D warnings
+      # The maintenance tasks (cargo xtask, xtask/), which cargo commands at the root leave out
+      - run: cargo clippy --locked -p xtask --all-targets -- -D warnings
 
   test:
     name: Rust tests on ${{ matrix.os }}
@@ -46,6 +49,8 @@ jobs:
       - run: cargo test --locked
       - run: cargo test --locked --no-default-features
       - run: cargo test --locked --no-default-features --features children
+      # Their tests use no network
+      - run: cargo test --locked -p xtask
 
   msrv:
     name: Rust 1.88 (MSRV)

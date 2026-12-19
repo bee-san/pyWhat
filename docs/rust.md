@@ -122,6 +122,8 @@ the regexes that the text could match.
   failing (a UK postcode and a browser user agent next to U+0301 differ today).
 - Directories are searched in the order of their names, not in the order of the file system.
 - A file that can't be read is skipped (Python raises an error).
+- `iter_identify` gives the matches of a text once every regex has been searched for in it, before
+  the next text; Python yields each match as soon as its regex has found it.
 
 ## The golden test
 
@@ -150,8 +152,11 @@ Rust 1.99.1, Python 3.10.20, on a shared 64-core machine with a load average of 
 measuring, so absolute times can be twice as high as on an idle machine. The wall time on the big
 file varies most: writing 297 MB of JSON took 2 to 6 s of system time on the loaded machine.
 
-**A big file.** The repository's text files 10 times over (`python scripts/bench_corpus.py` writes
-it to `target/bench.txt`: 4.2 MB, 115,270 lines), with the CLI's defaults:
+**A big file.** The repository's text files 10 times over, with the CLI's defaults: README.md,
+fixtures/file, pywhat/Data/regex.json and tests/*.py, which `python scripts/bench_corpus.py`
+wrote to `target/bench.txt` (4.2 MB, 115,270 lines). The measurements below were taken with that
+text. `cargo xtask bench-corpus` replaced the script: it takes tests/*.rs instead of the Python
+tests, which go away with #291, so its text is not the same size.
 
 | | Wall time | CPU time | JSON |
 |---|---|---|---|

@@ -465,6 +465,62 @@ mod tests {
     }
 
     #[test]
+    fn join_regexes_case_sensitivity() {
+        let regex =
+            fancy_regex::Regex::new(&join_regexes(&["(?i)^(thm{.*})$", "^(FLAG{.*})$"]).unwrap())
+                .unwrap();
+        assert!(regex.is_match("THM{x}").unwrap());
+        assert!(regex.is_match("FLAG{x}").unwrap());
+        assert!(!regex.is_match("flag{x}").unwrap());
+    }
+
+    #[test]
+    fn names_of_a_regex() {
+        // get_names()
+        let ethereum = regexes()
+            .iter()
+            .find(|entry| entry.name == "Ethereum (ETH) Wallet Address")
+            .unwrap();
+        assert_eq!(
+            ethereum.names().collect::<Vec<_>>(),
+            [
+                "Ethereum (ETH) Wallet Address",
+                "Ethereum Wallet",
+                "ETH Wallet"
+            ]
+        );
+        // "Alternative Names" is optional
+        let files = vec![(
+            "a".to_string(),
+            r#"[{"Name": "Key:Value Pair", "Regex": "^(a)$", "Rarity": 0, "Tags": []}]"#,
+        )];
+        let entries = load(&files).unwrap();
+        assert_eq!(entries[0].names().collect::<Vec<_>>(), ["Key:Value Pair"]);
+    }
+
+    #[test]
+    fn examples_are_joined() {
+        // join_examples(): an example may be a list of parts
+        let examples = |examples: &str| {
+            let text = format!(
+                r#"[{{"Name": "A", "Regex": "^(a)$", "Rarity": 0, "Tags": [], "Examples": {examples}}}]"#
+            );
+            let entry = load(&[("a".to_string(), text.as_str())]).unwrap().remove(0);
+            (entry.valid_examples, entry.invalid_examples, entry.json)
+        };
+        let (valid, invalid, _) = examples(r#"{"Valid": ["a"], "Invalid": []}"#);
+        assert_eq!((valid, invalid), (vec!["a".to_string()], vec![]));
+        let (valid, _, json) = examples(r#"{"Valid": [["a", "b"], "c"]}"#);
+        assert_eq!(valid, ["ab", "c"]);
+        assert_eq!(json["Examples"].to_string(), r#"{"Valid":["ab","c"]}"#);
+        let (valid, invalid, _) = examples(r#"{"Valid": ["a"], "Invalid": [["b", "c", "d"]]}"#);
+        assert_eq!(
+            (valid, invalid),
+            (vec!["a".to_string()], vec!["bcd".to_string()])
+        );
+    }
+
+    #[test]
     fn boundaryless_equals_the_python_substitution() {
         // The two substitutions of load_regexes(), run with fancy-regex
         let caret = fancy_regex::Regex::new(r"(?<!\\)\^(?![^\[\]]*(?<!\\)\])").unwrap();

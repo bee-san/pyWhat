@@ -1,7 +1,8 @@
 [workspace]
-# py/ is the Python extension module, which maturin builds (pyproject.toml); cargo commands
-# at the root leave it out
-members = [".", "py"]
+# py/ is the Python extension module, which maturin builds (pyproject.toml), and xtask/ the
+# maintenance tasks (cargo xtask, .cargo/config.toml); cargo commands at the root leave them
+# out
+members = [".", "py", "xtask"]
 default-members = ["."]
 resolver = "2"
 

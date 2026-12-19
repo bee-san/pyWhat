@@ -303,4 +303,124 @@ mod tests {
         );
         assert_eq!(split_tags(""), vec![""]);
     }
+
+    // The tags, excluded tags and rarities that `&` and `|` give, as tests/test_filtration.py
+    // checks them in the filter's dict
+
+    fn filter(tags: Option<&[&str]>, exclude: &[&str], min: f64, max: f64) -> Filter {
+        Filter::new(tags, exclude, min, max).unwrap()
+    }
+
+    fn labels(values: &[&str]) -> Labels {
+        Labels::new(values)
+    }
+
+    #[test]
+    fn filter_fields() {
+        // test_filter
+        let filter = filter(Some(&["Networking"]), &["Identifiers"], 0.3, 0.8);
+        assert_eq!((filter.min_rarity, filter.max_rarity), (0.3, 0.8));
+        assert_eq!(filter.tags, Some(labels(&["networking"])));
+        assert_eq!(filter.exclude_tags, labels(&["identifiers"]));
+    }
+
+    #[test]
+    fn and_of_two_filters() {
+        // test_distribution3 and test_distribution4: `a & b` and `b &= a`
+        let first = filter(Some(&["Networking"]), &["Identifiers"], 0.3, 1.0);
+        let second = filter(None, &["Media"], 0.4, 0.8);
+        for both in [first.and(&second), second.and(&first)] {
+            assert_eq!((both.min_rarity, both.max_rarity), (0.4, 0.8));
+            assert_eq!(both.tags, Some(labels(&["Networking"])));
+            assert_eq!(both.exclude_tags, Labels::default());
+        }
+        // test_filter2
+        let first = filter(Some(&["Networking"]), &["Identifiers"], 0.3, 0.8);
+        let second = filter(Some(&["Networking", "Identifiers"]), &[], 0.5, 1.0);
+        let both = first.and(&second);
+        assert_eq!((both.min_rarity, both.max_rarity), (0.5, 0.8));
+        assert_eq!(both.tags, Some(labels(&["networking"])));
+        assert_eq!(both.exclude_tags, Labels::default());
+    }
+
+    #[test]
+    fn or_of_two_filters() {
+        // test_distribution5 and test_distribution6: `a | b` and `b |= a`
+        let first = filter(Some(&["Networking"]), &["Identifiers"], 0.3, 1.0);
+        let second = filter(None, &["Media"], 0.4, 0.8);
+        for either in [first.or(&second), second.or(&first)] {
+            assert_eq!((either.min_rarity, either.max_rarity), (0.3, 1.0));
+            assert_eq!(either.tags, Some(Labels::new(crate::data::tags())));
+            assert_eq!(either.exclude_tags, labels(&["Identifiers", "Media"]));
+        }
+    }
+
+    #[test]
+    fn and_with_names() {
+        // Filter() has every tag, so it has every regex and its names
+        let btc = filter(Some(&["BTC Wallet"]), &[], 0.1, 1.0);
+        assert_eq!(
+            Filter::default().and(&btc).tags,
+            Some(labels(&["BTC Wallet"]))
+        );
+        // The name of a regex with the tag
+        let finance = filter(Some(&["Finance"]), &[], 0.1, 1.0);
+        let btc_arn = filter(Some(&["BTC Wallet", "ARN"]), &[], 0.1, 1.0);
+        assert_eq!(finance.and(&btc_arn).tags, Some(labels(&["BTC Wallet"])));
+        // Two names of the same regex
+        let eth_arn = filter(Some(&["ETH Wallet", "ARN"]), &[], 0.1, 1.0);
+        let ethereum = filter(Some(&["Ethereum (ETH) Wallet Address"]), &[], 0.1, 1.0);
+        let both = eth_arn.and(&ethereum);
+        assert_eq!(
+            both.tags,
+            Some(labels(&["ETH Wallet", "Ethereum (ETH) Wallet Address"]))
+        );
+        assert_eq!(names(&both), ["Ethereum (ETH) Wallet Address"]);
+        // A name that is a tag too is a tag, as before
+        let identifiers = filter(Some(&["Identifiers"]), &[], 0.1, 1.0);
+        let uuid = filter(Some(&["UUID"]), &[], 0.1, 1.0);
+        assert_eq!(identifiers.and(&uuid).tags, Some(Labels::default()));
+        // The regexes that both exclude
+        let xrp_arn = filter(None, &["XRP Wallet", "ARN"], 0.1, 1.0);
+        let not_finance = filter(None, &["Finance"], 0.1, 1.0);
+        assert_eq!(
+            xrp_arn.and(&not_finance).exclude_tags,
+            labels(&["XRP Wallet"])
+        );
+    }
+
+    #[test]
+    fn or_with_names() {
+        let first = filter(Some(&["BTC Wallet"]), &["ARN"], 0.1, 1.0);
+        let second = filter(Some(&["Networking"]), &["DOI"], 0.1, 1.0);
+        let either = first.or(&second);
+        assert_eq!(either.tags, Some(labels(&["BTC Wallet", "Networking"])));
+        assert_eq!(either.exclude_tags, labels(&["ARN", "DOI"]));
+    }
+
+    #[test]
+    fn filter_names_without_alternative_names() {
+        // A regex that isn't from the regex files may have no alternative names
+        let entry = RegexEntry {
+            index: 0,
+            name: "Email Address".to_string(),
+            alternative_names: Vec::new(),
+            regex: "^(a)$".to_string(),
+            boundaryless_regex: "(a)".to_string(),
+            plural_name: false,
+            description: None,
+            rarity: 0.5,
+            url: None,
+            tags: vec!["Identifiers".to_string()],
+            exploit: None,
+            validator: None,
+            valid_examples: Vec::new(),
+            invalid_examples: Vec::new(),
+            children: None,
+            json: serde_json::Map::new(),
+        };
+        assert!(filter(Some(&["email address"]), &[], 0.1, 1.0).contains(&entry));
+        assert!(!filter(Some(&["Email"]), &[], 0.1, 1.0).contains(&entry));
+        assert!(!filter(None, &["Email Address"], 0.1, 1.0).contains(&entry));
+    }
 }
