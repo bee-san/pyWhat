@@ -238,10 +238,12 @@ struct Streams<'a> {
     stderr: &'a mut dyn Write,
 }
 
-/// Makes the `--verify` verifier; tests give it a fake Google.
+/// Makes the `--verify` verifiers; tests give them fake services.
 #[derive(Default)]
 struct GoogleVerifier {
     make: Option<Box<dyn Fn() -> verify::GoogleApiKeyVerifier>>,
+    /// The verifier of the other services (verify::KeyVerifier).
+    keys: Option<Box<dyn Fn() -> verify::KeyVerifier>>,
 }
 
 impl GoogleVerifier {
@@ -249,6 +251,13 @@ impl GoogleVerifier {
         match &self.make {
             Some(make) => make(),
             None => verify::GoogleApiKeyVerifier::new(),
+        }
+    }
+
+    fn key_verifier(&self) -> verify::KeyVerifier {
+        match &self.keys {
+            Some(make) => make(),
+            None => verify::KeyVerifier::new(),
         }
     }
 }
@@ -616,6 +625,7 @@ fn main_command(
     };
     if command.flag(Param::Verify) {
         processors.push(Box::new(verifier.verifier()));
+        processors.push(Box::new(verifier.key_verifier()));
     }
     if command.map == "osm" {
         processors.push(Box::new(OpenStreetMap));
@@ -1197,6 +1207,7 @@ mod tests {
         let requests = Arc::new(AtomicUsize::new(0));
         let counter = requests.clone();
         let verifier = GoogleVerifier {
+            keys: None,
             make: Some(Box::new(move || {
                 let counter = counter.clone();
                 verify::GoogleApiKeyVerifier::with_http(Box::new(move |_| {
@@ -1228,5 +1239,40 @@ mod tests {
         let (_, stdout, _) = run_with(&["--format", "%d", &key], b"", &verifier);
         assert!(!stdout.contains("Verification"));
         assert_eq!(requests.load(Ordering::SeqCst), 1);
+    }
+
+    #[test]
+    fn verify_with_a_fake_service() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use std::sync::Arc;
+        let requests = Arc::new(AtomicUsize::new(0));
+        let counter = requests.clone();
+        let verifier = GoogleVerifier {
+            make: None,
+            keys: Some(Box::new(move || {
+                let counter = counter.clone();
+                verify::KeyVerifier::with_send(Box::new(move |_| {
+                    counter.fetch_add(1, Ordering::SeqCst);
+                    Ok((200, Vec::new()))
+                }))
+            })),
+        };
+        let key = format!("gsk_{}", "A".repeat(52));
+        let (code, stdout, _) = run_with(&["--verify", "--format", "%n: %d", &key], b"", &verifier);
+        assert_eq!(code, 0);
+        assert!(stdout.contains("Groq API Key"), "{stdout}");
+        assert!(
+            stdout.contains("Verification: valid, Groq accepted the key"),
+            "{stdout}"
+        );
+        // Once per key, however many times it is found
+        let text = format!("{key} {key}");
+        let (_, stdout, _) = run_with(&["--verify", "--format", "%d", &text], b"", &verifier);
+        assert_eq!(stdout.matches("Verification: valid").count(), 2, "{stdout}");
+        assert_eq!(requests.load(Ordering::SeqCst), 2);
+        // Without --verify, nothing is sent
+        let (_, stdout, _) = run_with(&["--format", "%d", &key], b"", &verifier);
+        assert!(!stdout.contains("Verification"));
+        assert_eq!(requests.load(Ordering::SeqCst), 2);
     }
 }

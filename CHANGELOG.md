@@ -123,6 +123,13 @@ Python package is a layer over the crate with pyWhat 5's API, and no dependencie
   domains of Aha, ClickHelp, Couchbase, Datadog, Deputy, Duo, Fibery, Freshdesk, HashiCorp
   Cloud, Hasura, InvoiceOcean, Kanban Tool, LiveAgent, Loggly, Mite, OpenVPN, Sauce Labs,
   SignalWire, Sumo Logic, Tines, User.com and ZulipChat).
+- `--verify` checks 45 more services, not only Google API keys: xAI, Groq, OpenRouter, Pinecone,
+  Baseten, Braintrust, Fireworks AI, ElevenLabs, LangSmith, NVIDIA, Weights & Biases, Cloudflare,
+  Tailscale, Unkey, Kong, Lambda, Infisical, GitBook, Resend, LaunchDarkly, CircleCI, Buildkite,
+  Figma, SpectralOps, Supabase, Pagar.me, Paystack, Rootly, SaladCloud, Really Simple Systems,
+  Flexport, Webex, Zoho CRM, Loops, Prontuno, Humio, SonarCloud, FlightLabs, Adafruit IO, Apify,
+  Bannerbear, Caflou, HubSpot, New Relic and Signable, with the requests of TruffleHog's
+  detectors. Each key is sent once, and the answer is added to its description.
 - `NOTICE`, with the source and licence of the data pyWhat ships (#303).
 
 ### Fixed (since 5.1.0)
