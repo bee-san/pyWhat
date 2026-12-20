@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "pywhat"
-# The version of the Rust workspace (Cargo.toml): 6.0.0-alpha.1 there is 6.0.0a1 here
+# The version of the Rust workspace (Cargo.toml): 6.0.0-alpha.2 there is 6.0.0a2 here
 dynamic = ["version"]
 description = "What is that thing?"
 authors = [{ name = "Bee", email = "github@skerritt.blog" }]

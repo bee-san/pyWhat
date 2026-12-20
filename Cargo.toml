@@ -7,7 +7,7 @@ default-members = ["."]
 resolver = "2"
 
 [workspace.package]
-version = "6.0.0-alpha.1"
+version = "6.0.0-alpha.2"
 edition = "2021"
 license = "MIT AND CC-BY-SA-4.0"
 repository = "https://github.com/bee-san/pyWhat"
