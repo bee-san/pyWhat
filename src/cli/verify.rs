@@ -207,8 +207,8 @@ const fn basic(mut s: Service, prefix: &'static str, suffix: &'static str) -> Se
     s
 }
 
-/// The services that answer whether a key is valid, from the requests of TruffleHog's
-/// detectors (pkg/detectors, bb97c3e) and the services' API docs. Only the keys that can be
+/// The services that answer whether a key is valid, from the requests of a secrets detector
+/// database (pkg/detectors, bb97c3e) and the services' API docs. Only the keys that can be
 /// checked on their own are here: a service that needs a domain, an account or a second key
 /// (Auth0, Datadog, New Relic Insights, Okta, Razorpay, Zulip, ...) is left out.
 pub const SERVICES: &[Service] = &[

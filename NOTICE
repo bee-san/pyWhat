@@ -70,11 +70,11 @@ library entries.
 Some of the bug bounty regexes and their "Exploit" texts are based on the regex database of
 Dora (https://github.com/sdushantha/dora, #146):
   Copyright (c) 2021 Siddharth Dushantha, under the MIT License.
-Dora's README says that many of its regexes were taken from truffleHogRegexes (GPL-3.0),
-secretx (GPL-3.0), gitGraber, shhgit, w13scan, SecretFinder, nuclei-templates,
-AdvancedKeyHacks, pentest-tools, gitleaks and dalfox, and most of its exploitation methods from
-keyhacks (https://github.com/streaak/keyhacks). More "Exploit" texts were written from
-keyhacks' README in #162. keyhacks states no licence.
+Dora's README says that many of its regexes were taken from secretx (GPL-3.0), gitGraber,
+shhgit, w13scan, SecretFinder, nuclei-templates, AdvancedKeyHacks, pentest-tools, gitleaks and
+dalfox, and most of its exploitation methods from keyhacks
+(https://github.com/streaak/keyhacks). More "Exploit" texts were written from keyhacks' README
+in #162. keyhacks states no licence.
 
 Some regexes are based on the patterns of gf (https://github.com/tomnomnom/gf):
   Copyright (c) 2018 Tom Hudson, under the MIT License.
