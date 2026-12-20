@@ -89,5 +89,865 @@
             "https://user:pass@example.com/"
          ]
       }
+   },
+   {
+      "Name": "FTP URL With Credentials",
+      "Regex": "^(ftp://[^ \\t\\n\\r\\f\\v]{3,50}:([^ \\t\\n\\r\\f\\v]{3,50})@[-.%A-Za-z0-9_\\/:]+)$",
+      "plural_name": false,
+      "Description": "FTP is a protocol for reading and writing files. An FTP password can be used to read and sometimes write files.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "FTP",
+         "URL",
+         "Credentials"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ftp:",
+               "//-W>>_.P0P]sm:15KFq17l7S5R%'dg*L;;@i.M622LlmwWY-ZaiiDGUO_5haQrLFbVH0/lTnNB2wgGd.P/g9b5zL0tWRyfRGAk:vQv"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Ztp:",
+               "//-W>>_.P0P]sm:15KFq17l7S5R%'dg*L;;@i.M622LlmwWY-ZaiiDGUO_5haQrLFbVH0/lTnNB2wgGd.P/g9b5zL0tWRyfRGAk:vQv"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "LDAP URL",
+      "Regex": "(?i)^(ldaps?://[^ \\t\\n\\r\\f\\v]+)$",
+      "plural_name": false,
+      "Description": "LDAP (Lightweight Directory Access Protocol) is an open, vendor-neutral, industry standard application protocol for accessing and maintaining distributed directory information services over an Internet Protocol (IP) network.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "LDAP",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ldaps:",
+               "//tEIwfeCD&Gn@-?PL\"QBu&ke2u3,..rgSPY($Vc=#)&W2N(.O/2;8$*Ji5k6O!*BLQ+$Y!$!"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zdaps:",
+               "//tEIwfeCD&Gn@-?PL\"QBu&ke2u3,..rgSPY($Vc=#)&W2N(.O/2;8$*Ji5k6O!*BLQ+$Y!$!"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "SQL Server Connection String",
+      "Regex": "^([A-Za-z0-9_ ]+=[^;$`\"\\'`]+(?:;[A-Za-z0-9_ ]+=[^;$`\"\\'`]+){2,};?)$",
+      "plural_name": false,
+      "Description": "SQL Server is a relational database management system developed by Microsoft. SQL Server credentials can be used to access and manage databases.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "SQL Server",
+         "Database",
+         "Credentials"
+      ],
+      "Examples": {
+         "Valid": [
+            "oZsrGfPBiW WV0u9Fk0AwTtOjfWCGYdCI5YmlmcN8u3VE6Sc8tjE 8hGrnCCrVJpwMh_KgUNw=Lib8 n.7P  dw^bGdTz<7&o4gC9-tAm]NSyMB?NBPob3zACSfgLSKve<+#6bmo/cvLi\\/FCUiMsfjZPy8A;TIicI7kCIwSm925Z1naaV1pxB DoHWXsjFzm5HDdqQWsZom1qFToolE2lN=Y%4:3#IMg+%FDD?] IC./kl%D5x9h.:J*=K./j9!k=S*J5ydq,raYMtOM0\\KF;UGwz0zvuiNlud=aIDC.FtZHo*o?YMO>IB1)[zxaJ;2TE9OowQy1NXwv3RnpJztbI5 htux4F3C4q3B3tXeuHLDp4xHiLQdE=E%RX-kc?5#:o%^zI[*!(x\\c(]H5h,G#y;87WYMmLMKqJvpPPcWmHBfyb2HaajsxFWNoEYg8uKP8OLBT4xB12BJ065OjS2ja3KpsSs0U5u=WE&5OvD+52Y^5y#qQR[tecC4]Ks&u7aNnkxq1]!(6anF2FX5=joc>,z.R20;vtJ5kHf7FV0K8qmn TqsVP u 1OwcCHv9Wop7_hfY6FukOBICy7Zw_R6W3HJaPNhYMm0nVt_EO9h0vykEckHUfzgnCb =ziX*IVm@=9P.L6uKv0iNjNmz5Q[f FCU1Umb[GuM1nw+]%)Z4QhTfP#AU4IuONLW<=3+n3.9v=n:^zZA35!IgmlzWFs7z;AfVTSFMpuZsDtZS1nX7H9Bk6RqNuIpu_bILZmrQeGaMlCSuSjO949nyREWerJve37ZZJKwB29qgkG l FirDX8iKWog7=b(dw8V.Y@4FO rilpp,zFmYXK(pIrtFe SYd5zJ6r%(\\3PVw7E#;QS Ir8g9q5wLZkvsPfhR6vdNGK6VIv746JpvdsEre9APhA4t8=b_B1T@1j,B,>Qi A;ZVMtpzWRp1hnMIBp_nyDfy_YhFSAj ZnQGJUbaGm9C1i BiabBkYJniIDYX=BLBl_1G20oV=T!oas%8:kdPbc3]C(S@wGTKH1(,(+>RHd:H[(_;tOasNdU4SK4zLDIifOrfk992ujAIiAJe4RIeKv5e76=^1eOF\\_Ri6XQLZz hPVp,3N (X0.+jcHf:-.GNOa/=MbWx_b,A5a<le\\nT!*fOm6[V%=mIBwcu+(e&U;oYBXBqKd92B6_GPd=*M2Tt-BIuT))R/&LW]^z5WTPjDm<K(sH=FF*EWW0d.;K0o ECB7 oLINfuvhm=Qp7TRSB.oLhGSzl6W33D_k:,&Ge51\\lZSlLVy<L&8aXPH)ix]7t6;vTYIG77FRU0X4AbxzdmJvTe_Tznnk8LiSpRysJ1UNsO6jGkLIUHW44K2qQIbayzg7UlEGGUteAlcbOxVSAY5zLD7TY oy=:@f?ehQ>KGXN LXevrtsSdpJDZGzBg%k8dbfd\\JCZl!esnu@1TL&b-g&!;nR8jjQQI S7rrDRb7flT1FmVfw9CtKDsYpJBHrN28HZlRsOwT NgMwJBYPSpqE8kiuKZX0y==4ZeuUPD3<B.iAs+k #xng;kE4ngOn42c0PHtwPj9k58KYtQcDMIcEB7SHL20efMDpwxomMgWQet7Zr31N2J69qwYjaWllSpXQJCWEsmW4zgz=AhfHb,@tuzZN_omWjf>y;m_HmvfrguuMZ=%]([a-@2<7z37e7NoOP,MHk\\s6RmJ%&S*nnZSu1)-_s?\\[==]bFm\\]DUl]W&*F(9?p3^C2b3Y10R;ssh6N7C75aGFxCDIIOQ0pOCeiQeQ=75hvo59o_u)0tFW8eAvV#,]mBPyiES,73KI#B nah!PLiSYO!yzB.OHeTkoF/\\g95p,E<zJeui1;eOjAl0JXkjky Kgryl7Q8OUalGTIPrMyGmO6D6AlkLQ8hV0ecUow6Cln 2m02RyodlzXjxPs6eVjuLfePOF C=!Hh%Q(@we1N8zxeHCnS[_Vb8TBS:VnU=&LYE4kPFvX005eGIqf05)>-f;RVsralc2 S25Hxp244UF4AC=n6t7CH:)SEb9pBD0R[4>_OL> )vfo6XIzgERrQa6v*7HJKB]q1cNGEL[R1]:l)vDmZFcp;YItnqL37SWx_wmspdfYn RyTvp_FZHeoJWT1R3Ym_H5UBleO17vVI=dNNGxm&K5n=Ssi.\\xm0oaW2!i:%CTnFAxa1Kh?7F9S%M0tPq,t*I2C!fDcwh/S*vO9[kNzN3NA);IyP8BCV=F9ObRf=o;Lw izOnwCPIQSaf2iwDoVSzXptg_7xAZf_Vq224_ZgP IxjoseSg95RtApe31KDL43 Pbq33nXZQMlk6Ai6DpdjLtu=>:wh\\kxxH\\VIg__.64x,CpMd22HW=oOp4CxquBn%.G8l?nh:vjZfxK:_EP\\xyc lOj(d*:,;v1qLY3K2Q=41NaLLQF=##XjyH:fa,?x&adalB-F?;EilVoxm4GJYy_IiAyzo BF9PLjIQoZmfgbNNexq6Z4GX4 5V oGqJO7BhtZPws5TXOaeq3izUxoUnpgDvze=up[,Sd /=sARk/p&VNHc=gRv6MF/(quRz>-*eD5X[.p*w;TVJTkivqRuOeYDq8hASfLArbX7V0Rd=h+t+3@X\\5eX2ul?e#Z=z4LYduP:U64q6YB,At-Cs8E_0 m?KC;Tl3JL9osd8Lt2_UDRMYG7enWrFozffR_UKMCheQrvaV5X13SfJsVMAKbfEhAtcOaIsGsL2 l_Tie6tbjKlLRb2vqwtegi=JU;H6I=!;1erKXINWVAUqyEryz uDK3 nEAK1ERdrCFFie8O zQZ1ZxODwUVy 9=R]uN3anJicN!2)nn:L/WSa/9/%;ctRKnOXuYMkwCZJyYiLbNtIdEVViv_YOiV1FBYJ7Ob7ZHwyOIdXQ_=FwrL.gceMn/ftXDW:q&&y\\a.+sp9Hkzuu(cy7_1C>54L89]*+7IQE78k3j+7C<If;NkCp74IebSKzKHNSU4CC0akv4xgRlUPLqsKEgicakAXbSB=>e=&Lh<;mWx2DzO ZYqTJuAlTwuYsWxPh12HTqeVcuv4Ta1ttyb g4d=5>\\*3Q@zYth2i,N+Px0!ZRKW uZDSj(Xn@vmP0k5&Y:_o;uIkQKQYW4Vb3340pVQp3nJe_5AvVcnq3cFTh7k e Ge3EqaQstxNStsQkq9s0GVoA=]fW0TTj,-Dcc8#ukO&5Ul_q&.^NMvj6r6Qi4ao(\\Bo?MY)eNkr<KqY6Ri^kklFE9OUpC9w;ZkEH mVFr37NHp8xRoYnsArJHcrB R=McWiURrl9%K09fzK57?;qQ7y9 PmDCzfX1h1OtJm5IXdxAYh mf6CJJSzhjd9RAnnTUX4wVdMy0BO2PSUrgyluJeHJIAFgBPx9jQ=BRTv\\v,+P1l@Ub-Bimgc8?s;vHR4uFf=fe@dw RJr7P2W\\+48)J+:R3fW96@9>= saHG9Ra@ig#0\\QkYO\\FK-*zbar7,xW/1jB:l@bqiAbJaP8HfPmR9%_;UnuLRxOk9yN 6oVnq9_nn5rapzKYJg0JQw_h7EEsuWV7HX63W0eBRxGE6dMb iRRWao=r(SfEw)q7f%3Y<bB)O3M,p]oiy_&%&0h=?\\U>/E3*(7>&R6K0/>tleR6sD4lfCH=;rP66U8qDm11QmcwV6E_2iW9SYFUF6elksyQ4xeHy  jLEgInC71E7vqFlCF9kN aAy=d#gO1.2P!D;0i8Ir51iPfkhE8afVYI=%MH8%qF^QXUlwc0w;bGq1DzLH6p3cSzjwl0yMwwLSWTUgXCGxGujHclH8xyEaiFG4beSsy94XTdEgvfc=+xyKA8LhVm?%M1X5/MEju/%-cTFaM6bY3Q0]q?eQ3/ BD[u\\O]-.#o:mfR%>A9_,Wki])#_BSk)jw!yK;N4oOk6MlJcsWSM1hTYxbF50_aSloeNHu_ojvvUBVW1eDvg8YdL24h7G0AD7JT2Q6FxwPUXFsanAS4b AnVs3Ii_w3QlFB x=evXKQ\\QaAy#^_V>Q@)fbzi4ZsRO6[T(!.b.F8wUa.*w!RDF^I>=gY-Rcfhy\\i,!fZuFP0fMZX:c;vhgFHJw0qWENPvyRkMul_ECgwa5qH5bVJ_Sa4aA=T?;mPJ6Y8Aj2S8ucgujq1B=DtNp@rZT#KsB.NAoRGx3DQvlEW:n=.G3H(czO;Ywx8De=rGA%q_43)^J;QKbTMyE06ftDROFIgajMTk9JfPu4ReH2AEdu0=I3[ICqeyAraWo[A Yz;M 3PiUC_rrFhKretTNqKb35tjqE46O76 r8McTwMWqeN=ae0+3a).8nl5N?P!rmj+@w%JEzpp)q;IgzCCY4aKWY3xgbZfTl=v8RpLkQa@_O(_]BKVO_I6b]\\egb9A)+z]j+wVi-o>p&q4:3Nf_:n6ZM>+0!qD>iYv,y]]rR54&iDu7W\\wp/?@/,!#XIG7e;SNnE6SJJazDorlbxhTWYTpe OGXOcjMWzU5rjKehvoImw0QJ93gQ=a7^iz)QGQGrHSmM_tZnxD+K, R:q>>[XSkn]rLUEP5X>IeNS-/!kS.XTd!k@2n88VOfYjR5 Dt<*p9\\rZ\\/L4j!VkQcIrs+9.QLi;L=]SxMB9dW<hqMkioJ8ZXclP?53@yMjcvQg=Z >Hw1L5+!rev)8fy=xTtD_(vF;jfrQx7hWTXAcAEy9yRJHUds0btSdKacW2g9fGUDVbZ7S=uzuFv-yX/m8=D*e)kT2.neok&hX6lMS^(Et\\Ov5Vohp5rCM)r7h\\L\\fnAZq-[C4i2REoi5237=KpF:]J6A1cus+S7!;PRPuF3BahfJaqVGVXqNniIQKh17XU6XaJPHrPIH09TjoTVFO0EFNVs2CTfICBeC08V2LvcLVnO 2=nENI,W-<YudOm>yX(F81tJc2-uvjwx*(#uJkrT3pE-(:C/lySIjCUXrt2EV#)aQ76kT?X9V6;EesVef7bZvV0LPGdp5c_wxlvQT3Mdb53=UzRhx[BCZs_W&#?d4;OqwHs_78YM6kGvSJRWOHFgAalLFZD94TjOOHFzO5Snsd1yyAQ1zjqRaUT=e?Q:hwAJPKk*%OI]P-5k23T>M+z\\ft/CN@CFM,Yh8XQ,1y/g0.P?DXl.u!WBMLbhOXH%47>7rvr\\D;Q4kynmp_GXQYTUlZKn9D9d9oy0bDLVcW mxkwXVWMnkBDW80jeMXcB_yAJoiJBDF2_Vzzd2xLmE7shXcqn91==>D.6:g%S\\NNubfQoE8&dJNhXVyqstwl0>hLdkVM+/7q[=t*c;ZneWfd9cT0 oDeuRhNDuYXdq22lawpKR8Ir VQMLk1TAMjKkVDvuUMgteZyjYLOSZ9nW1LmbDczyShqUIzH=9prBmZzHNV2h)yVQZkqb2laq:WS8K3cesB0SDH=mcs>,^Xx3Gj;7eXoCEDPs3pSXrt58RELweW6250U562MzHtKtSXPc7LwA8A5Hm4xavo6=4p?Vx:^l]3 XTKXgfhmrke wfr8^aDlg6h)GwK96_YvdWyKGv]A#tX?.r4QC9pJmp3.V&MZJr7a%8rubJaXVPGyYRdLT*;RQ7Hfvjp0ksx2sG9gg5Ze1GrkE3bDgUfBZzuD2BZNitrVPGB1uNl5tsr5i9rLrbKq2lcUErDCc=KCT#b;uC2jHUfMtz1o44CbkmIzUJt6mzAaeC7IVzsOyATwlayDMOBT_pHU1cHO55PAQ=X,1dngvaYEvI%UOI9zp1Ocq VFig_H! FVNnpiq#?e)I60xK)!R1Gly)Q4ojTNmc-HBr]aMB^N0Yd5NC^Dn>k7;k7j2wCSm4oHxKOrkmybY_YZDMjyV_4jNFFa4YXFeCztwOcR6nSD g1SY2mqfMyo_orN1HVuVddMQPkXDJruYaTjk5DuPY2H=U,S.B\\/1A4FW/ErB7L!8B4p*+6jisZ2V!L+8!OwX%+@iiO>io^Cq?wK_!!ubO.qcP.]e?b@<rm[=PP_QcWu+1tD;Y9EWsj4zqoEi _3XUnWh9Xtywg0fjBjuEYC5dGX5aA3GTXJK4Fc084ruIAE64=D60+ox?G<?vW*PF;dK7SVFTHXIBXA7YM163Mv9Z_hRLFuJVyai7qgZhKUFGvIIowfJNBU4rd_sP0Do OcRbtK=cis:^ly(b*rvef3YGj#e;RBTg5X7nw6AsOEVxjk6OY =4P9^MtpKZy/rUjPEXhwHZ]NBlH.dfP:^JO4(VS%qBn^CpOK8[w*(JBZQbKM)U]uum d?ENLnt/\\S-PQ#%qFqr;Ksn7zetlOHfNpfM17g3Y=KO+k=5@;NGiSQ3D X0Y857JoqLDjnX1UGqSoB WMW6U_ZHAmbDCL1VJLyewt_I=KLKDMkir/(*9) ]ti.Disn!/T.qE;EtCKx0gWaGQX9BNXjFsK47CojNE2NfWFOX8 AGTCEPunT5=vx[5@_Jt&G*8]fnT:ht;3vaPUcOwjMofPLSNrbp7oY4VBM8T8Cb9GH6xeztL7ZzsBd=U,NeJfi?q=uh5R2^0AvvhIP@nrvIk=,N,6+(o9.BlWr6IfyRu]Y*l_zeKM:r&IRsw%!lV_LKGf-<a)7W>;7zRg7TD7vy6sGmAl_L0c1dnTenp=c:uUz2OP(NVS,vj(ZYs 9u7fy&AW::;49D btCZoIt2tH_9laAaEjwNXvvB7AFXEQ4ugS3L 8rueUPbu=1aw1<n=YWh9%JN7mEE9tU3y0BR_7i-l<(zgZ+\\+N5udJ4 L/SUT;WVuijYq2spDUafrmBE8sN pr74EhSK9ZgwZF3aYlRXjNjRrx5NLFdhHCnrvpD= *go>QL9I7D0xB^-(/xiu]I*s5\\k1*NIOa?Uo+>K3Bh8N Z1H&rW#&l=S%u]A=I:6>Arg-++e/<19IZBW9yj!w3Q;KJtsDCYNYHAhsErogOH7wk_07Q1rYC4S1CUdSFPQNx=8ed+L!f>TBP8PE@v.;D5 dGZurhJDGSiBj0q0rx8JXx0oe3E6fJ_543i5_Uk4kv_VtQ6axiGxseB d sJ2VKO24pJM6UcMX2H1vwjUdMoYZhcFjUBQ=N)\\UMe!3;OSFCXz2oA3MO9Nfb2tjm9TkIeIfaey0kKicdBomZOWMgmI86yO8T0qWPibUcChJYQotDob57EloOctYnXTfwiNlRDhJ4=G<-2Xoy96Vr2.sD7kxzzr8T)a7C4c7yuF:@M^l<]r?4.(Jfy.p_;DTpdfbayY92N3nEe dFuKMYwKEVDKhSKN1CRF6NlZzGPW3 _dFNRwbPAWnzVGf=i7LgzY7)3V\\=HG78T4d@QP!m]+T0VN.1e4.>fP; TBtWqrnupYRb=zkX0_l_pC?1:qpzu<y!_T_lHySL5MR3>s)28gQB>_gISoQO,xXHciL@xSO/:V]e3VcF_?5&<0!D!BmmpyQADB\\T;HsK40CRhWQdXx_glkf=Nii46b%ZANQs:E1tpkwhZ:(?ZPeiZ!=UHpFtYi6&VuOBEvGXAJ/o+9LQPk6gMR<ER<>O;nmvCwpgrfwoBEwdlbPv0hChxlO7x=lt02wKi65!@]soq4Pp=&m.(04+U)h602fm78z*+B^By\\KSpU:JOFAk>*TgIS0xw-d+LSM;FNVh3zLu0ryJEx=DKLhEv5WmN1=I%v>J+-;dEmFWph2zW6bNca0xIeImodpvCWqqIISe9zMfL4RsjC11aw3sLOwGdrF3=:#8d9(A]XI:&*w!@M60U,,mLoSdvm9>Ol]m.aa[E]ds[E=nrq dY&hou0QaD( 2wG!_,-,Io^xw-H&e1PK@Q Y;ErS_E1nRiW=4x:2;bg3QUONHbS1HSJYZAbZh94tMVrK94pAV113kGCopwo2vAZWAsi2TdZmK5aw6dr82pOq5L5nC7kGvGHElSdOJNJFaZ94VP=/m*Y&Ev4)GD?rlw2y?AM?>jRKotBHSPGm<J[(n-9aCve=k-pL.EU&^]@Ya@0e=SgxgdN@.>H@oA/c[H;Q4bCICU7bwy8m43PlOn00HZ3tR_AdcZ44P3FQf7=xN?t]; WO HuH8wI5FifDN9pkBKDt_dRjLM_84rEf0ROiy8SO fS1aZ5Diws5kLXdHC3BV7c0jNqXew ZFOQGx=]GFo;9xcHn5XGsueTD2sDY0vH c8kNVgUvNwMm2tw41jl_q=5Q&@QH--=gkk[=I08xvhTw\\TUIDIbMr4RoHguZ-=sfSvIhR>(I)\\5J@zPtU[ytppb[v6b?c2t7YCA3cH51!s^KCXP?#r#c+;yWDKUYufjnJawB4i8jy3NzxIrsI3zsufJv4V6J_MbHpr7k=.@*R\\j/I;Sj9vLTlMZ9j5l2rhR42_x97IcoBIwHPQtu01wWuXafyCKdHtWQGJ4UrosZw iHSZcqMle1w6rc9Hjk88JZVSd=%#m[oPlsywtm9w/gIB_0:XTz%^Xmz(<>(FrX]IegVIX0sbrrJl=t[hE[yBYG4J5ka- ]sj%z6;elbE6Igudchl4Tz4hK x_mGaV0Lf0Iqb0tTThEEJh2bS=n-Sjt&oL=4exw,SQjn8veGN61>k1s5NI%m^IDl#V\\:t2H%e>RyEfWj-2y.\\;JSUcf8SA9H ul6RlT_tm7R7Bu8MALGJiq4WwdX7p l6uLIzbI3rcLqOi4=BKv)UjnBO6e;l5wR6yDrjeo0poX3nMNkquw_EnUk9Ns4V4LM6vvKFomxeOYp6zMMPpQmYNLDXNtKSQjgCnLyjCfx5oStYvKrl1l4NzGF3 wDQ 7=B u&Dx)!,Ib oQDAnIV=)df)e;VRbzXK7vmMICRI4X2JkZaHegZ1QliuDAy5NaZDgeE8G2BTOwdI9XN BvP4eF6pztglaVxTVrPFOMFN=Cf6,50>k2zYCNA>-eK[?1[\\mGq,)f9y7M<QUkzF&RG*.[ 7VFhDY/me5a.6pV#e9LFkA<d8<gY;4QNKeahZtjBXYO5qooOhyLK2H8vPnEssOcmDQSCEEzQ8_e0hMtokUchFWTLMX1pNQwXRUucJ7IVu7t764mlB=Lwg4,v31fbSjtY3_aSx-09\\yNgx_-J(;hIcoLt15y6oumqVium99n7EvDeKl DPSB=7(Cffwybr=,33+k@dY;oGJnzCI w76whrUgfyS9elQKB7VrrAYNddEGk mlVX6q2rKaFkP7TewMuvGuSg3T=?QrH)_x#V34kH,ofw9%?&;reaKPU64EnrD53MOKvMkYX t=R^ipwkyp_kw+n5 VFVM6vOKmg[<**D^[o>>1sELc5z&ST5*9E=rNA;6erKErNF980H 85xdIPzfyPG0VWADb5tHV25EVwzkwAvPUHxdOhu2oRz4SXw14H5dwdLctwy3Oo7fvH5iUcKT=^,(.r.ZD;GmbtAORK5KMhRVlnoUKtUaqj1nPqfGozAGbW33zNviCVbAMBRPyWbc=*0TA6*^jX3nT6?#M9P:m;UxfQ8XakVWcWsaF3OHt9GAEsfroLlw8HpRFKp_QX5TKZ5kPppLLQG=n&xwD)tN%Gfu1t18nQ]VwL#K.j1Z-B+tH+Brb+K2y7lJHqF6^RU>rjlV!whe2gzB?!q[?g.Yk.*^JDR_jv;zM4yYS5rX7y8KnirrtFgV7r8UjU=%)ri;hrk_jwb_rId4a=j8)_(wU=4+G1+j3Gub@n(:/<k0[h=)!Tjre#dH>O9v!jui.+UVMtBv+frA^3C;Cr4kWkFjE0WOD9FrFJBuIxBoIjJNXqb5ANRzu9NNPiU=d/>tAFxDDOaX7,]q&dTg/[qW=ZM&Uc3NOse[cNd5;GUaef_qYzctWHGqIP77YrRIGkAeWfiSWGuLnb7lEm9Z9OzbOIwHQeFKg7DlJb zzQ4bb2zniKHiT3fu16Kgon W=Zx3#OWt/H7TVa,xL@8Vs6y-Au?dMDg5suq;glbeqLEFm4rj18z0pP3SX7YAa=lJZt:ew.&EK88KV38&7-sgWLV); 17rjsTI Uno5wP5GyWaRHLZ0zY60QMQldXlgji9YHwN53W4TFbCtgcZwDggbIOU28L4qP4urNBDk lvpubd7s0YQ6ut c=KqzPaU5n[>rrK,85H:=GRvFVoxxPctay@IjIk3nir@njQQ)ol\\@%\\-<ZGd@LfV%)KExQQk!-HJ_Wn-H6U (M"
+         ],
+         "Invalid": []
+      }
+   },
+   {
+      "Name": "Tines Webhook URL",
+      "Regex": "^((https://[A-Za-z0-9_-]+\\.tines\\.com/webhook/[a-z0-9]{32}/[a-z0-9]{32}))$",
+      "plural_name": false,
+      "Description": "Tines is an automation platform. Tines Webhook URLs can be used to trigger and interact with Tines workflows.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Tines",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "https:",
+               "//yu87EGNp3o97h0xnTm19yGcIR28lpHIwDsH5k_h7TT8UhrvJe5UtfGG.tines.com/webhook/98uo6xv5jkzlj603mj8o6qbieib4dati/dwp17evihrgqgvfoasxebcm5dt17yd8r"
+            ]
+         ],
+         "Invalid": [
+            [
+               "https:",
+               "//yu87EGNp3o97h0xnTm19yGcIR28lpHIwDsH5k_h7TT8UhrvJe5UtfGG.tines.com/webhook/98uo6xv5jkzlj603mj8o6qbieib4dati/dwp17evihrgqgvfoasxebcm5dt17yd8"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "URL With Credentials",
+      "Regex": "^(https?:\\/\\/[A-Za-z0-9_!#$%&()*+,\\-./;<=>?@\\[\\\\\\]^_{|}~]{0,50}:([A-Za-z0-9_!#$%&()*+,\\-./:;<=>?\\[\\\\\\]^_{|}~]{3,50})@[a-zA-Z0-9.-]+(?:\\.[a-zA-Z]{2,})?(?::[0-9]{1,5})?[A-Za-z0-9_/]+)$",
+      "plural_name": false,
+      "Description": "This detector identifies URLs with embedded credentials, which can be used to access web resources without explicit user interaction.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "URL",
+         "Credentials"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "http:",
+               "//I{ANJwUQ!GS-99oh!Z:|Gh5L!EA]BLQ+SN>)y}#<4ii9)gB-l)B)(w%D>(3@2AVTtzZo2BMCDvFdvPsJbcb0yvvtW.JXWAzn1ZVsXSvekOOf5ARYB6D3hz4SIn7VixNxt1.gmhUucHjEyLLxqydcBtWRLFSVRnoBNFwOVqIIjMFmjPNkvGaUWUQrbWVQQUMcPSCZDepGSMvcvEkZWmFtCX8L7QlkeVXPN1MgfOBAUhTW/9u/AwaWhe4NQ3F0Iwu16y8Uyq3rgpInEzBtVJ4OfyJwPaO3Q1BMRw2K"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zttp:",
+               "//I{ANJwUQ!GS-99oh!Z:|Gh5L!EA]BLQ+SN>)y}#<4ii9)gB-l)B)(w%D>(3@2AVTtzZo2BMCDvFdvPsJbcb0yvvtW.JXWAzn1ZVsXSvekOOf5ARYB6D3hz4SIn7VixNxt1.gmhUucHjEyLLxqydcBtWRLFSVRnoBNFwOVqIIjMFmjPNkvGaUWUQrbWVQQUMcPSCZDepGSMvcvEkZWmFtCX8L7QlkeVXPN1MgfOBAUhTW/9u/AwaWhe4NQ3F0Iwu16y8Uyq3rgpInEzBtVJ4OfyJwPaO3Q1BMRw2K"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Aha Domain",
+      "Regex": "^(([A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])\\.aha\\.io))$",
+      "plural_name": false,
+      "Description": "Aha is a product management software suite. Aha API keys can be used to access and modify product data and workflows.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Aha",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "SBsqo7ueEO7BlzpfI.",
+               "aha.io"
+            ]
+         ],
+         "Invalid": [
+            [
+               "SBsqo7ueEO7BlzpfI.",
+               "aha.i"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Azure OpenAI Endpoint",
+      "Regex": "(?i)^(([a-z0-9-]+\\.openai\\.azure\\.com))$",
+      "plural_name": false,
+      "Description": "Azure OpenAI provides various AI models and services. The API keys can be used to access and interact with these models and services.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft",
+         "AI",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "9cg1-",
+               "haf.openai.azure.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "9cg1-",
+               "haf.openai.azure.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Azure API Management Subscription Key",
+      "Regex": "^(https://([a-z0-9][a-z0-9-]{0,48}[a-z0-9])\\.azure-api\\.net)$",
+      "plural_name": false,
+      "Description": "Azure API Management provides a direct management REST API for performing operations on selected entities, such as users, groups, products, and subscriptions.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "https:",
+               "//ca3k.azure-api.net"
+            ]
+         ],
+         "Invalid": [
+            [
+               "https:",
+               "//ca3k.azure-api.ne"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Azure API Management Direct Management Key",
+      "Regex": "^(https://([a-z0-9][a-z0-9-]{0,48}[a-z0-9])\\.management\\.azure-api\\.net)$",
+      "plural_name": false,
+      "Description": "Azure API Management provides a direct management REST API for performing operations on selected entities, such as users, groups, products, and subscriptions.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "https:",
+               "//wyhg4i4pfj0y5ypt7hrsod406g-44snixdin7-ayic1.management.azure-api.net"
+            ]
+         ],
+         "Invalid": [
+            [
+               "https:",
+               "//wyhg4i4pfj0y5ypt7hrsod406g-44snixdin7-ayic1.management.azure-api.ne"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Azure Function URL",
+      "Regex": "^(https:\\/\\/([a-zA-Z0-9-]{2,30})\\.azurewebsites\\.net\\/api\\/([a-zA-Z0-9-]{2,30}))$",
+      "plural_name": false,
+      "Description": "Azure Functions is a serverless compute service that lets you run event-triggered code without having to explicitly provision or manage infrastructure. Azure Function Keys can be used to access and manage these functions.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "https:",
+               "//1-pvT.azurewebsites.net/api/MxEhfntm"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zttps:",
+               "//1-pvT.azurewebsites.net/api/MxEhfntm"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "ClickHelp URL",
+      "Regex": "^(([0-9A-Za-z-]{3,20}\\.(?:try\\.)?clickhelp\\.co))$",
+      "plural_name": false,
+      "Description": "ClickHelp is a documentation tool that allows users to create and manage online documentation. ClickHelp API keys can be used to access and modify documentation data.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "ClickHelp",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "8UV.",
+               "clickhelp.co"
+            ]
+         ],
+         "Invalid": [
+            [
+               "8UV.",
+               "clickhelp.c"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Couchbase Capella URL",
+      "Regex": "^((cb\\.[a-z0-9]+\\.cloud\\.couchbase\\.com))$",
+      "plural_name": false,
+      "Description": "Couchbase is a distributed NoSQL cloud database. Couchbase credentials can be used to access and modify data within the Couchbase database.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Couchbase",
+         "Database",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "cb.",
+               "mxb8q117sj2q5e0otfzok4o8czev7xdse7dndivjbujpod2lzk3r6dm6ee13l25e1x3kncenkxptoqv3ibb6b1gr4uw3ijobcx.cloud.couchbase.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "cb.",
+               "mxb8q117sj2q5e0otfzok4o8czev7xdse7dndivjbujpod2lzk3r6dm6ee13l25e1x3kncenkxptoqv3ibb6b1gr4uw3ijobcx.cloud.couchbase.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Datadog Site",
+      "Regex": "^((api(?:\\.[a-z0-9-]+)?\\.(?:datadoghq|ddog-gov)\\.(com|eu)))$",
+      "plural_name": false,
+      "Description": "Datadog is a monitoring and security platform for cloud applications. Datadog API and Application keys can be used to access and manage data and configurations within Datadog.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Datadog",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "api.",
+               "rd9r13eopanc1b913diclg-5iqe7ikoe.ddog-gov.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "api.",
+               "rd9r13eopanc1b913diclg-5iqe7ikoe.ddog-gov.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Deputy Domain",
+      "Regex": "^(([0-9a-z]{1,}\\.as\\.deputy\\.com))$",
+      "plural_name": false,
+      "Description": "Deputy is a workforce management software that provides various tools for scheduling, time tracking, and communication. Deputy API keys can be used to access and modify data within the Deputy platform.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Deputy",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dkk4kvcd2d3rgd454dqyl7f1sg5x7j3zzf0xgam9pv87wt4crxoc77vesf4n9uivg1cdc4acnd52czuyfm7fdve3ewi2yjw1nz.",
+               "as.deputy.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dkk4kvcd2d3rgd454dqyl7f1sg5x7j3zzf0xgam9pv87wt4crxoc77vesf4n9uivg1cdc4acnd52czuyfm7fdve3ewi2yjw1nz.",
+               "as.deputy.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Duo Security Domain",
+      "Regex": "^(([a-z0-9-]{6,}\\.duosecurity\\.com))$",
+      "plural_name": false,
+      "Description": "Duo is a security platform that provides multi-factor authentication and identity management services.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Duo",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            "-eisojs9-p7k-wrcb-od8tcv6.duosecurity.com"
+         ],
+         "Invalid": [
+            "-eisojs9-p7k-wrcb-od8tcv6.duosecurity.co"
+         ]
+      }
+   },
+   {
+      "Name": "Fibery Domain",
+      "Regex": "^((?:https?:\\/\\/)?([a-zA-Z0-9-]{1,63})\\.fibery\\.io(?:\\/.*)?)$",
+      "plural_name": false,
+      "Description": "Fibery is a work management platform that combines various tools for project management, knowledge management, and software development. Fibery API tokens can be used to access and modify data within a Fibery workspace.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Fibery",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "https:",
+               "//jfsjYK3h4KRUX8yEYbF9V3GdDMrXz2q.fibery.io"
+            ]
+         ],
+         "Invalid": [
+            [
+               "https:",
+               "//jfsjYK3h4KRUX8yEYbF9V3GdDMrXz2q.fibery.i"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Freshdesk Domain",
+      "Regex": "^(([0-9a-z-]{1,}\\.freshdesk\\.com))$",
+      "plural_name": false,
+      "Description": "Freshdesk is a customer support software. Freshdesk API keys can be used to access and manage support tickets, contacts, and other customer support data.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Freshdesk",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "fs3ovbfvvc-",
+               "s0n8iz38-fo6myqvf30k-6wccja87.freshdesk.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "fs3ovbfvvc-",
+               "s0n8iz38-fo6myqvf30k-6wccja87.freshdesk.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "HashiCorp Cloud (HCP) Vault URL",
+      "Regex": "^((https?:\\/\\/[^ \\t\\n\\r\\f\\v\\/]*\\.hashicorp\\.cloud(?::[0-9]+)?)(?:\\/[^ \\t\\n\\r\\f\\v]*)?)$",
+      "plural_name": false,
+      "Description": "HashiCorp Vault AppRole authentication method uses role_id and secret_id for machine-to-machine authentication. These credentials can be used to authenticate with Vault and obtain tokens for accessing secrets.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "HashiCorp",
+         "Vault",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "http:",
+               "//ja$Wk'eXdYlt?q;iXXYdN?B.G1w,L8@.hashicorp.cloud/%a30wTh??&=0>:l4g!!RTmgA_>8MffjK+NFUV9o4xl;a[dl:8bx0Om/^$kvux)d?.4S,7)gvuy3Z6&Iq9wV85>O<=:q6Shs("
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zttp:",
+               "//ja$Wk'eXdYlt?q;iXXYdN?B.G1w,L8@.hashicorp.cloud/%a30wTh??&=0>:l4g!!RTmgA_>8MffjK+NFUV9o4xl;a[dl:8bx0Om/^$kvux)d?.4S,7)gvuy3Z6&Iq9wV85>O<=:q6Shs("
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Hasura Domain",
+      "Regex": "^(([a-zA-Z0-9-]+\\.hasura\\.app))$",
+      "plural_name": false,
+      "Description": "",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Hasura",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "LAh2T1tGnhDyzdvfj3XpOf4dYDttpmXgu3jMBaKwZfSVRTU5rECJtJHiawcwY05lnF44R2ehf1BU6lpyOQo5QP77BdFQ78VX.",
+               "hasura.app"
+            ]
+         ],
+         "Invalid": [
+            [
+               "LAh2T1tGnhDyzdvfj3XpOf4dYDttpmXgu3jMBaKwZfSVRTU5rECJtJHiawcwY05lnF44R2ehf1BU6lpyOQo5QP77BdFQ78VX.",
+               "hasura.ap"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "InvoiceOcean Domain",
+      "Regex": "^(([0-9a-z]{1,}\\.invoiceocean\\.com))$",
+      "plural_name": false,
+      "Description": "InvoiceOcean is an online invoicing service. InvoiceOcean API tokens can be used to access and manage invoices and other financial data.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "InvoiceOcean",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "35vqkbyck0ynybojr.",
+               "invoiceocean.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "35vqkbyck0ynybojr.",
+               "invoiceocean.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Kanban Tool Domain",
+      "Regex": "^(([0-9a-z]{1,}\\.kanbantool\\.com))$",
+      "plural_name": false,
+      "Description": "KanbanTool is a project management software that helps visualize and optimize workflow. Kanban API keys can be used to access and modify project data.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Kanban Tool",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "lmo0pqdu6qu5kp23g40ettgt1h5wjpigul84nbjc9p4uclmcuqe87s0u.",
+               "kanbantool.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "lmo0pqdu6qu5kp23g40ettgt1h5wjpigul84nbjc9p4uclmcuqe87s0u.",
+               "kanbantool.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "LiveAgent Domain",
+      "Regex": "^((https?://[A-Za-z0-9-]+\\.ladesk\\.com))$",
+      "plural_name": false,
+      "Description": "LiveAgent is a help desk software that provides a customer service platform. The API key allows access to various functionalities of the LiveAgent service.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "LiveAgent",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "https:",
+               "//dRHbQR3ZmSpmRRsag2lxJLkadGmKGzFa.ladesk.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "https:",
+               "//dRHbQR3ZmSpmRRsag2lxJLkadGmKGzFa.ladesk.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Loggly Domain",
+      "Regex": "^(([a-zA-Z0-9-]+\\.loggly\\.com))$",
+      "plural_name": false,
+      "Description": "Loggly is a cloud-based log management service. Loggly API keys can be used to send, search, and analyze log data.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Loggly",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "OwiVc9OzaZVmGJsnIMa7.",
+               "loggly.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "OwiVc9OzaZVmGJsnIMa7.",
+               "loggly.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Mite Domain",
+      "Regex": "^(([0-9a-z-]{1,}.mite.yo.lk))$",
+      "plural_name": false,
+      "Description": "Mite is a time tracking tool. Mite API keys can be used to access and modify time tracking data.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Mite",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            "vg0giua3jc2[miteUyoJlk"
+         ],
+         "Invalid": [
+            "vg0giua3jc2[miteUyoJl"
+         ]
+      }
+   },
+   {
+      "Name": "OpenVPN API URL",
+      "Regex": "^((https?://[A-Za-z0-9-]+\\.api\\.openvpn\\.com))$",
+      "plural_name": false,
+      "Description": "OpenVPN is a virtual private network (VPN) solution. OpenVPN API credentials can be used to manage and configure VPN connections and settings.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "OpenVPN",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "http:",
+               "//Szg1gvGZ1fJUae5VfvZfe0T.api.openvpn.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "http:",
+               "//Szg1gvGZ1fJUae5VfvZfe0T.api.openvpn.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Sauce Labs Domain",
+      "Regex": "^((api\\.[a-z]+-[a-z]+-[0-9]+\\.saucelabs\\.com))$",
+      "plural_name": false,
+      "Description": "A service for cross browser testing, API keys can create and access tests from potentially sensitive internal websites",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Sauce Labs",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "api.",
+               "qmzwgbjdjxzupquopbuxuwiohxyzafxyzndtsnkrffszxmmbubnqpn-lnzgfeqiincgjyxtjshryngkjkaazfhuxfpbfzyskgrnfttsqdpizdvuzucltytpiwsrcyxyeygbkismlmrktxock-723955727395022956491108763349308.saucelabs.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "api.",
+               "qmzwgbjdjxzupquopbuxuwiohxyzafxyzndtsnkrffszxmmbubnqpn-lnzgfeqiincgjyxtjshryngkjkaazfhuxfpbfzyskgrnfttsqdpizdvuzucltytpiwsrcyxyeygbkismlmrktxock-723955727395022956491108763349308.saucelabs.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "SignalWire Domain",
+      "Regex": "^(([0-9a-z-]{3,64}\\.signalwire\\.com))$",
+      "plural_name": false,
+      "Description": "SignalWire is a communications platform as a service (CPaaS) provider. SignalWire credentials can be used to access and manage communication services such as voice, messaging, and video.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "SignalWire",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "hy0zp9suksf5xfyvv4jsbple66.",
+               "signalwire.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "hy0zp9suksf5xfyvv4jsbple66.",
+               "signalwire.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Sumo Logic API Endpoint",
+      "Regex": "(?i)^(api\\.(?:au|ca|de|eu|fed|jp|kr|in|us2)\\.sumologic\\.com)$",
+      "plural_name": false,
+      "Description": "Sumo Logic is a cloud-based machine data analytics service. Sumo Logic keys can be used to access and manage data within the Sumo Logic platform.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Sumo Logic",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "api.",
+               "fed.sumologic.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "api.",
+               "fed.sumologic.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "User.com Domain",
+      "Regex": "^(([a-z0-9-]+\\.user\\.com))$",
+      "plural_name": false,
+      "Description": "User credentials can be used to authenticate and authorize actions within the User service, potentially allowing access to sensitive data and operations.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "User.com",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ywmxcppt1z6do6vn85g2banzc23vo0i-",
+               "r0jeen9xg7cbdc2d0dnc3qean6aex3vg2euwuhk80ed9xr-70.user.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ywmxcppt1z6do6vn85g2banzc23vo0i-",
+               "r0jeen9xg7cbdc2d0dnc3qean6aex3vg2euwuhk80ed9xr-70.user.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "ZulipChat Domain",
+      "Regex": "(?i)^(([a-z0-9-]+\\.zulip(?:chat)?\\.com|chat\\.zulip\\.org))$",
+      "plural_name": false,
+      "Description": "ZulipChat is a group chat application used for team communication. ZulipChat API keys can be used to access and manage various functionalities of the chat service.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Zulip",
+         "ZulipChat",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "chat.",
+               "zulip.org"
+            ]
+         ],
+         "Invalid": [
+            [
+               "chat.",
+               "zulip.or"
+            ]
+         ]
+      }
    }
 ]

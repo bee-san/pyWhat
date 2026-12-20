@@ -82,6 +82,12 @@ const AREAS_BY_HAND: &[(&str, bool, &str)] = &[
     // --- ctf ---
     // --- end ctf ---
     // --- network ---
+    (
+        "FTP URL With Credentials",
+        false,
+        "its DFA is too large; every match starts with ftp:// and has :***@, which random \
+         strings of these alphabets don't",
+    ),
     // --- end network ---
     // --- ids ---
     // --- end ids ---

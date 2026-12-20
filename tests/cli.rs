@@ -72,7 +72,10 @@ fn unknown_options_are_inputs() {
     // click's ignore_unknown_options: -1606586780 is the text to search, as after --
     let (code, stdout, _) = what(&["--rarity", "0:", "--format", "%m|%n", "-1606586780"]);
     assert_eq!(code, 0);
-    assert_eq!(stdout, "160658678|American Social Security Number\n");
+    assert_eq!(
+        stdout,
+        "160658678|American Social Security Number\n160658|WePay API Key\n"
+    );
     let (_, after_dashes, _) = what(&["--rarity", "0:", "--format", "%m|%n", "--", "-1606586780"]);
     assert_eq!(stdout, after_dashes);
     let (code, stdout, _) = what(&["-db", "--nope", "THM{x}"]);
