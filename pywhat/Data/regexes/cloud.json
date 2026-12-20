@@ -2584,6 +2584,2748 @@
       }
    },
    {
+      "Name": "Adafruit IO API Key",
+      "Regex": "^((aio\\_[a-zA-Z0-9]{28}))$",
+      "plural_name": false,
+      "Description": "Adafruit IO is a cloud service used for IoT applications. Adafruit IO keys can be used to access and control data and devices connected to the platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Adafruit",
+         "IoT"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "aio_",
+               "b7MOwsrkw6QS2fvItJLEORXQbba2"
+            ]
+         ],
+         "Invalid": [
+            [
+               "aio_",
+               "b7MOwsrkw6QS2fvItJLEORXQbba"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Airtable OAuth Token",
+      "Regex": "^(([A-Za-z0-9]+\\.v1\\.[a-zA-Z0-9_-]+\\.[a-f0-9]+))$",
+      "plural_name": false,
+      "Description": "Airtable is a cloud collaboration service that offers database-like features. Airtable OAuth tokens can be used to access and modify data within Airtable bases.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Airtable"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "zqDLWSczyBnCYmggcyJa.",
+               "v1.I29W-6mz5_uYktbt1s9JovdFL1XNHKiix2e1kMFK8icVvNIw6nDoxyqUW-WpLx7AGH4yGuwoJvJ0BxbM6z4si6C90gBbxe6t.314911ac64f5e06ecb1dac729e6bcc1756d4d4a420"
+            ]
+         ],
+         "Invalid": [
+            [
+               "zqDLWSczyBnCYmggcyJa.",
+               "v1.I29W-6mz5_uYktbt1s9JovdFL1XNHKiix2e1kMFK8icVvNIw6nDoxyqUW-WpLx7AGH4yGuwoJvJ0BxbM6z4si6C90gBbxe6t.314911ac64f5e06ecb1dac729e6bcc1756d4d4a420z"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Apideck API Key",
+      "Regex": "^((sk_live_[a-z0-9A-Z-]{93}))$",
+      "plural_name": false,
+      "Description": "ApiDeck is a platform that provides a unified API to connect multiple services. ApiDeck keys can be used to access and manage these services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Apideck"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk_live_",
+               "KAX6YvNVrPgrgGa16g2WRVrWLhJnNDid9sgknzgJDb0jjDkxVjOadpqZK5Gbvvx98MnRCrNcqGGsvlBRWPUIXpljCUdAi"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk_live_",
+               "KAX6YvNVrPgrgGa16g2WRVrWLhJnNDid9sgknzgJDb0jjDkxVjOadpqZK5Gbvvx98MnRCrNcqGGsvlBRWPUIXpljCUdA"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Apify API Key",
+      "Regex": "^((apify\\_api\\_[a-zA-Z-0-9]{36}))$",
+      "plural_name": false,
+      "Description": "Apify is a platform for web scraping and automation. Apify API keys can be used to access and control Apify actors and tasks.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Apify"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "apify_",
+               "api_NMQJiR9pwO4nY9fXBckveoGMGjO7DjwBEiDq"
+            ]
+         ],
+         "Invalid": [
+            [
+               "apify_",
+               "api_NMQJiR9pwO4nY9fXBckveoGMGjO7DjwBEiD"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "JFrog Artifactory Reference Token",
+      "Regex": "^((cmVmdGtu[A-Za-z0-9]{56}))$",
+      "plural_name": false,
+      "Description": "JFrog Artifactory is a binary repository manager. Reference tokens are 64-character access tokens that can be used to authenticate API requests, providing access to repositories, builds, and artifacts.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "JFrog",
+         "Artifactory"
+      ],
+      "Examples": {
+         "Valid": [
+            "cmVmdGtuUk0rIkJHqQwwHtuvIQJzv8ksSJfxhpwyTHT4A0eN1xqRJ7U6YBJ4HGli"
+         ],
+         "Invalid": [
+            "cmVmdGtuUk0rIkJHqQwwHtuvIQJzv8ksSJfxhpwyTHT4A0eN1xqRJ7U6YBJ4HGl"
+         ]
+      }
+   },
+   {
+      "Name": "Atlassian Data Center Personal Access Token",
+      "Regex": "^((BBDC-[A-Za-z0-9+/@_-]{40,50}))$",
+      "plural_name": false,
+      "Description": "Bitbucket is a Git repository hosting service by Atlassian. Bitbucket PATs are used to authenticate bitbucket data center(on prem) rest endpoint requests.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Atlassian"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "BBDC-",
+               "imlQ_X_iiBBYo+8xBqjjpn-F0GMM446q1sBn8fhm7o3xqY-o"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ZBDC-",
+               "imlQ_X_iiBBYo+8xBqjjpn-F0GMM446q1sBn8fhm7o3xqY-o"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Azure App Configuration Connection String",
+      "Regex": "^(Endpoint=(https:\\/\\/[a-zA-Z0-9-]+\\.azconfig\\.io);Id=([a-zA-Z0-9+\\/=]+);Secret=([a-zA-Z0-9+\\/=]+))$",
+      "plural_name": false,
+      "Description": "Azure App Configuration is a managed service that centralizes application settings and feature flags, enabling dynamic updates without redeploying applications. Its connection string, which includes the endpoint URL and an access key, securely connects applications to the configuration store.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft"
+      ],
+      "Examples": {
+         "Valid": [
+            "Endpoint=https://MFZBVoC-MuOo1TYJ7I2zzCL-5l2VLpd6JcDYg7NRamTZw6PUCIxJdTxKqyqCbo6ey7xaohwIH1TKbA5wFTRXU6t652xRc.azconfig.io;Id=veXj66K3JaahfK0svMwRBrSidRxKoQd1PAcOvix;Secret=eKdEo7pHN2nXGYQ+9BGt9xTcQEcQ99P1Xp43/eE0kCxH1"
+         ],
+         "Invalid": [
+            "Zndpoint=https://MFZBVoC-MuOo1TYJ7I2zzCL-5l2VLpd6JcDYg7NRamTZw6PUCIxJdTxKqyqCbo6ey7xaohwIH1TKbA5wFTRXU6t652xRc.azconfig.io;Id=veXj66K3JaahfK0svMwRBrSidRxKoQd1PAcOvix;Secret=eKdEo7pHN2nXGYQ+9BGt9xTcQEcQ99P1Xp43/eE0kCxH1"
+         ]
+      }
+   },
+   {
+      "Name": "Azure Container Registry Token",
+      "Regex": "^([a-zA-Z0-9+/]{42}\\+ACR[a-zA-Z0-9]{6})$",
+      "plural_name": false,
+      "Description": "Azure's container registry is used to store docker containers. An API key can be used to override existing containers, read sensitive data, and do other operations inside the container registry.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft",
+         "Docker"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "fYWGO4hJalVdqaMheff2KvCMICBS8j6EWNrzYEG4Va+",
+               "ACR9knVeU"
+            ]
+         ],
+         "Invalid": [
+            [
+               "fYWGO4hJalVdqaMheff2KvCMICBS8j6EWNrzYEG4Va+",
+               "ACR9knVe"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Bannerbear API Key",
+      "Regex": "^((bb_(?:pr|ma)_[a-f0-9]{30}))$",
+      "plural_name": false,
+      "Description": "Bannerbear is an API for generating dynamic images, videos, and GIFs. Bannerbear API keys can be used to access and manipulate these resources.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Bannerbear"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "bb_",
+               "ma_6d7f275468ae8def5d42844c65b3ac"
+            ]
+         ],
+         "Invalid": [
+            [
+               "bb_",
+               "ma_6d7f275468ae8def5d42844c65b3a"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Baseten API Key",
+      "Regex": "^((b10_[A-Za-z0-9]{8}\\.[A-Za-z0-9]{32}))$",
+      "plural_name": false,
+      "Description": "Baseten is a platform for deploying and serving machine learning models. Baseten API keys grant access to model inference and the management API for a user or workspace.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Baseten",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "b10_",
+               "6kTHoOVC.Pgc41guPqFS4u8wxqPfnKOgkLbc6ykto"
+            ]
+         ],
+         "Invalid": [
+            [
+               "b10_",
+               "6kTHoOVC.Pgc41guPqFS4u8wxqPfnKOgkLbc6ykt"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Bitbucket App Password",
+      "Regex": "^((?P<username>[A-Za-z0-9-_]{1,30}):(?P<password>ATBB[A-Za-z0-9_=.-]+))$",
+      "plural_name": false,
+      "Description": "Bitbucket is a Git repository hosting service by Atlassian. Bitbucket App Passwords are used to authenticate to the Bitbucket API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Bitbucket",
+         "Atlassian"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "Pp70al:",
+               "ATBB6Tu7b=oNREo36Uzrp5k931LAcjCY3OrThij=BEYSTipjDDVTqKqt0us9yOq1g3ULdMZ"
+            ]
+         ],
+         "Invalid": []
+      }
+   },
+   {
+      "Name": "Buildkite Agent Token",
+      "Regex": "^((bkua_[a-z0-9]{40}))$",
+      "plural_name": false,
+      "Description": "Buildkite is a platform for running fast, secure, and scalable continuous integration pipelines. Buildkite API tokens can be used to access and modify pipeline data and configurations.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Buildkite",
+         "CI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "bkua_",
+               "kkpmpvaatfhnk1sr2na3h7pmstabibwzey8p63x6"
+            ]
+         ],
+         "Invalid": [
+            [
+               "bkua_",
+               "kkpmpvaatfhnk1sr2na3h7pmstabibwzey8p63x"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Caflou API Key",
+      "Regex": "^((eyJhbGciOiJIUzI1NiJ9[a-zA-Z0-9._-]{135}))$",
+      "plural_name": false,
+      "Description": "Caflou is a business management software used for managing projects, tasks, and finances. Caflou API keys can be used to access and modify this data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Caflou"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "eyJhbGciOiJIUzI1NiJ97c2ua07BciF9c6X20jWALV5XYahDM0Zww6GoXwB1TFaf7rB.",
+               "2.B-MLAaohNVpECG-HWpNDwfVJ23VORsqsm94GG3Q4fdAVzJ8LxpCEL7WEREgKc45_0-CP3Z0ox-O_FbWEIn8f_"
+            ]
+         ],
+         "Invalid": [
+            [
+               "eyJhbGciOiJIUzI1NiJ97c2ua07BciF9c6X20jWALV5XYahDM0Zww6GoXwB1TFaf7rB.",
+               "2.B-MLAaohNVpECG-HWpNDwfVJ23VORsqsm94GG3Q4fdAVzJ8LxpCEL7WEREgKc45_0-CP3Z0ox-O_FbWEIn8f"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "CircleCI Personal Access Token",
+      "Regex": "^((CCIPAT_[a-zA-Z0-9]{22}_[a-fA-F0-9]{40}))$",
+      "plural_name": false,
+      "Description": "CircleCI is a continuous integration and delivery platform used to build, test, and deploy software. CircleCI tokens can be used to interact with the CircleCI API and access various resources and functionalities.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "CircleCI",
+         "CI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "CCIPAT_",
+               "jqTLD2RKsLqtRclXb7uEve_e6BeDEf1CD0Ff2EBB2f8CAad6C8341e48B0CbfdA"
+            ]
+         ],
+         "Invalid": [
+            [
+               "CCIPAT_",
+               "jqTLD2RKsLqtRclXb7uEve_e6BeDEf1CD0Ff2EBB2f8CAad6C8341e48B0Cbfd"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Close CRM API Key",
+      "Regex": "^((api_[a-z0-9A-Z.]{45}))$",
+      "plural_name": false,
+      "Description": "Close is a CRM software that helps businesses manage sales and customer relationships. Close API keys can be used to access and manipulate CRM data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Close"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "api_",
+               "YNPv0.UDdLf92hT7bWsZ74my9BAfvRr20vA07dQw02PG8"
+            ]
+         ],
+         "Invalid": [
+            [
+               "api_",
+               "YNPv0.UDdLf92hT7bWsZ74my9BAfvRr20vA07dQw02PG"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Cloudflare API Token",
+      "Regex": "^((cf[ua]t_[a-zA-Z0-9]{40}[a-f0-9]{8}))$",
+      "plural_name": false,
+      "Description": "Cloudflare is a web infrastructure and website security company, providing content delivery network services, DDoS mitigation, Internet security, and distributed domain name server services. Cloudflare API tokens can be used to manage and interact with Cloudflare services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Cloudflare"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "cfut_",
+               "f64n0bg8jQu0R6YmT7xs2ySEll3pTpZ7H8fW53j21d5315d7"
+            ]
+         ],
+         "Invalid": [
+            [
+               "cfut_",
+               "f64n0bg8jQu0R6YmT7xs2ySEll3pTpZ7H8fW53j21d5315d"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Cloudflare Global API Key",
+      "Regex": "^((cfk_[a-zA-Z0-9]{40}[a-f0-9]{8}))$",
+      "plural_name": false,
+      "Description": "Cloudflare is a web infrastructure and website security company. Its services include content delivery network (CDN), DDoS mitigation, Internet security, and distributed domain name server (DNS) services. Cloudflare API keys can be used to access and modify these services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Cloudflare"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "cfk_",
+               "QJlGsjnLS1RpqqyHdt30plnddhFDIN9YojBnYSH5387c5a65"
+            ]
+         ],
+         "Invalid": [
+            [
+               "cfk_",
+               "QJlGsjnLS1RpqqyHdt30plnddhFDIN9YojBnYSH5387c5a6"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Composio API Key",
+      "Regex": [
+         "^((ak_[A-Za-z0-9_-]{20}))$",
+         "^((oak_[A-Za-z0-9_-]{20}))$",
+         "^((uak_[A-Za-z0-9_-]{43}))$"
+      ],
+      "plural_name": false,
+      "Description": "Composio is an integration platform for AI agents. Composio API ",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Composio"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ak_",
+               "jbw2WS_4E3m-vKigPmki"
+            ],
+            [
+               "oak_",
+               "wJ10hJQSRnYX0MBO93mC"
+            ],
+            [
+               "uak_",
+               "a3hbFh5KL8bN2iTZQ4Q-GMO-TlOkYt1rtmGRGkkUsgk"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ak_",
+               "jbw2WS_4E3m-vKigPmk"
+            ],
+            [
+               "oak_",
+               "wJ10hJQSRnYX0MBO93m"
+            ],
+            [
+               "uak_",
+               "a3hbFh5KL8bN2iTZQ4Q-GMO-TlOkYt1rtmGRGkkUsg"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Contentful Personal Access Token",
+      "Regex": "^((CFPAT-[a-zA-Z0-9_\\-]{43}))$",
+      "plural_name": false,
+      "Description": "Contentful is a content management system (CMS) that allows users to manage and deliver digital content. Contentful Personal Access Tokens can be used to access and modify this content.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Contentful"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "CFPAT-",
+               "7_vWfdQuf9lF5aoJcWevclkt4ZTbSzPRTFOQ8clX1om"
+            ]
+         ],
+         "Invalid": [
+            [
+               "CFPAT-",
+               "7_vWfdQuf9lF5aoJcWevclkt4ZTbSzPRTFOQ8clX1o"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Deno Deploy Token",
+      "Regex": "^((dd[pw]_[a-zA-Z0-9]{36}))$",
+      "plural_name": false,
+      "Description": "DenoDeploy is a cloud service for deploying JavaScript and TypeScript applications. DenoDeploy tokens can be used to access and manage these deployments.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Deno"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ddp_",
+               "rKVAdCv18NYiUDuNtPH2ZSjBC2xlYBMwOeqr"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ddp_",
+               "rKVAdCv18NYiUDuNtPH2ZSjBC2xlYBMwOeq"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Dfuse API Key",
+      "Regex": "^((web\\_[0-9a-z]{32}))$",
+      "plural_name": false,
+      "Description": "Dfuse is a blockchain API company providing access to blockchain data and infrastructure. Dfuse API keys can be used to access and interact with blockchain data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Dfuse"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "web_",
+               "l8mboomwtumas6034w7v25ajyjdkvsho"
+            ]
+         ],
+         "Invalid": [
+            [
+               "web_",
+               "l8mboomwtumas6034w7v25ajyjdkvsh"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Docker Hub Access Token",
+      "Regex": "^((dckr_pat_[a-zA-Z0-9_-]{27}|dckr_oat_[a-zA-Z0-9_-]{32}))$",
+      "plural_name": false,
+      "Description": "Docker is a platform used to develop, ship, and run applications. Docker access tokens can be used to authenticate and interact with Docker services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Docker",
+         "Docker Hub"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dckr_",
+               "pat_WNFlE8Rz5Yxcu8xhDR4LZzbbop6"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dckr_",
+               "pat_WNFlE8Rz5Yxcu8xhDR4LZzbbop"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Documo API Key",
+      "Regex": "^((ey[a-zA-Z0-9]{34}.ey[a-zA-Z0-9]{154}.[a-zA-Z0-9_-]{43}))$",
+      "plural_name": false,
+      "Description": "A service for creating and modifying documents. API keys can create read update and delete documents.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Documo"
+      ],
+      "Examples": {
+         "Valid": [
+            "eybwZjU00xhOvK4fCKABUsD6dJtYwiV8EOcfxeyUcmr18KZa79HHyteSjcl4Vil2pBlxDDeUGdHAnmbNT8uMf2aTuqJyMdlJETj9zfBg9q8oVlhXYYGyrEQC2dVxVq0cZ9QXo2gHgJ15egVaN1gMXmkjO0EjWZmTS6LgMjcvYoZnqTuvU6UMG0iijMHbGeuAjxifRj2MUPoSseoUksleNqQ43I5BwTSUGrQSycn4ELa-D"
+         ],
+         "Invalid": [
+            "eybwZjU00xhOvK4fCKABUsD6dJtYwiV8EOcfxeyUcmr18KZa79HHyteSjcl4Vil2pBlxDDeUGdHAnmbNT8uMf2aTuqJyMdlJETj9zfBg9q8oVlhXYYGyrEQC2dVxVq0cZ9QXo2gHgJ15egVaN1gMXmkjO0EjWZmTS6LgMjcvYoZnqTuvU6UMG0iijMHbGeuAjxifRj2MUPoSseoUksleNqQ43I5BwTSUGrQSycn4ELa-"
+         ]
+      }
+   },
+   {
+      "Name": "Dotdigital API User",
+      "Regex": "^((apiuser-[a-z0-9]{12}@apiconnector.com))$",
+      "plural_name": false,
+      "Description": "Dotdigital is an email marketing automation platform. API keys can be used to access and manage email campaigns and related data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Dotdigital"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "apiuser-",
+               "d8i6zwwtu6ze@apiconnector0com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "apiuser-",
+               "d8i6zwwtu6ze@apiconnector0co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Endor Labs API Key",
+      "Regex": "^((endr\\+[a-zA-Z0-9-]{16}))$",
+      "plural_name": false,
+      "Description": "Endorlabs provides API keys that can be used to authenticate and interact with its services. These keys should be kept confidential to prevent unauthorized access.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Endor Labs"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "endr+",
+               "7kMxGmMwcUcoAx1F"
+            ]
+         ],
+         "Invalid": [
+            [
+               "endr+",
+               "7kMxGmMwcUcoAx1"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Figma Personal Access Token",
+      "Regex": "^((figp_[a-zA-Z0-9_=-]{40,54}))$",
+      "plural_name": false,
+      "Description": "Figma is a web-based design tool. Personal Access Tokens can be used to access and modify design files and other resources.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Figma"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "figp_",
+               "_gapnHjbSZC9gqrZAn2ctgb3eAgVobz7cEydSAaW6"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zigp_",
+               "_gapnHjbSZC9gqrZAn2ctgb3eAgVobz7cEydSAaW6"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Finage API Key",
+      "Regex": "^((API_KEY[0-9A-Z]{32}))$",
+      "plural_name": false,
+      "Description": "Finage provides financial data APIs for stocks, forex, and cryptocurrencies. Finage API keys can be used to access and retrieve financial data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Finage",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "API_",
+               "KEYEG8UG2JRM97NO4VPM4PFZNM8NVQ6822H"
+            ]
+         ],
+         "Invalid": [
+            [
+               "API_",
+               "KEYEG8UG2JRM97NO4VPM4PFZNM8NVQ6822"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Fireworks AI API Key",
+      "Regex": "^((fw_[a-zA-Z0-9]{20,40}))$",
+      "plural_name": false,
+      "Description": "Fireworks AI is an inference platform for generative AI models. Fireworks API keys grant access to hosted model inference and management APIs.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Fireworks",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "fw_",
+               "Ku8hqaYKEuavZPJkvxrkLrTSx"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zw_",
+               "Ku8hqaYKEuavZPJkvxrkLrTSx"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Fleetbase API Key",
+      "Regex": "^((flb_live_[0-9a-zA-Z]{20}))$",
+      "plural_name": false,
+      "Description": "Fleetbase is a platform for building logistics and supply chain applications. Fleetbase API keys can be used to access and manage logistics data and operations.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Fleetbase"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "flb_",
+               "live_Ibmmb3OaOENK00WA8Yxv"
+            ]
+         ],
+         "Invalid": [
+            [
+               "flb_",
+               "live_Ibmmb3OaOENK00WA8Yx"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Flexport API Token",
+      "Regex": "^((shltm_[0-9a-zA-Z-_]{40}))$",
+      "plural_name": false,
+      "Description": "Flexport is a global logistics company that provides shipping, freight forwarding, and supply chain management services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Flexport"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "shltm_",
+               "Wu8e_AQrkRHXoihf7OeRUrvjbXu4eucJ5FrIyguf"
+            ]
+         ],
+         "Invalid": [
+            [
+               "shltm_",
+               "Wu8e_AQrkRHXoihf7OeRUrvjbXu4eucJ5FrIygu"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "FlightLabs API Key",
+      "Regex": "^((eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9\\.ey[a-zA-Z0-9_-]+\\.[a-zA-Z0-9_-]{86}))$",
+      "plural_name": false,
+      "Description": "FlightLabs provides a comprehensive API for accessing real-time and historical flight data. The API keys can be used to query flight information, schedules, and other related data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "FlightLabs"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.",
+               "eyRMl7JW4SsfmoS7N0qqnFKoYwJuoBPZcaavIUixznLxLQWk-hspk8Z0LjwrJJ5qrPdrQga2nY6myCCYBQ7Cae_CZ7yl6G2cq.j0fioA-NK2ah_Bk29U4H8IBBLT8Zk5yJPS0TqPJ9nAhrqratKMT0qAvcHaIu1dNn2xvhC14ZX6tXrQLgp09x-d"
+            ]
+         ],
+         "Invalid": [
+            [
+               "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.",
+               "eyRMl7JW4SsfmoS7N0qqnFKoYwJuoBPZcaavIUixznLxLQWk-hspk8Z0LjwrJJ5qrPdrQga2nY6myCCYBQ7Cae_CZ7yl6G2cq.j0fioA-NK2ah_Bk29U4H8IBBLT8Zk5yJPS0TqPJ9nAhrqratKMT0qAvcHaIu1dNn2xvhC14ZX6tXrQLgp09x-"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "FullStory API Key",
+      "Regex": "^((na1\\.[A-Za-z0-9\\+\\/]{100}))$",
+      "plural_name": false,
+      "Description": "Fullstory is a digital experience analytics platform that captures and analyzes customer interactions on websites and mobile apps. Fullstory API keys can be used to access and analyze this data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "FullStory"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "na1.",
+               "uBieGY/4Z3DEOcaMCidWealVN4t7KOkumoDgKUUXaukpF4Hyq7R/H8AL7zj5Eb0ilJzQg3udr8NNF8uGj+NvVTfv2oAtJxSw4OgF"
+            ]
+         ],
+         "Invalid": [
+            [
+               "na1.",
+               "uBieGY/4Z3DEOcaMCidWealVN4t7KOkumoDgKUUXaukpF4Hyq7R/H8AL7zj5Eb0ilJzQg3udr8NNF8uGj+NvVTfv2oAtJxSw4Og"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Google Cloud Service Account JSON",
+      "Regex": "^(\\{[^{]+auth_provider_x509_cert_url[^}]+\\})$",
+      "plural_name": false,
+      "Description": "GCP (Google Cloud Platform) is a suite of cloud computing services that runs on the same infrastructure that Google uses internally for its end-user products. GCP keys can be used to access and manage these services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Google Cloud",
+         "Google"
+      ],
+      "Examples": {
+         "Valid": [
+            "{v1'oUc@*ZT, +[?p_E;sC/.KB0Act3yJauth_provider_x509_cert_urls]Y8Z}"
+         ],
+         "Invalid": [
+            "{v1'oUc@*ZT, +[?p_E;sC/.KB0Act3yJauth_provider_x509_cert_urls]Y8Z"
+         ]
+      }
+   },
+   {
+      "Name": "Google Cloud Application Default Credentials",
+      "Regex": "^(\\{[^{]+client_secret[^}]+\\})$",
+      "plural_name": false,
+      "Description": "GCP Application Default Credentials are used to authenticate and authorize API requests to Google Cloud services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Google Cloud",
+         "Google"
+      ],
+      "Examples": {
+         "Valid": [
+            "{;f.L;aOIUmkTVCil$tZ\\5i ?Lgr:^T)%Ge;xk8Cq.mxu-yq8Y@<Tz$HvO;j\\/7\"D?g9xzkRT4&'iKi4Wabu4ZrJ@Llb[Pdr)k&client_secret=DV-(mi. <0z0uxGB1?&YWyAOgktj#-pgdx;b:<_-VFKZa1,NBm-WwH}"
+         ],
+         "Invalid": [
+            "{;f.L;aOIUmkTVCil$tZ\\5i ?Lgr:^T)%Ge;xk8Cq.mxu-yq8Y@<Tz$HvO;j\\/7\"D?g9xzkRT4&'iKi4Wabu4ZrJ@Llb[Pdr)k&client_secret=DV-(mi. <0z0uxGB1?&YWyAOgktj#-pgdx;b:<_-VFKZa1,NBm-WwH"
+         ]
+      }
+   },
+   {
+      "Name": "Gemini API Key",
+      "Regex": "^(((?:master-|account-)[0-9A-Za-z]{20}))$",
+      "plural_name": false,
+      "Description": "Gemini is a cryptocurrency exchange platform. API keys can be used to access and manage account details and perform transactions.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Gemini",
+         "Google",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "master-",
+               "dSgRQxfr2O72h2xmKHic"
+            ]
+         ],
+         "Invalid": [
+            [
+               "master-",
+               "dSgRQxfr2O72h2xmKHi"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitBook API Token",
+      "Regex": "^((gb_api_[A-Za-z0-9]{40}))$",
+      "plural_name": false,
+      "Description": "GitBook is a documentation platform. Personal API tokens give access to a user's GitBook content and organizations.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitBook"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "gb_",
+               "api_v0u0unwz30NKLdvNkf7lkmia7dmu6mOUadboNO0c"
+            ]
+         ],
+         "Invalid": [
+            [
+               "gb_",
+               "api_v0u0unwz30NKLdvNkf7lkmia7dmu6mOUadboNO0"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GoCardless API Key",
+      "Regex": "^((live_[0-9A-Za-z\\_\\-]{40}[ \"'\\r\\n]{1}))$",
+      "plural_name": false,
+      "Description": "GoCardless is an online payments service that makes collecting payments by direct debit easy for everyone. GoCardless API keys can be used to access and manage payment transactions.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GoCardless",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "live_",
+               "ccOAeV1Zns7zLTd2yDOxiQ_MXjsdBWrqDJB9Z4MI\""
+            ]
+         ],
+         "Invalid": [
+            [
+               "live_",
+               "ccOAeV1Zns7zLTd2yDOxiQ_MXjsdBWrqDJB9Z4MI"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GraphCMS API Token",
+      "Regex": "^((ey[a-zA-Z0-9]{73}.ey[a-zA-Z0-9]{365}.[a-zA-Z0-9_-]{683}))$",
+      "plural_name": false,
+      "Description": "GraphCMS, now known as Hygraph, is a CSM software. The GraphCSM API token can enable someone to interact with CMS content.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GraphCMS"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "eymarrjQ4jMELYA8UA4zhczWXrdAhXPFnHb7ugmysiHYmu0mbS7QTDlInNVjnOBpLc00XPIcKTQ_",
+               "eyuSR0MzIRcAMDS7r1uSEW9sEOLGNfoppEbq6Z5ov8Kh0pzHnKvK7PtuT7Y6i3imr4gTuZyE4JqVSclTlEmCiajGvto5CWKfmaJDqF4Y6HUjaX7PkHMM1c4ySJBD4SeSgav5MjOqAvg8KhD0l1xMXsICW7zr60dpeEqL7tWrOsGxgk6zUyViKMfPR176RsynAIvZrqNZqGfdkGVLhXGSblNWlE5W4Z5Y58xB306OEbKa9gOEwHfqWmtCh8qFjgrlORgmWd9N2XOVSvp92CYSKZYALfdH1NkZV1ht3mAaI3fpp2d2MABr8Pn5td65R4Ez3BBvbtD8Z2eArARvPlhsxDOdC1EXwkvZi0PhzFzC7xEPeeT>V9Y6eg5s6njipq_U2PpSY9Rz6mQCc6Jxcjv-TGqqUbSnppCnl3ecr2Y7yXP0fmd5Bpb9pg_YWRg_2Z7H_oPI9asmBoJaxW4YmMTALXc0kfNQ-4IQ5YZIopGni8KOFtsQ5d4JnWPenJM3eoUREDfhkF2axBG1htRF3WErnemsPeM7WahQhbpaJOF4hEh1EQOMuBN0s5BZFkqk3oYLCyP0bFZalZ5rAkqkx_C_3tU9IZWQ8z60sopHS0tC8ugUKnsbl93kBB1Yhn4hrAelh_PmLfCSCJdBWfvWzZOUJ1jnn8EJKWZJeKpWccCTzEpqbI7mH-XcA7FJeInSGDCtnQPiFStb9chpfBhG5St3hAVGykVmAzqCCoOXCpy3nzGG7frU09yU0DskechoR0fXzGEk18zTqbXsr2z4VSHOWakw0cGINmZ8iymz3qCrTFfdFdN69D6p85vIO1-K9QkaXR3IxXhBh1JHxYiQs92Ox6Dbc0o0_-gUVC9uljSRVXrN2cmRGxuQNMp5cpffssptxW2dR5mxZRZy9fJxD0AOtQjGAerqYmca4p7zADmJ5zQd7D6LsunXW4DhSbk4j2sRjmsKYhJgH1qtrQwDYqzdzpozsJXWqVN246sgcvsfgr0lxqqGxkH4oRy4jsSr6WQVnSRcgcmNYYh9C8Yy2M64dBQndDs"
+            ]
+         ],
+         "Invalid": [
+            [
+               "eymarrjQ4jMELYA8UA4zhczWXrdAhXPFnHb7ugmysiHYmu0mbS7QTDlInNVjnOBpLc00XPIcKTQ_",
+               "eyuSR0MzIRcAMDS7r1uSEW9sEOLGNfoppEbq6Z5ov8Kh0pzHnKvK7PtuT7Y6i3imr4gTuZyE4JqVSclTlEmCiajGvto5CWKfmaJDqF4Y6HUjaX7PkHMM1c4ySJBD4SeSgav5MjOqAvg8KhD0l1xMXsICW7zr60dpeEqL7tWrOsGxgk6zUyViKMfPR176RsynAIvZrqNZqGfdkGVLhXGSblNWlE5W4Z5Y58xB306OEbKa9gOEwHfqWmtCh8qFjgrlORgmWd9N2XOVSvp92CYSKZYALfdH1NkZV1ht3mAaI3fpp2d2MABr8Pn5td65R4Ez3BBvbtD8Z2eArARvPlhsxDOdC1EXwkvZi0PhzFzC7xEPeeT>V9Y6eg5s6njipq_U2PpSY9Rz6mQCc6Jxcjv-TGqqUbSnppCnl3ecr2Y7yXP0fmd5Bpb9pg_YWRg_2Z7H_oPI9asmBoJaxW4YmMTALXc0kfNQ-4IQ5YZIopGni8KOFtsQ5d4JnWPenJM3eoUREDfhkF2axBG1htRF3WErnemsPeM7WahQhbpaJOF4hEh1EQOMuBN0s5BZFkqk3oYLCyP0bFZalZ5rAkqkx_C_3tU9IZWQ8z60sopHS0tC8ugUKnsbl93kBB1Yhn4hrAelh_PmLfCSCJdBWfvWzZOUJ1jnn8EJKWZJeKpWccCTzEpqbI7mH-XcA7FJeInSGDCtnQPiFStb9chpfBhG5St3hAVGykVmAzqCCoOXCpy3nzGG7frU09yU0DskechoR0fXzGEk18zTqbXsr2z4VSHOWakw0cGINmZ8iymz3qCrTFfdFdN69D6p85vIO1-K9QkaXR3IxXhBh1JHxYiQs92Ox6Dbc0o0_-gUVC9uljSRVXrN2cmRGxuQNMp5cpffssptxW2dR5mxZRZy9fJxD0AOtQjGAerqYmca4p7zADmJ5zQd7D6LsunXW4DhSbk4j2sRjmsKYhJgH1qtrQwDYqzdzpozsJXWqVN246sgcvsfgr0lxqqGxkH4oRy4jsSr6WQVnSRcgcmNYYh9C8Yy2M64dBQndD"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Groq API Key",
+      "Regex": "^((gsk_[a-zA-Z0-9]{52}))$",
+      "plural_name": false,
+      "Description": "Groq is a company that creates data processing hardware and software. Groq API keys can be used to access their services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Groq",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "gsk_",
+               "qvUZPU2w0V9enUGVNZJDsRhb2trQcuNvaMBsH7zK4MYwIGmJ77gn"
+            ]
+         ],
+         "Invalid": [
+            [
+               "gsk_",
+               "qvUZPU2w0V9enUGVNZJDsRhb2trQcuNvaMBsH7zK4MYwIGmJ77g"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "HubSpot Private App Access Token",
+      "Regex": "^((pat-(?:eu|na)1-[A-Za-z0-9]{8}\\-[A-Za-z0-9]{4}\\-[A-Za-z0-9]{4}\\-[A-Za-z0-9]{4}\\-[A-Za-z0-9]{12}))$",
+      "plural_name": false,
+      "Description": "HubSpot is a CRM platform that provides tools for marketing, sales, and customer service. HubSpot API keys can be used to access and modify data within the HubSpot platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "HubSpot"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pat-",
+               "eu1-6LHlW7Ts-ZUOh-sFD0-Cv8c-RZdi6rVI8kVr"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pat-",
+               "eu1-6LHlW7Ts-ZUOh-sFD0-Cv8c-RZdi6rVI8kV"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Humio API Token",
+      "Regex": "^(([A-Za-z0-9]{24}(?:[A-Za-z0-9]{8})?~[A-Za-z0-9]{44}))$",
+      "plural_name": false,
+      "Description": "Humio/CrowdStrike Falcon LogScale is a log management platform. API tokens grant read/write access to a specific LogScale repository via the REST and GraphQL APIs.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Humio"
+      ],
+      "Examples": {
+         "Valid": [
+            "zDoBzeN7uaUBPZHVQTBwE2iWDCtidqwy~LmwxM8Wz7xgdHQ1H4piFtU9HVgWa1Qm3zQHr6V4SNcmg"
+         ],
+         "Invalid": [
+            "zDoBzeN7uaUBPZHVQTBwE2iWDCtidqwy~LmwxM8Wz7xgdHQ1H4piFtU9HVgWa1Qm3zQHr6V4SNcm"
+         ]
+      }
+   },
+   {
+      "Name": "Infisical Service Token",
+      "Regex": "^(((st\\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.[0-9a-f]{32})(?:\\.[0-9a-f]{32})?))$",
+      "plural_name": false,
+      "Description": "Infisical is an open-source secrets management platform. Service tokens can be used to read and write secrets within their scoped environments and paths.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Infisical"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "st.",
+               "51dd0f34-799d-68d0-b640-e4b94be412eb.d8b4b159be0828688b63bc98b6bcc494.3766748c0d29ada9695f902a003973fc"
+            ]
+         ],
+         "Invalid": [
+            [
+               "st.",
+               "51dd0f34-799d-68d0-b640-e4b94be412eb.d8b4b159be0828688b63bc98b6bcc494.3766748c0d29ada9695f902a003973f"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Klaviyo API Key",
+      "Regex": "^((pk_([0-9a-f]{34}|[A-Za-z0-9]{6}_[0-9a-f]{34})))$",
+      "plural_name": false,
+      "Description": "Klaviyo is a marketing automation platform. Klaviyo API keys can be used to access and modify marketing data and configurations.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Klaviyo"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pk_",
+               "ywDJ3j_24494aebc2dfda9fdb00fef3f0b2a53917"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pk_",
+               "ywDJ3j_24494aebc2dfda9fdb00fef3f0b2a5391"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Kong Konnect Token",
+      "Regex": "^(((?:kpat_|spat_)[a-zA-Z0-9]{49}))$",
+      "plural_name": false,
+      "Description": "Kong Konnect is a API and AI management platform, and Konnect tokens (like personal or system access tokens) are used to securely authenticate developers, scripts, and CI/CD pipelines to manage and automate gateway configurations programmatically",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Kong"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "kpat_",
+               "elJaz7r6p8Du4ktV7ZRq3mqFr5fm8gdDfaDVrKlwrJPKxKuny"
+            ]
+         ],
+         "Invalid": [
+            [
+               "kpat_",
+               "elJaz7r6p8Du4ktV7ZRq3mqFr5fm8gdDfaDVrKlwrJPKxKun"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Lambda Cloud API Key",
+      "Regex": "^((secret_[a-z0-9][a-z0-9-]{0,63}_[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}\\.[A-Za-z0-9]{32}))$",
+      "plural_name": false,
+      "Description": "Lambda Cloud provides GPU computing infrastructure. Lambda Cloud API keys can be used to manage instances, filesystems, SSH keys, and other cloud resources.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Lambda",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "secret_",
+               "f2riokdjxp1m5kbr5wbwntsnjfzdgt-p9eyhe2mq29uc3xkve9ai_b0a48095f5d64842b28625a3f39b285c.Sh6ZU6G9Derb3OMQG58vsIPY6KxjLEOg"
+            ]
+         ],
+         "Invalid": [
+            [
+               "secret_",
+               "f2riokdjxp1m5kbr5wbwntsnjfzdgt-p9eyhe2mq29uc3xkve9ai_b0a48095f5d64842b28625a3f39b285c.Sh6ZU6G9Derb3OMQG58vsIPY6KxjLEO"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "LangSmith API Key",
+      "Regex": "^((lsv2_(?:pt|sk)_[a-f0-9]{32}_[a-f0-9]{10}))$",
+      "plural_name": false,
+      "Description": "LangSmith is a unified observability & evals platform where teams can debug, test, and monitor AI app performance \u2014 whether building with LangChain or not",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "LangSmith",
+         "LangChain",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "lsv2_",
+               "sk_99856f14fc64e329769858f125e77db2_f677c4e20f"
+            ]
+         ],
+         "Invalid": [
+            [
+               "lsv2_",
+               "sk_99856f14fc64e329769858f125e77db2_f677c4e20"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "LaunchDarkly API Key",
+      "Regex": "^(((?:api|sdk)-[a-z0-9]{8}-[a-z0-9]{4}-4[a-z0-9]{3}-[a-z0-9]{4}-[a-z0-9]{12}))$",
+      "plural_name": false,
+      "Description": "LaunchDarkly is a feature management platform that allows teams to control the visibility of features to users. LaunchDarkly API keys can be used to access and modify feature flags and other resources within a LaunchDarkly account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "LaunchDarkly"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sdk-",
+               "ziaq4lat-q7ps-4rmh-2j42-k8rd3c7bb7zn"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sdk-",
+               "ziaq4lat-q7ps-4rmh-2j42-k8rd3c7bb7z"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Lob API Key",
+      "Regex": "^(((live|test)_[a-f0-9]{35}))$",
+      "plural_name": false,
+      "Description": "Lob is a service for automating the creation and sending of letters, checks, and postcards. Lob API keys can be used to access and manage these services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Lob"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "test_",
+               "9f6a6d5572aff5c96ebbc1e7fbc4cd7079d"
+            ]
+         ],
+         "Invalid": [
+            [
+               "test_",
+               "9f6a6d5572aff5c96ebbc1e7fbc4cd7079"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "LocationIQ API Key",
+      "Regex": "^((pk\\.[a-zA-Z-0-9]{32}))$",
+      "plural_name": false,
+      "Description": "LocationIQ provides location-based services such as geocoding and reverse geocoding. LocationIQ API keys can be used to access these services and retrieve location data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "LocationIQ",
+         "Geocoding"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pk.",
+               "Ipvxh7IWycVP3vxSGwmyLHfRW681c5oP"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pk.",
+               "Ipvxh7IWycVP3vxSGwmyLHfRW681c5o"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Loops API Key",
+      "Regex": "^(((loops_ak_[0-9A-Za-z]{48})_([0-9A-Za-z]{6})))$",
+      "plural_name": false,
+      "Description": "Loops is an email platform for marketing and transactional email. Loops API keys can be used to send email and to read and change the contacts of a team.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Loops"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "loops_",
+               "ak_ZFC9WfHNEa5oHW5s9ENIX3yuPDYOZUdZHrxyefmgQ3NrR4HA_o7anUy"
+            ]
+         ],
+         "Invalid": [
+            [
+               "loops_",
+               "ak_ZFC9WfHNEa5oHW5s9ENIX3yuPDYOZUdZHrxyefmgQ3NrR4HA_o7anU"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Mapbox Secret Access Token",
+      "Regex": "^((sk\\.[a-zA-Z-0-9\\.]{80,240}))$",
+      "plural_name": false,
+      "Description": "Mapbox provides location-based services and APIs. Mapbox access tokens can be used to interact with these services and modify data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Mapbox"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk.",
+               "PLd2JCCuDiNEW.xU1xE7yTiQ3QpnHnfiEkg4T-Ki8.YgfzIkL6LeBmVcRskLo2ew6ZQj0R85Vp46T9MEI7kYyuYwaY1s3zpv1mF1tn97AKANBZEuxPu1qG0Zf2m0QtxxhxfTXoT0Kt2DygoWXm"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zk.",
+               "PLd2JCCuDiNEW.xU1xE7yTiQ3QpnHnfiEkg4T-Ki8.YgfzIkL6LeBmVcRskLo2ew6ZQj0R85Vp46T9MEI7kYyuYwaY1s3zpv1mF1tn97AKANBZEuxPu1qG0Zf2m0QtxxhxfTXoT0Kt2DygoWXm"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "New Relic Insights Insert Key",
+      "Regex": "^((NRII-[a-zA-Z0-9-_]{25}))$",
+      "plural_name": false,
+      "Description": "A New Relic Insights Insert Key is an authentication token used to send event data (such as custom events, logs, and metrics) to New Relic Insights for analysis and visualization. It ensures secure data ingestion from your applications and services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "New Relic"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "NRII-",
+               "UNSHgiwh6yOw1QRAk6yinMGLw"
+            ]
+         ],
+         "Invalid": [
+            [
+               "NRII-",
+               "UNSHgiwh6yOw1QRAk6yinMGL"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "New Relic Insights Query Key",
+      "Regex": "^((NRIQ-[a-zA-Z0-9-_]{25}))$",
+      "plural_name": false,
+      "Description": "A New Relic Insights Query Key is a read-only API key used to execute NRQL queries against your account's event data via the legacy Insights Query API. It allows secure retrieval of analytics data without permitting any data ingestion or modification.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "New Relic"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "NRIQ-",
+               "y7nS9HnbKjPBAaTwbQmhuL52i"
+            ]
+         ],
+         "Invalid": [
+            [
+               "NRIQ-",
+               "y7nS9HnbKjPBAaTwbQmhuL52"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "New Relic License Key",
+      "Regex": "^((([0-9a-f]{32}|eu01xx[0-9a-f]{26})FFFFNRAL))$",
+      "plural_name": false,
+      "Description": "New Relic license keys are unique authentication tokens used to send telemetry data (metrics, logs, and traces) from your applications and infrastructure to New Relic.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "New Relic"
+      ],
+      "Examples": {
+         "Valid": [
+            "eu01xx32c4eb65f7e36d6087c597bd77FFFFNRAL"
+         ],
+         "Invalid": [
+            "eu01xx32c4eb65f7e36d6087c597bd77FFFFNRA"
+         ]
+      }
+   },
+   {
+      "Name": "New Relic Mobile App Token",
+      "Regex": "^(((AA[0-9a-f]{40}|eu01xx[0-9a-f]{36})-NRMA))$",
+      "plural_name": false,
+      "Description": "A New Relic Mobile App Token is an authentication key used to send mobile application telemetry data (such as performance metrics, crashes, and events) from iOS and Android apps to New Relic for monitoring and analysis. It is specific to each mobile app and ensures secure data ingestion.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "New Relic"
+      ],
+      "Examples": {
+         "Valid": [
+            "AAba0c2cbf993a1bf6d13444e85a63e667949006fb-NRMA"
+         ],
+         "Invalid": [
+            "AAba0c2cbf993a1bf6d13444e85a63e667949006fb-NRM"
+         ]
+      }
+   },
+   {
+      "Name": "NVIDIA NGC API Key",
+      "Regex": "^(([A-Za-z0-9]{26}:[A-Za-z0-9]{8}-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}-[A-Za-z0-9]{12}))$",
+      "plural_name": false,
+      "Description": "Nvidia's API for AI related things",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "NVIDIA",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "bKPSjG34MP6dJxJP1NGVOANB8K:",
+               "hlTRj8mD-b9VO-DYAQ-IcYq-FRCQLF6TlGUy"
+            ]
+         ],
+         "Invalid": [
+            [
+               "bKPSjG34MP6dJxJP1NGVOANB8K:",
+               "hlTRj8mD-b9VO-DYAQ-IcYq-FRCQLF6TlGU"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Nightfall API Key",
+      "Regex": "^((NF\\-[a-zA-Z0-9]{32}))$",
+      "plural_name": false,
+      "Description": "Nightfall is a data security platform providing sensitive data detection and protection. The detected key can be used to interact with Nightfall's API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Nightfall"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "NF-",
+               "5aGBVRALFhq505YspSt04QkEuouwisp1"
+            ]
+         ],
+         "Invalid": [
+            [
+               "NF-",
+               "5aGBVRALFhq505YspSt04QkEuouwisp"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "NVIDIA API Key",
+      "Regex": "^((nvapi-[a-zA-Z0-9_-]{64}))$",
+      "plural_name": false,
+      "Description": "NVAPI keys are used to authenticate API requests to NVIDIA's NGC API. They allow access to NVIDIA's NGC API to manage user data and perform actions on behalf of users.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "NVIDIA",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "nvapi-",
+               "kE-4AKLDerQxHYXWcKMGdHJGIYfabggRbugGZF6C3bcZLIZLlHE4xCVhYRWRITYa"
+            ]
+         ],
+         "Invalid": [
+            [
+               "nvapi-",
+               "kE-4AKLDerQxHYXWcKMGdHJGIYfabggRbugGZF6C3bcZLIZLlHE4xCVhYRWRITY"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Okta API Token",
+      "Regex": "^(00[a-zA-Z0-9_-]{40})$",
+      "plural_name": false,
+      "Description": "Okta is an identity and access management service. Okta tokens can be used to authenticate and access various resources and APIs within an organization.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Okta",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "00_",
+               "C_5tkkfKnmSGCb9jYi1krCGtIyyXZD2tqdhPtL0"
+            ]
+         ],
+         "Invalid": [
+            [
+               "00_",
+               "C_5tkkfKnmSGCb9jYi1krCGtIyyXZD2tqdhPtL"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "OpenRouter API Key",
+      "Regex": "^((sk-or-v1-[0-9a-f]{64}))$",
+      "plural_name": false,
+      "Description": "OpenRouter provides a unified API that gives you access to hundreds of AI models through a single endpoint, while automatically handling fallbacks and selecting the most cost-effective options.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "OpenRouter",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk-",
+               "or-v1-fec7c38f9f9cd288b38a54961b8be760a2d62dbad0b4244eee011fd134bf8d78"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk-",
+               "or-v1-fec7c38f9f9cd288b38a54961b8be760a2d62dbad0b4244eee011fd134bf8d7"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Pagar.me API Key",
+      "Regex": "^((ak_live_[a-zA-Z0-9]{30}))$",
+      "plural_name": false,
+      "Description": "Pagarme is a payment service provider. Pagarme API keys can be used to access and manage payment transactions and other related services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Pagar.me",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ak_",
+               "live_ULeR6HLDfOpLonV9gPWmBIT5ZCdawf"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ak_",
+               "live_ULeR6HLDfOpLonV9gPWmBIT5ZCdaw"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "PayPal OAuth Token",
+      "Regex": "^(([A-Za-z0-9_\\.]{7}-[A-Za-z0-9_\\.]{72}|[A-Za-z0-9_\\.]{5}-[A-Za-z0-9_\\.]{38}))$",
+      "plural_name": false,
+      "Description": "PaypalOauth is used for authenticating with PayPal's API. These credentials can be used to access and perform transactions on behalf of a PayPal account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "PayPal",
+         "Finance",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "VEGZZXb-",
+               "2zyxjEDPD9AonVzAQ5dSZjip4XBGOvrKYKW.UNi6eXjvMUxqJXdKHrEnTo4bdFM24EkxIsrU"
+            ]
+         ],
+         "Invalid": [
+            [
+               "VEGZZXb-",
+               "2zyxjEDPD9AonVzAQ5dSZjip4XBGOvrKYKW.UNi6eXjvMUxqJXdKHrEnTo4bdFM24EkxIsr"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Paystack Secret Key",
+      "Regex": "^((sk\\_[a-z]{1,}\\_[A-Za-z0-9]{40}))$",
+      "plural_name": false,
+      "Description": "Paystack is a payment processing service. Paystack API keys can be used to access and manage payment transactions and customer data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Paystack",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk_",
+               "qrjllkyofldumneqyauayjhazjhcklucfxumasiyyumltigredfcisyfqi_01WIDEKYoMaz5jQRlJwyWBGts9LsQVk6DYkWhAFF"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk_",
+               "qrjllkyofldumneqyauayjhazjhcklucfxumasiyyumltigredfcisyfqi_01WIDEKYoMaz5jQRlJwyWBGts9LsQVk6DYkWhAF"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Pganalyze Read Key",
+      "Regex": "^((pgar_[A-Za-z0-9]{27}))$",
+      "plural_name": false,
+      "Description": "pganalyze is a PostgreSQL monitoring and performance analysis platform. pganalyze Read API keys can be used to access read-only monitoring and query performance data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Pganalyze"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pgar_",
+               "iV2V1UVMoEyUaFqcjUXbmIegBnI"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pgar_",
+               "iV2V1UVMoEyUaFqcjUXbmIegBn"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Pinecone API Key",
+      "Regex": "^((pcsk_([A-Za-z0-9]{5,6})_[A-Za-z0-9]{63}))$",
+      "plural_name": false,
+      "Description": "Pinecone is a vector database service. API keys can be used to manage indexes and perform vector operations.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Pinecone",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pcsk_",
+               "B3Tqo_zo440Adwda9gVbfNKxdkmNvvUSy7ZhmY1CLYl6zDJWnhxfSTnavbrKhcBMY4VxT"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pcsk_",
+               "B3Tqo_zo440Adwda9gVbfNKxdkmNvvUSy7ZhmY1CLYl6zDJWnhxfSTnavbrKhcBMY4Vx"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "PostHog API Key",
+      "Regex": "^((phx_[a-zA-Z0-9_]{43,48}))$",
+      "plural_name": false,
+      "Description": "PostHog is an open-source product analytics platform. The phx_ keys are used to authenticate and track events in PostHog.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "PostHog"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "phx_",
+               "aV0bWcebPN0iSCMYfMz8vtKrNMMxU0AkY5gEeXU0mrRGR"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zhx_",
+               "aV0bWcebPN0iSCMYfMz8vtKrNMMxU0AkY5gEeXU0mrRGR"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Prontuno API Key",
+      "Regex": "^((pno_sk_([0-7][0-9a-hjkmnp-tv-z]{25})_[0-9a-f]{64})([0-9a-f]{8}))$",
+      "plural_name": false,
+      "Description": "Prontuno is a transactional email service. Prontuno API keys can send email, read sent and inbound email, and, depending on the key type, manage domains, webhooks, suppressions, API keys and SMTP credentials.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Prontuno"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pno_",
+               "sk_3ehk9dyq257j8rh7effn6gvff1_78df8ff96fd218fab858753248d87107d31ef93bf681c7565750c520814409adb1084892"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pno_",
+               "sk_3ehk9dyq257j8rh7effn6gvff1_78df8ff96fd218fab858753248d87107d31ef93bf681c7565750c520814409adb108489"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Prontuno SMTP Password",
+      "Regex": [
+         "^((pno_sp_[0-9a-hjkmnp-tv-z]{32})([0-9a-hjkmnp-tv-z]{7}))$",
+         "^((pno_smtp_[0-7][0-9a-hjkmnp-tv-z]{25}))$"
+      ],
+      "plural_name": false,
+      "Description": "Prontuno is a transactional email service. A Prontuno SMTP password, together with its SMTP username, can send email from the domain the credential belongs to.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Prontuno"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pno_",
+               "sp_d8gpf1w60qmpeckmp8k13cqqrh0yjx5eds13vxr"
+            ],
+            [
+               "pno_",
+               "smtp_7dx7hgk2h41j1v597jn4qsq881"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pno_",
+               "sp_d8gpf1w60qmpeckmp8k13cqqrh0yjx5eds13vx"
+            ],
+            [
+               "pno_",
+               "smtp_7dx7hgk2h41j1v597jn4qsq88"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "PubNub Publish Key",
+      "Regex": "^((pub-c-[0-9a-z]{8}-[0-9a-z]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}))$",
+      "plural_name": false,
+      "Description": "PubNub is a real-time communication platform that provides APIs for sending and receiving messages. Publish keys are used to send messages to channels, while subscribe keys are used to receive messages from channels.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "PubNub"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pub-",
+               "c-ve9u3ihd-4pi1-ajzj-azms-qzmqvxtgt57a"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pub-",
+               "c-ve9u3ihd-4pi1-ajzj-azms-qzmqvxtgt57"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "PubNub Subscription Key",
+      "Regex": "^((sub-c-[0-9a-z]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}))$",
+      "plural_name": false,
+      "Description": "PubNub is a real-time communication platform. A PubNub Subscription Key allows access to the PubNub API for subscribing to channels and receiving messages.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "PubNub"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sub-",
+               "c-r8xfpf99-eui6-fgy5-uqie-p6ez1f0mfl7r"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sub-",
+               "c-r8xfpf99-eui6-fgy5-uqie-p6ez1f0mfl7"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Ramp API Key",
+      "Regex": [
+         "^((ramp_id_[A-Za-z0-9]{40}))$",
+         "^((ramp_sec_[A-Za-z0-9]{48}))$"
+      ],
+      "plural_name": false,
+      "Description": "Ramp provides financial services including expense management and corporate cards. Ramp credentials can be used to access and manage these financial services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Ramp",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ramp_",
+               "id_vLgvBOMPPNxr31FdxT7lXqaVv3ey3WT7Ld9pKnBZ"
+            ],
+            [
+               "ramp_",
+               "sec_sAGdjzi9ClIdLsgv6O2e2SaCkOaLT6wGFAJ6uRhTGKUsdxBf"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ramp_",
+               "id_vLgvBOMPPNxr31FdxT7lXqaVv3ey3WT7Ld9pKnB"
+            ],
+            [
+               "ramp_",
+               "sec_sAGdjzi9ClIdLsgv6O2e2SaCkOaLT6wGFAJ6uRhTGKUsdxB"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Razorpay API Key",
+      "Regex": "(?i)^(rzp_live_[A-Za-z0-9]{14})$",
+      "plural_name": false,
+      "Description": "RazorPay is a payment gateway service that allows businesses to accept, process, and disburse payments. RazorPay keys can be used to access and manage payment transactions.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Razorpay",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "rzp_",
+               "live_HWhyDtdjKwZnzO"
+            ]
+         ],
+         "Invalid": [
+            [
+               "rzp_",
+               "live_HWhyDtdjKwZnz"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Really Simple Systems API Key",
+      "Regex": "^((ey[a-zA-Z0-9-._]{153}.ey[a-zA-Z0-9-._]{916,1000}))$",
+      "plural_name": false,
+      "Description": "ReallySimpleSystems is a CRM system. The detected credentials can be used to access and manage customer relationship data and workflows within the ReallySimpleSystems platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Really Simple Systems"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ey98-",
+               "HcwZvj9OJm52D12f-JQEzrowV6ld7.HOUbSPV.sZ7ZKw32nnDhsccV4jtBn0NqVKEGA5QsP8RU5NPgJU2EkRWe8FJkqFn880wzo2SA4rtTA8F0qKDXaPXUGOMmy9V5yPm86cl2qkfs88ZxHJ32QPwBYeydtPTUjUCIJ2dKdmIGwAFRsfbQIp-VqUrK-ZIHq9CAWUqZl49g2oLmqvh1d8IiIeQ7uJXnGdt1WrJx2fXTHrczzIUV8gnGM1wl8BIXe1q_2_nxuMHUA8aOfPulB0Q_IdXhvFPn_XapE9yqN7Q0kB33jBxs1kgYNDcU8sjzWanTkF-4WBuNRWIPJx1qjrnefJYtIt-FwsDZTYqBpyDCvl6xVmf_61gMICZtyjzlCkCz2VSth6eXi_N8rXXstEVtgUCSrCWabuhIGa8YmlRUS1slYJBhswm44OwuF2LXRF13rS1YCkYABEmmrvSIlEgJgHYE_ByHifkrUdTz__4hMVn1U_v.swbU7RNivY4wVc7gXicEZpNy2T_42djqglMIb95ftTEDc3aBAmAXWIPP1EqMD1v9cx7VOf0GWaz9uLSbm1tMwFh10hqzXSDKp1zmr8VZ73Hz7ZfoYSXnyNkysZcw29xMwbHHigt3tuT2oZWn.C3ptI.beHrmx1Vw.mPh4NbxNaJ8i0mts_nwoinDFpDlSoJIEdFzkmuRzH9cWfuH0.70WD8soJ1.aHXy98bQ8uSjVbhCXqoTv65rc9oXMHTvsJVc6nkVo8whgnDPPzPW519d5i6JbhSttUW1Ky0YJAB3U_41K-zhKAwGtTSE1MwJdguqhMt2hCAphfcovjFa3d.zS0Hy2fgqPbZPq_9p_2SdjCrmHcVf1Y.5nWATmFr7ZK.U9nW1ndsWEhVt9rEKFTDVNu5DyTeUBN8yVlZ8cErWvQZd4f1UT4B2CD9KaJbjvH9__83AHGSoxZT7NHMJqMai8FjCTr3bewmjHTq14lNfAOwSnlsjHyOFJTwXyb43wrnwAdkZuQProqLheYaINjkB5MLJXFO4E88cUwrLQijOWxfyTilB2uki30p1i6uZ3U72EYVIqCXNx6dLkVyY04iI0yIyQs6ud"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zy98-",
+               "HcwZvj9OJm52D12f-JQEzrowV6ld7.HOUbSPV.sZ7ZKw32nnDhsccV4jtBn0NqVKEGA5QsP8RU5NPgJU2EkRWe8FJkqFn880wzo2SA4rtTA8F0qKDXaPXUGOMmy9V5yPm86cl2qkfs88ZxHJ32QPwBYeydtPTUjUCIJ2dKdmIGwAFRsfbQIp-VqUrK-ZIHq9CAWUqZl49g2oLmqvh1d8IiIeQ7uJXnGdt1WrJx2fXTHrczzIUV8gnGM1wl8BIXe1q_2_nxuMHUA8aOfPulB0Q_IdXhvFPn_XapE9yqN7Q0kB33jBxs1kgYNDcU8sjzWanTkF-4WBuNRWIPJx1qjrnefJYtIt-FwsDZTYqBpyDCvl6xVmf_61gMICZtyjzlCkCz2VSth6eXi_N8rXXstEVtgUCSrCWabuhIGa8YmlRUS1slYJBhswm44OwuF2LXRF13rS1YCkYABEmmrvSIlEgJgHYE_ByHifkrUdTz__4hMVn1U_v.swbU7RNivY4wVc7gXicEZpNy2T_42djqglMIb95ftTEDc3aBAmAXWIPP1EqMD1v9cx7VOf0GWaz9uLSbm1tMwFh10hqzXSDKp1zmr8VZ73Hz7ZfoYSXnyNkysZcw29xMwbHHigt3tuT2oZWn.C3ptI.beHrmx1Vw.mPh4NbxNaJ8i0mts_nwoinDFpDlSoJIEdFzkmuRzH9cWfuH0.70WD8soJ1.aHXy98bQ8uSjVbhCXqoTv65rc9oXMHTvsJVc6nkVo8whgnDPPzPW519d5i6JbhSttUW1Ky0YJAB3U_41K-zhKAwGtTSE1MwJdguqhMt2hCAphfcovjFa3d.zS0Hy2fgqPbZPq_9p_2SdjCrmHcVf1Y.5nWATmFr7ZK.U9nW1ndsWEhVt9rEKFTDVNu5DyTeUBN8yVlZ8cErWvQZd4f1UT4B2CD9KaJbjvH9__83AHGSoxZT7NHMJqMai8FjCTr3bewmjHTq14lNfAOwSnlsjHyOFJTwXyb43wrnwAdkZuQProqLheYaINjkB5MLJXFO4E88cUwrLQijOWxfyTilB2uki30p1i6uZ3U72EYVIqCXNx6dLkVyY04iI0yIyQs6ud"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Recharge API Key",
+      "Regex": "^(sk(_test)?_(1|2|3|5|10)x[123]_[0-9a-fA-F]{64})$",
+      "plural_name": false,
+      "Description": "Recharge is a subscription payment solution. Recharge API keys can be used to access and manage subscription data and transactions.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Recharge",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk_",
+               "test_10x1_4a6c2aD76c01CB3f0E0097Da1943B1eFd37e56eEAD4d9d6c9df7BC9C2348F2E5"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk_",
+               "test_10x1_4a6c2aD76c01CB3f0E0097Da1943B1eFd37e56eEAD4d9d6c9df7BC9C2348F2E"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Replicate API Token",
+      "Regex": "^((r8_[0-9A-Za-z-_]{37}))$",
+      "plural_name": false,
+      "Description": "Replicate is a platform for running machine learning models in the cloud. Replicate API keys can be used to manage and run these models.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Replicate",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "r8_",
+               "rZmHB4cMOWFGIt_aUO-XPx3KkYOHr19dRmUuS"
+            ]
+         ],
+         "Invalid": [
+            [
+               "r8_",
+               "rZmHB4cMOWFGIt_aUO-XPx3KkYOHr19dRmUu"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Resend API Key",
+      "Regex": "^((re_[1-9A-HJ-NP-Za-km-z]{8}_[1-9A-HJ-NP-Za-km-z]{24}))$",
+      "plural_name": false,
+      "Description": "Resend is an email API for transactional and marketing email. Resend API keys can be used to send email, manage domains and audiences, and access other resources on the account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Resend",
+         "Email"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "re_",
+               "3w6LU2NG_V6jSJkScEJdX2Nr9JELWKeKf"
+            ]
+         ],
+         "Invalid": [
+            [
+               "re_",
+               "3w6LU2NG_V6jSJkScEJdX2Nr9JELWKeK"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Robinhood Crypto API Key",
+      "Regex": "^((rh-api-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}))$",
+      "plural_name": false,
+      "Description": "Robinhood Crypto API keys can be used to access and trade cryptocurrencies on the Robinhood platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Robinhood",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "rh-",
+               "api-80F1D0ca-4FC8-C97B-B017-C6c5B9EAFAfA"
+            ]
+         ],
+         "Invalid": [
+            [
+               "rh-",
+               "api-80F1D0ca-4FC8-C97B-B017-C6c5B9EAFAf"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Rootly API Key",
+      "Regex": "^((rootly_[a-f0-9]{64}))$",
+      "plural_name": false,
+      "Description": "Rootly is an incident management platform. Rootly API keys can be used to access and manage incident data and other services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Rootly"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "rootly_",
+               "a5b13802234b4b85384ba8f0f894ce6d5a8cdfd77decc3cc0076ed3f495d2d54"
+            ]
+         ],
+         "Invalid": [
+            [
+               "rootly_",
+               "a5b13802234b4b85384ba8f0f894ce6d5a8cdfd77decc3cc0076ed3f495d2d5"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "SaladCloud API Key",
+      "Regex": "^((salad_cloud_[0-9A-Za-z]{1,7}_[0-9A-Za-z]{7,235}))$",
+      "plural_name": false,
+      "Description": "SaladCloud is a cloud service provider offering GPUs and NPUs for high-performance computing. SaladCloud API keys can be used to access and modify compute and data resources in your account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "SaladCloud"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "salad_",
+               "cloud_2_sdM2zPmS1fdhiKcPIpsmmo8IsCg0qaanqXjZ9PZwHlfhDFgnO9czu"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zalad_",
+               "cloud_2_sdM2zPmS1fdhiKcPIpsmmo8IsCg0qaanqXjZ9PZwHlfhDFgnO9czu"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Salesforce Access Token",
+      "Regex": "^(00[a-zA-Z0-9]{13}![a-zA-Z0-9_.]{96})$",
+      "plural_name": false,
+      "Description": "Salesforce is a cloud-based software company that provides customer relationship management (CRM) service. Salesforce access tokens can be used to authenticate and interact with Salesforce APIs.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Salesforce"
+      ],
+      "Examples": {
+         "Valid": [
+            "00mEsJdsNiHuli0!kqqGmYI.vuQk0D7skHMKlkNbVSN9YUwL22mWKKaSvw44fm2IMNgW3wT6DfjYFPcjrAwh1ZKowth0VLHnlBodtXhtl8i1FJ2v"
+         ],
+         "Invalid": [
+            "00mEsJdsNiHuli0!kqqGmYI.vuQk0D7skHMKlkNbVSN9YUwL22mWKKaSvw44fm2IMNgW3wT6DfjYFPcjrAwh1ZKowth0VLHnlBodtXhtl8i1FJ2"
+         ]
+      }
+   },
+   {
+      "Name": "Salesforce OAuth Client Secret",
+      "Regex": "^((3MVG9[0-9a-zA-Z._+/=]{80,251}))$",
+      "plural_name": false,
+      "Description": "Salesforce is a customer relationship management (CRM) platform that provides a suite of applications and a platform for custom development. Its APIs use OAuth 2.0, and credentials like the Consumer Key and Secret are used to grant applications access to an organization's data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Salesforce"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "3MVG9LqHAIJNnKtD9NRcqAetD_",
+               "B5evIFFoBDZ6lad0+s7ow_nwHJns7zdOA8OnCXvxLWxrTlR18ViNjfACXAsoKt.liqlhzyMf65T_PZaw=zcv2iEsMb0BiYeROVw7CnHKY.sXzTcecIzzPtyYFckKnyUwznh9"
+            ]
+         ],
+         "Invalid": []
+      }
+   },
+   {
+      "Name": "Salesforce Refresh Token",
+      "Regex": "(?i)^((5AEP861[a-zA-Z0-9._=]{80,}))$",
+      "plural_name": false,
+      "Description": "Salesforce is a customer relationship management (CRM) platform that provides a suite of applications and APIs. OAuth 2.0 refresh tokens are long-lived credentials that allow applications to obtain new access tokens without requiring user interaction. They enable continuous access to an organization's data and must be handled securely.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Salesforce"
+      ],
+      "Examples": {
+         "Valid": [
+            "5AEP861b8jjJqDlKBLDz5wPzC0L7HQOFO5blu9ILbNeyTME9wO41UBfbENosP3pktfysFE=26=8wF27J6XoxRF2iyUBI8JNUVDc9QcfBAiXMxaiqnrlZtiJy29.bgtef4eUgvwNkC7"
+         ],
+         "Invalid": []
+      }
+   },
+   {
+      "Name": "Serval API Key",
+      "Regex": "^((svl_secret_(pk|wk|mk)_([0-9A-Za-z]{43})([0-9A-Za-z]{6})))$",
+      "plural_name": false,
+      "Description": "Serval is a workflow automation platform for IT and security teams. API keys pair a client ID with a secret and can call the Serval public API or run self-hosted workers.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Serval"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "svl_",
+               "secret_pk_DsQ1zEDeoKYD5ap5MOxfiLX9UROsztHbsSGguccl5lz5rR3hJ"
+            ]
+         ],
+         "Invalid": [
+            [
+               "svl_",
+               "secret_pk_DsQ1zEDeoKYD5ap5MOxfiLX9UROsztHbsSGguccl5lz5rR3h"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "SonarCloud Token",
+      "Regex": "^((sqco_[A-Za-z0-9]{59}))$",
+      "plural_name": false,
+      "Description": "SonarCloud is a cloud-based code quality and security service. SonarCloud tokens can be used to access project analysis and quality reports.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "SonarCloud",
+         "Sonar"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sqco_",
+               "k4fYfLPHf6M8sGurFiz3Le8LhlMvyOuDDNXY5z3HagH60GWoMiwN6hOkDr4"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sqco_",
+               "k4fYfLPHf6M8sGurFiz3Le8LhlMvyOuDDNXY5z3HagH60GWoMiwN6hOkDr"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Sourcegraph Cody API Key",
+      "Regex": "^((slk_[a-f0-9]{64}))$",
+      "plural_name": false,
+      "Description": "Sourcegraph Cody is a tool for integrating code intelligence into your development workflow. The detected key is used for accessing Sourcegraph Cody services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Sourcegraph",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "slk_",
+               "006a6185dd89097b30f98647d0d541aebf1a6d96295a5f3577c8f94737e895a4"
+            ]
+         ],
+         "Invalid": [
+            [
+               "slk_",
+               "006a6185dd89097b30f98647d0d541aebf1a6d96295a5f3577c8f94737e895a"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "SpectralOps API Token",
+      "Regex": "^((spu-[a-z0-9]{32}))$",
+      "plural_name": false,
+      "Description": "SpectralOps is a DevSecOps platform for detecting secrets and misconfigurations. Spectral personal API tokens can be used to access and interact with Spectral services and resources.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "SpectralOps"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "spu-",
+               "m1rawqwrw44jrg25lzz0rr8bcu6f08l5"
+            ]
+         ],
+         "Invalid": [
+            [
+               "spu-",
+               "m1rawqwrw44jrg25lzz0rr8bcu6f08l"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Supabase Personal Access Token",
+      "Regex": "^((sbp_[a-z0-9]{40}))$",
+      "plural_name": false,
+      "Description": "Supabase is an open source Firebase alternative. Supabase tokens can be used to access and manage Supabase projects and data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Supabase"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sbp_",
+               "95l9h6wlkc56dsvvbpu0e5pab7ycfbjhcti1t8s7"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sbp_",
+               "95l9h6wlkc56dsvvbpu0e5pab7ycfbjhcti1t8s"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Tableau Personal Access Token",
+      "Regex": "^(([A-Za-z0-9+/]{22}==:[A-Za-z0-9]{32}))$",
+      "plural_name": false,
+      "Description": "Tableau is a data visualization and business intelligence platform. Personal Access Tokens (PATs) provide programmatic access to Tableau Server/Online APIs and can be used to authenticate applications and automate workflows.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Tableau"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "EZzK+",
+               "1+aVsu+Gk63JokGMr==:LOuiXKVrHsmQ7FZnehdid7pHupeLVAuz"
+            ]
+         ],
+         "Invalid": [
+            [
+               "EZzK+",
+               "1+aVsu+Gk63JokGMr==:LOuiXKVrHsmQ7FZnehdid7pHupeLVAu"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Tailscale API Key",
+      "Regex": "^(tskey-[a-z]+-[0-9A-Za-z_]+-[0-9A-Za-z_]+)$",
+      "plural_name": false,
+      "Description": "Tailscale is a zero-config VPN for building secure networks. Tailscale API keys can be used to authenticate and interact with the Tailscale API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Tailscale",
+         "Networking"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "tskey-",
+               "mdnrpslifcfwwjgzmorxjfdvjuyztktsqmjiiwqqnkmzjkdjwxcewzhkfnwpinowoavmwqpleezvlaucq-CGH-MqqTKwFfCRmXUo04CKzT65xOUWpeqTKypUbdNyJ7t54Bj1wLUpWZCYz6NGBxDP9f"
+            ]
+         ],
+         "Invalid": [
+            [
+               "Zskey-",
+               "mdnrpslifcfwwjgzmorxjfdvjuyztktsqmjiiwqqnkmzjkdjwxcewzhkfnwpinowoavmwqpleezvlaucq-CGH-MqqTKwFfCRmXUo04CKzT65xOUWpeqTKypUbdNyJ7t54Bj1wLUpWZCYz6NGBxDP9f"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "TruffleHog Enterprise Key",
+      "Regex": [
+         "^(thog-key-[0-9a-f]{16})$",
+         "^(thog-secret-[0-9a-f]{32})$"
+      ],
+      "plural_name": false,
+      "Description": "TruffleHog Enterprise is a tool for detecting and verifying secrets in your codebase. The keys and secrets detected can be used to access TruffleHog Enterprise services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "TruffleHog"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "thog-",
+               "key-11bb5f17dcd52565"
+            ],
+            [
+               "thog-",
+               "secret-ff06c3f92c245b20f7c7b5a0458fe513"
+            ]
+         ],
+         "Invalid": [
+            [
+               "thog-",
+               "key-11bb5f17dcd5256"
+            ],
+            [
+               "thog-",
+               "secret-ff06c3f92c245b20f7c7b5a0458fe51"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Ubidots API Token",
+      "Regex": "^((BBFF-[0-9a-zA-Z]{30}))$",
+      "plural_name": false,
+      "Description": "Ubidots is an IoT platform that provides tools to manage and analyze IoT devices. Ubidots tokens can be used to access and manipulate data from IoT devices.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Ubidots",
+         "IoT"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "BBFF-",
+               "DLJ70HPZrKXBCNmpi7wtGu98OwZ1ev"
+            ]
+         ],
+         "Invalid": [
+            [
+               "BBFF-",
+               "DLJ70HPZrKXBCNmpi7wtGu98OwZ1e"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Unkey Root Key",
+      "Regex": "^((unkey_[1-9A-HJ-NP-Za-km-z]{8}unkeyv1[1-9A-HJ-NP-Za-km-z]{42}))$",
+      "plural_name": false,
+      "Description": "Unkey is an API key platform. Root keys authenticate requests to the Unkey API for a workspace.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Unkey"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "unkey_",
+               "Jki2cb6eunkeyv1RpYtMUvWApfHWbKmNSarppdoaPu1Er5HCe1HHj4SAj"
+            ]
+         ],
+         "Invalid": [
+            [
+               "unkey_",
+               "Jki2cb6eunkeyv1RpYtMUvWApfHWbKmNSarppdoaPu1Er5HCe1HHj4SA"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Voiceflow API Key",
+      "Regex": "^((VF\\.(?:(?:DM|WS)\\.)?[a-fA-F0-9]{24}\\.[a-zA-Z0-9]{16}))$",
+      "plural_name": false,
+      "Description": "Voiceflow is an AI service designed to transact with customers. API keys may be used to access customer data.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Voiceflow"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "VF.",
+               "18f59DaE102eCb091c84ae0F.Ls6mvmZCvdq2RiLf"
+            ]
+         ],
+         "Invalid": [
+            [
+               "VF.",
+               "18f59DaE102eCb091c84ae0F.Ls6mvmZCvdq2RiL"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Webex Bot Token",
+      "Regex": "^(([a-zA-Z0-9]{64}_[a-zA-Z0-9]{4}_[a-zA-Z0-9]{8}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{12}))$",
+      "plural_name": false,
+      "Description": "Webex bot allows applications to interact with users in Webex spaces.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Webex",
+         "Cisco"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "vg0NJnkLBeHY0kmTNmWt9033AHRB1IpmzTPALGBoZk3DSkC9xhhdVs0lkzkqRkuL_",
+               "4ToT_WKzMmamL-CWS0-puax-ECIO-qGrY98Z0f54v"
+            ]
+         ],
+         "Invalid": [
+            [
+               "vg0NJnkLBeHY0kmTNmWt9033AHRB1IpmzTPALGBoZk3DSkC9xhhdVs0lkzkqRkuL_",
+               "4ToT_WKzMmamL-CWS0-puax-ECIO-qGrY98Z0f54"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Weights & Biases API Key",
+      "Regex": "^((wandb_v1_[A-Za-z0-9]{27}_[A-Za-z0-9]{49}))$",
+      "plural_name": false,
+      "Description": "",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Weights & Biases",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "wandb_",
+               "v1_LeWbDPOTnN8rc6hhDEbUwi3UWwD_BKY0f7mCfomIhofRorGdgn9XrkoTbZho5aputlCmc0MAehbXW"
+            ]
+         ],
+         "Invalid": [
+            [
+               "wandb_",
+               "v1_LeWbDPOTnN8rc6hhDEbUwi3UWwD_BKY0f7mCfomIhofRorGdgn9XrkoTbZho5aputlCmc0MAehbX"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "xAI API Key",
+      "Regex": "^((xai-[0-9a-zA-Z_]{80}))$",
+      "plural_name": false,
+      "Description": "xAI is an AI company with the mission of advancing scientific discovery and gaining a deeper understanding of our universe.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "xAI",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "xai-",
+               "Ji0opplcFxdCRhYk5Q93YZdNYGECSSdvTXdGt_CHYmLhPeLBJwCDv2fLSMjpTGiiNLFwAybxnvJINApw"
+            ]
+         ],
+         "Invalid": [
+            [
+               "xai-",
+               "Ji0opplcFxdCRhYk5Q93YZdNYGECSSdvTXdGt_CHYmLhPeLBJwCDv2fLSMjpTGiiNLFwAybxnvJINAp"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Zoho CRM API Token",
+      "Regex": "^((1000\\.[a-f0-9]{32}\\.[a-f0-9]{32}))$",
+      "plural_name": false,
+      "Description": "Zoho CRM is a platform for managing sales, marketing, and customer support. Zoho CRM API access tokens allow access to these services through their REST API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Zoho",
+         "Zoho CRM"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "1000.",
+               "9599c6eefabe798c1e14a87b2cda682e.707ba54c3452742b0f663968c9492a63"
+            ]
+         ],
+         "Invalid": [
+            [
+               "1000.",
+               "9599c6eefabe798c1e14a87b2cda682e.707ba54c3452742b0f663968c9492a6"
+            ]
+         ]
+      }
+   },
+   {
       "Name": "Azure Entra ID Client Secret",
       "Alternative Names": [
          "Azure AD Client Secret"
@@ -2620,6 +5362,331 @@
                "AiX8Q~",
                "UyPMwqMj526wQeMXOy7w5grDiHSTJA"
             ]
+         ]
+      }
+   },
+   {
+      "Name": "Auth0 Management API Token",
+      "Regex": "^((ey[a-zA-Z0-9._-]+))$",
+      "plural_name": false,
+      "Description": "Auth0 provides authentication and authorization as a service. Auth0 Management API tokens can be used to manage users, roles, permissions, and other aspects of the Auth0 service.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Auth0",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "eyoBHzb1NEVSClRn2L9KOLehj6XsFoix4cwkCSyxbFTLwWqbenKhvbSE1LQ1x.C"
+         ],
+         "Invalid": [
+            "ZyoBHzb1NEVSClRn2L9KOLehj6XsFoix4cwkCSyxbFTLwWqbenKhvbSE1LQ1x.C"
+         ]
+      }
+   },
+   {
+      "Name": "Auth0 OAuth Client Secret",
+      "Regex": "^(([a-zA-Z0-9_-]{64,}))$",
+      "plural_name": false,
+      "Description": "Auth0 is a service designed to handle authentication and authorization for users. Oauth API keys can be used to impersonate applications and other things related to Auth0's API",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Auth0",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "yHMaXa5GRLp0hIFOWvjCd3fF7p85vjygy055WeD5BpLd0a6zDsWfAQQX21nTeefNOTF5OJuVQSavrS3pzEkBm8HBgIETTiTfWUNVwRzvhRbBoFFYofmzKgiLKGq8EFaC0beK6c7mQ"
+         ],
+         "Invalid": []
+      }
+   },
+   {
+      "Name": "Azure Batch Account Key",
+      "Regex": "^([A-Za-z0-9+/=]{88})$",
+      "plural_name": false,
+      "Description": "Azure Batch is a cloud service that provides large-scale parallel and high-performance computing (HPC) applications efficiently in the cloud. Azure Batch account keys can be used to manage and control access to these resources.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "5cnBwHhyN26CW2ME5+",
+               "lhfsdSjsKVBmXU5N82Rw+pZef/dcTK5892uVh29QAHbslrlnMKlZAgUcdFIwjh2m2MlAGx"
+            ]
+         ],
+         "Invalid": [
+            [
+               "5cnBwHhyN26CW2ME5+",
+               "lhfsdSjsKVBmXU5N82Rw+pZef/dcTK5892uVh29QAHbslrlnMKlZAgUcdFIwjh2m2MlAG"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Azure Cosmos DB Key",
+      "Regex": "^(([A-Za-z0-9]{86}==))$",
+      "plural_name": false,
+      "Description": "Azure Cosmos DB is a globally distributed, multi-model database service offered by Microsoft. CosmosDB keys and connection string are used to connect with Cosmos DB.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft"
+      ],
+      "Examples": {
+         "Valid": [
+            "bax0uqNXENSfjVO6AehrgDbJ4xZymIp3SaYZgERR1PLzxomQHWMx6pENRL6BhBI70rXL2gbwf1L7axIYm0BKZv=="
+         ],
+         "Invalid": [
+            "bax0uqNXENSfjVO6AehrgDbJ4xZymIp3SaYZgERR1PLzxomQHWMx6pENRL6BhBI70rXL2gbwf1L7axIYm0BKZv="
+         ]
+      }
+   },
+   {
+      "Name": "Braintrust API Key",
+      "Regex": "^((sk-[A-Za-z0-9]{48}))$",
+      "plural_name": false,
+      "Description": "Braintrust is an AI evaluation and observability platform. Braintrust API keys can be used to access evaluation, observability, and AI development resources within the Braintrust platform.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Braintrust",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk-",
+               "ijpAdDFp8Q6j0r1iIOBN9wm2v7NUkGVMamRtobSoSTwYvPyX"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk-",
+               "ijpAdDFp8Q6j0r1iIOBN9wm2v7NUkGVMamRtobSoSTwYvPy"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "ElevenLabs API Key",
+      "Regex": "^(((?:sk)_[a-f0-9]{48}))$",
+      "plural_name": false,
+      "Description": "Elevenlabs is an AI-driven voice synthesis platform. Elevenlabs API keys can be used to access and manipulate voice synthesis features and services.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "ElevenLabs",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk_",
+               "af6b33b2b1e08cdaed373bcac21bbf28311ef58adf125930"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk_",
+               "af6b33b2b1e08cdaed373bcac21bbf28311ef58adf12593"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "OneLogin Client Secret",
+      "Regex": "(?i)^(secret[a-zA-Z0-9_' \"=]{0,20}([a-z0-9]{64}))$",
+      "plural_name": false,
+      "Description": "OneLogin is an identity and access management provider. OneLogin OAuth client IDs and secrets can be used to authenticate and authorize API requests.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "OneLogin"
+      ],
+      "Examples": {
+         "Valid": [
+            "secretYtxFSBPiMZZFDpMRWjvmsrxvz9vxfkhpcm3ebnwlglfsm75tyh6ejo55fm2t1e7yc2w8hn4fsuup8nl6x0"
+         ],
+         "Invalid": [
+            "ZecretYtxFSBPiMZZFDpMRWjvmsrxvz9vxfkhpcm3ebnwlglfsm75tyh6ejo55fm2t1e7yc2w8hn4fsuup8nl6x0"
+         ]
+      }
+   },
+   {
+      "Name": "Signable API Key",
+      "Regex": "(?i)^(([a-z]{2})signable)$",
+      "plural_name": false,
+      "Description": "Signable is a service used for electronic signatures. Signable tokens can be used to authenticate and access Signable's API services.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Signable"
+      ],
+      "Examples": {
+         "Valid": [
+            "fesignable"
+         ],
+         "Invalid": [
+            "fesignabl"
+         ]
+      }
+   },
+   {
+      "Name": "Zendesk Domain",
+      "Regex": "^([a-zA-Z-0-9]{3,25}\\.zendesk\\.com)$",
+      "plural_name": false,
+      "Description": "The address of a Zendesk help desk, e.g. acme.zendesk.com.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Zendesk",
+         "Bug Bounty"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "acme.",
+               "zendesk.com"
+            ]
+         ],
+         "Invalid": [
+            [
+               "acme.",
+               "zendesk.co"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Anypoint Platform Client ID",
+      "Regex": "^(([0-9a-z]{8}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{12}))$",
+      "plural_name": false,
+      "Description": "Anypoint is a unified platform that allows organizations to build and manage APIs and integrations. Anypoint credentials can be used to access and manipulate these integrations and API data.",
+      "Rarity": 0.6,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "MuleSoft"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "x8oc4jql-",
+               "lhi9-xvsy-pea6-xq75umwbmo8o"
+            ]
+         ],
+         "Invalid": [
+            [
+               "x8oc4jql-",
+               "lhi9-xvsy-pea6-xq75umwbmo8"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "SparkPost API Key",
+      "Regex": "^(([a-zA-Z0-9]{40}))$",
+      "plural_name": false,
+      "Description": "Sparkpost is an email delivery service. Sparkpost API keys can be used to send and manage emails through Sparkpost's API.",
+      "Rarity": 0.6,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "SparkPost",
+         "Email",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "vMDw86iGEKv9RM5eqh6PUr27eeCSmrsuh9SAt654"
+         ],
+         "Invalid": [
+            "vMDw86iGEKv9RM5eqh6PUr27eeCSmrsuh9SAt65"
+         ]
+      }
+   },
+   {
+      "Name": "Trello API Key",
+      "Regex": "^(([a-zA-Z-0-9]{64}))$",
+      "plural_name": false,
+      "Description": "Trello is a collaboration tool that organizes your projects into boards. Trello API keys can be used to access and modify data within Trello.",
+      "Rarity": 0.6,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Trello",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "607r17vlHyTFgoxlududv9Z4EoIOVKJRgFiFThnTVfRWzUMunHMOVAolzBRavH2Z"
+         ],
+         "Invalid": [
+            "607r17vlHyTFgoxlududv9Z4EoIOVKJRgFiFThnTVfRWzUMunHMOVAolzBRavH2"
+         ]
+      }
+   },
+   {
+      "Name": "WePay API Key",
+      "Regex": "^(([0-9]{6}))$",
+      "plural_name": false,
+      "Description": "WePay is an online payment service provider. WePay API keys can be used to process payments and access account information.",
+      "Rarity": 0.5,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "WePay",
+         "Finance",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "437560"
+         ],
+         "Invalid": [
+            "43756"
          ]
       }
    }

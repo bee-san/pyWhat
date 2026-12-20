@@ -118,6 +118,11 @@ Python package is a layer over the crate with pyWhat 5's API, and no dependencie
   Bluesky DIDs); the routable forms of GitLab tokens and Notion's `ntn_` tokens. The validators
   `bech32`, `bip32-extended-key`, `bitcoin-wif`, `iban`, `orcid` and `isbn-13` check their
   checksums.
+- 140 regexes from TruffleHog's detectors: 110 cloud and SaaS tokens, and 30 URLs, domains and
+  connection strings (FTP, LDAP, SQL Server, Azure OpenAI and API Management endpoints, and the
+  domains of Aha, ClickHelp, Couchbase, Datadog, Deputy, Duo, Fibery, Freshdesk, HashiCorp
+  Cloud, Hasura, InvoiceOcean, Kanban Tool, LiveAgent, Loggly, Mite, OpenVPN, Sauce Labs,
+  SignalWire, Sumo Logic, Tines, User.com and ZulipChat).
 - `NOTICE`, with the source and licence of the data pyWhat ships (#303).
 
 ### Fixed (since 5.1.0)
