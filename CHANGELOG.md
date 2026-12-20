@@ -1,9 +1,16 @@
 # Changelog
 
+## 6.0.0-alpha.2 (2026-12-20)
+
+- `--verify` checks 45 more services, not only Google API keys (#325).
+- The name of the secrets detector database is gone from the data, docs and tests; the regexes,
+  examples and source rows stay (#326).
+- A GitHub Pages site, https://bee-san.github.io/pyWhat/, with the WebAssembly demo (#327).
+
 ## 6.0.0 (unreleased)
 
-The first alpha, 6.0.0-alpha.1, is on crates.io (2026-12-20) with everything below; 6.0.0a1 on
-PyPI will be the same commit. docs/releasing.md says how pyWhat is released.
+The alphas, 6.0.0-alpha.1 and 6.0.0-alpha.2, are on crates.io (2026-12-20) with everything
+below; 6.0.0a1 on PyPI will be the same commit. docs/releasing.md says how pyWhat is released.
 
 pyWhat 6 is written in Rust: the crate `pywhat` is the search, the filters, the processors and
 the `pywhat` and `what` commands, with the same options and output, several times faster. The
