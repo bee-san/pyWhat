@@ -1,1 +1,218 @@
-[]
+[
+   {
+      "Name": "Discord Invite Link",
+      "Alternative Names": [
+         "Discord Invite"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:www\\.)?(?:discord\\.gg|discord(?:app)?\\.com/invite)/[a-z0-9-]{2,32})$",
+      "plural_name": false,
+      "Description": "An invite to a Discord server.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Discord",
+         "Messaging"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://discord.gg/abcDEF12",
+            "discord.com/invite/rust-lang"
+         ],
+         "Invalid": [
+            "https://discord.gg/",
+            "https://discord.com/channels/1/2"
+         ]
+      }
+   },
+   {
+      "Name": "Telegram Link",
+      "Regex": "(?i)^((?:https?://)?(?:t|telegram)\\.me/(?:\\+[a-z0-9_-]{16}|joinchat/[a-z0-9_-]{16,22}|[a-z][a-z0-9_]{3,31})(?:/[0-9]+)?)$",
+      "plural_name": false,
+      "Description": "A link to a Telegram user, channel, group, invite or message.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Telegram",
+         "Messaging"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://t.me/durov",
+            "t.me/+AbCdEfGhIjKlMnOp",
+            "https://t.me/telegram/123"
+         ],
+         "Invalid": [
+            "https://t.me/ab",
+            "https://t.me/"
+         ]
+      }
+   },
+   {
+      "Name": "WhatsApp Click To Chat Link",
+      "Regex": "(?i)^((?:https?://)?(?:wa\\.me/|(?:api|web)\\.whatsapp\\.com/send/?\\?phone=)\\+?[0-9]{7,15}(?:[?&][^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A WhatsApp link that opens a chat with a phone number, which is in the link.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "WhatsApp",
+         "Messaging",
+         "Phone"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://wa.me/447700900123",
+            "https://api.whatsapp.com/send?phone=15551234567&text=hi"
+         ],
+         "Invalid": [
+            "https://wa.me/123",
+            "https://wa.me/"
+         ]
+      }
+   },
+   {
+      "Name": "WhatsApp Group Invite Link",
+      "Regex": "(?i)^((?:https?://)?chat\\.whatsapp\\.com/(?:invite/)?[a-z0-9]{20,24})$",
+      "plural_name": false,
+      "Description": "An invite to a WhatsApp group.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "WhatsApp",
+         "Messaging"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://chat.whatsapp.com/y3Fb4krqIxHcGMza86SF60"
+         ],
+         "Invalid": [
+            "https://chat.whatsapp.com/gZNlXbN4qJ",
+            "https://chat.whatsapp.com/"
+         ]
+      }
+   },
+   {
+      "Name": "Nostr Public Key",
+      "Regex": "^(npub1[02-9ac-hj-np-z]{58})$",
+      "Validator": "bech32",
+      "plural_name": false,
+      "Description": "The public key of a Nostr account, which identifies it (NIP-19).",
+      "Rarity": 1,
+      "URL": "https://njump.me/",
+      "Tags": [
+         "Identifiers",
+         "Nostr"
+      ],
+      "Examples": {
+         "Valid": [
+            "npub1nsverzfyd3mne3yaak886970uk40d5xe6jz70j7y2hs45qwy9kcsljrj5m"
+         ],
+         "Invalid": [
+            "npub1nsverzfyd3mne3yaak886970uk40d5xe6jz70j7y2hs45qwyXkcsljrj5m",
+            "npub1nsverzfyd3mne3yaak886970uk40d5xe6jz70j7y2hs45qwy9kcsljrj5"
+         ]
+      }
+   },
+   {
+      "Name": "Nostr Private Key",
+      "Regex": "^(nsec1[02-9ac-hj-np-z]{58})$",
+      "Validator": "bech32",
+      "plural_name": false,
+      "Description": "The private key of a Nostr account (NIP-19): whoever has it can post as the account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "Bug Bounty",
+         "Nostr"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "nsec1",
+               "74370qxueznxs8htunwwkdtr8waanwvawkey588hm7vyk3vsyvznkfxpyh"
+            ]
+         ],
+         "Invalid": [
+            [
+               "nsec1",
+               "74370qxueznxs8htunwwkdtr8waanwvawkey588hm7vyk3vs9vznkfxpyh"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Bluesky DID",
+      "Regex": "^(did:plc:[a-z2-7]{24})$",
+      "plural_name": false,
+      "Description": "The decentralized identifier (did:plc) of a Bluesky / AT Protocol account, which stays the same when the handle changes.",
+      "Rarity": 1,
+      "URL": "https://bsky.app/profile/",
+      "Tags": [
+         "Identifiers",
+         "Bluesky"
+      ],
+      "Examples": {
+         "Valid": [
+            "did:plc:dxwic44344fpzgwnrprjmkyd"
+         ],
+         "Invalid": [
+            "did:plc:ma7dwuagrmjelibdgxn6i5r",
+            "did:web:example.com"
+         ]
+      }
+   },
+   {
+      "Name": "Fediverse Handle",
+      "Alternative Names": [
+         "Mastodon Handle"
+      ],
+      "Regex": "^(@[A-Za-z0-9_]{1,30}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63})$",
+      "plural_name": false,
+      "Description": "The handle of an account on Mastodon or another ActivityPub server: @user@server.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Mastodon",
+         "Fediverse"
+      ],
+      "Examples": {
+         "Valid": [
+            "@Gargron@mastodon.social",
+            "@user_1@fosstodon.org"
+         ],
+         "Invalid": [
+            "user@mastodon.social",
+            "@user@localhost"
+         ]
+      }
+   },
+   {
+      "Name": "Matrix User ID",
+      "Regex": "^(@[a-z0-9._=/+-]{1,255}:(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,63}(?::[0-9]{1,5})?)$",
+      "plural_name": false,
+      "Description": "The ID of a user of Matrix, the decentralised chat protocol: @localpart:server.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Matrix",
+         "Messaging"
+      ],
+      "Examples": {
+         "Valid": [
+            "@alice:matrix.org",
+            "@bob.smith:example.com:8448"
+         ],
+         "Invalid": [
+            "alice:matrix.org",
+            "@Alice:matrix.org"
+         ]
+      }
+   }
+]

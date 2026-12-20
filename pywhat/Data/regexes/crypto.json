@@ -1,1 +1,219 @@
-[]
+[
+   {
+      "Name": "Tron (TRX) Wallet Address",
+      "Regex": "^(T[1-9A-HJ-NP-Za-km-z]{33})$",
+      "Validator": "base58check",
+      "plural_name": false,
+      "Description": "A Tron address: Base58Check of the version byte 0x41 and a 20 byte hash.",
+      "Rarity": 1,
+      "URL": "https://tronscan.org/#/address/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Tron Wallet",
+         "Tron"
+      ],
+      "Examples": {
+         "Valid": [
+            "TY2tiJNxjwTmjcuYUYb8ukfzmTcYgUph7f",
+            "TUiPGeWVdHgkfTUPc2zit4aZUNojpU5Y9D"
+         ],
+         "Invalid": [
+            "TY2tiJNxjwTmjcuYUYb8ukfzmTcYgUph71",
+            "TY2tiJNxjwTmjcuYUYb8ukfzmTcYgUph7"
+         ]
+      }
+   },
+   {
+      "Name": "Cosmos (ATOM) Wallet Address",
+      "Regex": "^(cosmos1[02-9ac-hj-np-z]{38})$",
+      "Validator": "bech32",
+      "plural_name": false,
+      "Description": "A Cosmos Hub address: Bech32 with the prefix cosmos.",
+      "Rarity": 1,
+      "URL": "https://www.mintscan.io/cosmos/address/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Cosmos Wallet",
+         "Cosmos"
+      ],
+      "Examples": {
+         "Valid": [
+            "cosmos177z3847yeknq2e3g8tjvd0q50hfjqdm3rwjs7x"
+         ],
+         "Invalid": [
+            "cosmos177z3847yeknq2e3g8tjvd0q50hfjpdm3rwjs7x",
+            "cosmos177z3847yeknq2e3g8tjvd0q50hfjqdm3rwjs7"
+         ]
+      }
+   },
+   {
+      "Name": "Cardano (ADA) Wallet Address",
+      "Regex": "^(addr(?:_test)?1[02-9ac-hj-np-z]{53,110})$",
+      "Validator": "bech32",
+      "plural_name": false,
+      "Description": "A Shelley-era Cardano address: Bech32 with the prefix addr (addr_test on testnets).",
+      "Rarity": 1,
+      "URL": "https://cardanoscan.io/address/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Cardano Wallet",
+         "Cardano"
+      ],
+      "Examples": {
+         "Valid": [
+            "addr1c0jk60ww4w6pq0gm2kffh83g5qzg8s33anhk627t9tsz58lqalktnxkdffklce6sr8gdg6z57vx93aug3w57h22gjdecq3adxv",
+            "addr102veuwdzks50edfzaxtykjsd025adarhpg4jupwd7sp9hh0smg2na"
+         ],
+         "Invalid": [
+            "addr1c0jk60ww4w6pq0gm2kffh83g5qzg8s33anhk627t9tsz58lqalktnxkdffklce6sr8gdg6z57vx93aug3w57h22gndecq3adxv",
+            "addr1r2pthp7cv66xc6gwfjsnkegc4kwxwx4qxfvyagnp"
+         ]
+      }
+   },
+   {
+      "Name": "Lightning Network Invoice",
+      "Regex": "(?i)^((?:lnbc|lntbs|lntb|lnbcrt|lnsb)[0-9]*[munp]?1[02-9ac-hj-np-z]{100,})$",
+      "Validator": "bech32",
+      "plural_name": false,
+      "Description": "A BOLT 11 payment request of Bitcoin's Lightning Network: the amount, the payee and the payment hash, in Bech32.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Finance",
+         "Bitcoin",
+         "Lightning Network"
+      ],
+      "Examples": {
+         "Valid": [
+            "lnbc25m1f82e2us6zu548n6shflk8etwlua043wtp4yhpgy43pl4h0qmq8cf46lrsgfmv8d3hry4fxxeh2snzw5x9ljhss2qx46hcrwhyc8rm2c36ntpa0jv54rqsptylntsvzxjmwz9p03zxux02hc7ygu5a7xme55gm3j533kadesyvd7sph3c20hha4ftqnyhxvxzqqyt59phpddje4",
+            "LNBC25M1F82E2US6ZU548N6SHFLK8ETWLUA043WTP4YHPGY43PL4H0QMQ8CF46LRSGFMV8D3HRY4FXXEH2SNZW5X9LJHSS2QX46HCRWHYC8RM2C36NTPA0JV54RQSPTYLNTSVZXJMWZ9P03ZXUX02HC7YGU5A7XME55GM3J533KADESYVD7SPH3C20HHA4FTQNYHXVXZQQYT59PHPDDJE4"
+         ],
+         "Invalid": [
+            "lnbc25m1f82e2us6zu548n6shflk8etwlua043wtp4yhpgy43pl4h0qmq8cf46lrsgfmv8d3hry4fxxeh2snzw5x9ljhss2qx46hcrwhyc8rm2c36ntpa0jv54rqsptylntsvzxjmwz9p03zxux02hc7ygu5a7xme55gm3j533kadesyvd7sph3c20hha4ftqnyhxvxzqqyt49phpddje4",
+            "lnbc16cs2u2k9mrad0rnsapteu2jdtvp03yl3txrn0jxqyltu9ntg8s"
+         ]
+      }
+   },
+   {
+      "Name": "LNURL",
+      "Regex": "(?i)^(lnurl1[02-9ac-hj-np-z]{50,})$",
+      "Validator": "bech32",
+      "plural_name": false,
+      "Description": "A Bech32-encoded URL of the LNURL protocols of the Lightning Network (pay, withdraw, auth).",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Finance",
+         "Bitcoin",
+         "Lightning Network",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            "LNURL1GW86XP3CXYC3DAVZAZY28LX98CGV5ULDWRFP69MU4D69EFNUSS9MLSTNCUKK5V93NY0SCWWANJ4SAADNEZEKJVP3Y935H3ZPLSWM7XT50YCRMREVYC0QG82ELF2Z8F"
+         ],
+         "Invalid": [
+            "LNURL1GW86XP3CXYC3DAVZAZY28LX98CGV5ULDWRFP69MU4D69EFNUSS9MLSTNCUKK5V93NY0SCWWANJ4SAADNEZEKJVP3Y935H3ZPLSWM7XT50YCRMREVYC0QF82ELF2Z8F",
+            "LNURL1GW86XP3CXYC3DAVZAZY28LX98CGV5ULDWRFP69MU4D69EFNUSS9MLSTNCUKK5V93NY0SCWWANJ4SAADNEZEKJVP3Y935H3ZPLSWM7XT50YCRMREVYC0QG82ELF2Z8"
+         ]
+      }
+   },
+   {
+      "Name": "Bitcoin Extended Public Key",
+      "Alternative Names": [
+         "XPUB"
+      ],
+      "Regex": "^((?:xpub|ypub|zpub|Ypub|Zpub|tpub|upub|vpub|Upub|Vpub)[1-9A-HJ-NP-Za-km-z]{107,108})$",
+      "Validator": "bip32-extended-key",
+      "plural_name": false,
+      "Description": "A BIP 32 extended public key (xpub, ypub, zpub): it derives every address of a wallet account, so it reveals the account's whole history.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Finance",
+         "Bitcoin",
+         "Cryptocurrency Wallet"
+      ],
+      "Examples": {
+         "Valid": [
+            "xpub9Nsu73zELiJ7T1MicdLAb899DtW6xgVQVKZNK5sYNokQVNjXEsbDzgsDiNSQW9rLjvtkXJpyBbNK2R9Nz3gDLg6TfzQKaozezM7MAQ961yU",
+            "zpubERwZbyUuKn3cWNdtrqAeL7ihXt61aQpxRop7XHsYKhwRXaFFTW8m1AG68q4eUzzaNDPy5SbkMHWfBB5i3X7VCyfDqx8iYbygpnR9GqnUvEv"
+         ],
+         "Invalid": [
+            "xpub9Nsu73zELiJ7T1MicdLAb899DtW6xgVQVKZNK5sYNokQVNjXEsbDzgsDiNSQW9rLjvtkXJpyBbNK2R9Nz3gDLg6TfzQKaozezM7MAQ961y1",
+            "xpub9Nsu73zELiJ7T1MicdLAb899DtW6xgVQVKZNK5sYNokQVNjXEsbDzgsDiNSQW9rLjvtkXJpyBbNK2R9Nz3gDLg6TfzQKaozezM7MAQ961y"
+         ]
+      }
+   },
+   {
+      "Name": "Bitcoin Extended Private Key",
+      "Alternative Names": [
+         "XPRV"
+      ],
+      "Regex": "^((?:xprv|yprv|zprv|Yprv|Zprv|tprv|uprv|vprv|Uprv|Vprv)[1-9A-HJ-NP-Za-km-z]{107,108})$",
+      "Validator": "bip32-extended-key",
+      "plural_name": false,
+      "Description": "A BIP 32 extended private key (xprv): it controls every address of a wallet, so whoever has it can spend everything in it.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Finance",
+         "Bitcoin",
+         "Credentials",
+         "Bug Bounty"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "xprv",
+               "HL4WQwh5dHa3cHcixZ7E6peEh21gsaqhw6FxkdmoW7GVMD4FUYx9fV7EvNRNEgNUR2YC5y4Tmfhov5zCA5mcufV2VGWWfBbaiyqVubBeYdc"
+            ]
+         ],
+         "Invalid": [
+            [
+               "xprv",
+               "HL4WQwh5dHa3cHcixZ7E6peEh21gsaqhw6FxkdmoW7GVMD4FUYx9fV7EvNRNEgNUR2YC5y4Tmfhov5zCA5mcufV2VGWWfBbaiyqVubBeYd1"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Bitcoin Private Key (WIF)",
+      "Alternative Names": [
+         "WIF"
+      ],
+      "Regex": "^(5[HJK][1-9A-HJ-NP-Za-km-z]{49}|[KL][1-9A-HJ-NP-Za-km-z]{51})$",
+      "Validator": "bitcoin-wif",
+      "plural_name": false,
+      "Description": "A Bitcoin private key in Wallet Import Format: whoever has it can spend the coins of its address.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Finance",
+         "Bitcoin",
+         "Credentials",
+         "Bug Bounty"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "5J",
+               "HRPeY3H5AYqTvcoH3312Fvxjd8mAz8YH2o5N9SABTKrsoy3qv"
+            ],
+            [
+               "L2",
+               "YqdwVmGsFA3beXsYP3oNA8iQhQ9p1WMa499Ju4XG3ev9Wr6zbw"
+            ]
+         ],
+         "Invalid": [
+            [
+               "L2",
+               "YqdwVmGsFA3beXsYP3oNA8iQhQ9p1WMa499Ju4XG3ev9Wr6zb1"
+            ]
+         ]
+      }
+   }
+]

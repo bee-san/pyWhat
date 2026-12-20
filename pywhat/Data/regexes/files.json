@@ -1,1 +1,126 @@
-[]
+[
+   {
+      "Name": "Windows Registry Key",
+      "Alternative Names": [
+         "Registry Key"
+      ],
+      "Regex": "(?i)^((?:HKEY_(?:LOCAL_MACHINE|CURRENT_USER|CLASSES_ROOT|USERS|CURRENT_CONFIG|PERFORMANCE_DATA)|HKLM|HKCU|HKCR|HKU|HKCC)(?:\\\\[A-Za-z0-9_.{}()$@&+-]+(?: [A-Za-z0-9_.{}()$@&+-]+)*)+\\\\?)$",
+      "plural_name": false,
+      "Description": "The path of a key in the Windows registry, which malware uses to persist (Run keys, services).",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Windows",
+         "Registry",
+         "Malware"
+      ],
+      "Examples": {
+         "Valid": [
+            "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+            "HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon"
+         ],
+         "Invalid": [
+            "HKEY_LOCAL\\SOFTWARE",
+            "C:\\Windows\\System32"
+         ]
+      }
+   },
+   {
+      "Name": "OCI Content Digest",
+      "Alternative Names": [
+         "Docker Image Digest"
+      ],
+      "Regex": "^(sha256:[a-f0-9]{64}|sha512:[a-f0-9]{128})$",
+      "plural_name": false,
+      "Description": "The digest of a container image, layer or manifest (Docker, OCI): it pins the exact content.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Docker",
+         "Container"
+      ],
+      "Examples": {
+         "Valid": [
+            "sha256:a198994fc1c23e74e91751c1b0a1421a4d435cacc86f50f0515297e74a672466",
+            "sha512:9b1f8f6199a767f8a16b64c996f1198ac949e9ccba5dadfee83f9df5caff7742a4c2e4261af795e84c2e526c3f504557ef6330295e7d4e2412e81b1b51c7d280"
+         ],
+         "Invalid": [
+            "sha256:7056d8e812de7696c98383849944b12acd5817546d98aa1f0c0dfac7a311332",
+            "md5:5c148cec3af236ea188c88c96a58e021"
+         ]
+      }
+   },
+   {
+      "Name": "Defanged URL",
+      "Regex": "(?i)^(h(?:xx|\\*\\*)ps?(?:\\[:\\]|:)//[^\\s]+)$",
+      "plural_name": false,
+      "Description": "A URL that was defanged (hxxp, [:]) so that it can't be clicked, as threat reports write malicious URLs.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Networking",
+         "URL",
+         "Malware",
+         "Threat Intelligence"
+      ],
+      "Examples": {
+         "Valid": [
+            "hxxps://evil[.]example[.]com/payload.exe",
+            "hxxp[:]//198.51.100[.]7/x"
+         ],
+         "Invalid": [
+            "https://example.com",
+            "hxx://example.com"
+         ]
+      }
+   },
+   {
+      "Name": "Defanged IPv4 Address",
+      "Regex": "^((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\[\\.\\](?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(?:\\.|\\[\\.\\])(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(?:\\.|\\[\\.\\])(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])|(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\[\\.\\](?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(?:\\.|\\[\\.\\])(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])|(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\[\\.\\](?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))$",
+      "plural_name": false,
+      "Description": "An IPv4 address that was defanged ([.]) so that it can't be clicked, as threat reports write malicious addresses.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Networking",
+         "IP",
+         "IPv4",
+         "Malware",
+         "Threat Intelligence"
+      ],
+      "Examples": {
+         "Valid": [
+            "198.51.100[.]7",
+            "203[.]0[.]113[.]42"
+         ],
+         "Invalid": [
+            "198.51.100.7",
+            "198.51.100[.]256"
+         ]
+      }
+   },
+   {
+      "Name": "Defanged Domain Name",
+      "Regex": "(?i)^((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.|\\[\\.\\]))*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\[\\.\\][a-z]{2,63})$",
+      "plural_name": false,
+      "Description": "A domain name that was defanged ([.]) so that it can't be clicked, as threat reports write malicious domains.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Networking",
+         "Malware",
+         "Threat Intelligence"
+      ],
+      "Examples": {
+         "Valid": [
+            "evil[.]example[.]com",
+            "login.example-bank[.]xyz"
+         ],
+         "Invalid": [
+            "example.com",
+            "evil[.]"
+         ]
+      }
+   }
+]

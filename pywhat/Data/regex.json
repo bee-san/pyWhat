@@ -2110,7 +2110,10 @@
    },
    {
       "Name": "Notion Integration Token",
-      "Regex": "(?i)^((secret_)([a-zA-Z0-9]{43}))$",
+      "Regex": [
+         "(?i)^((secret_)([a-zA-Z0-9]{43}))$",
+         "^(ntn_[0-9]{11}[A-Za-z0-9]{35})$"
+      ],
       "plural_name": false,
       "Description": "A Notion API integration's internal integration token.",
       "Rarity": 0.8,
@@ -2122,7 +2125,11 @@
       ],
       "Examples": {
          "Valid": [
-            "secret_n2ZeRrMx743JQ5wiucZ0DBEe47opfKubUp22N0wIrOy"
+            "secret_n2ZeRrMx743JQ5wiucZ0DBEe47opfKubUp22N0wIrOy",
+            [
+               "ntn_",
+               "2917034236663FfkCzJr4i0B3JrTAwR4y9ojfljoQoaF1L"
+            ]
          ],
          "Invalid": []
       }

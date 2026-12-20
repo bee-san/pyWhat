@@ -1,1 +1,93 @@
-[]
+[
+   {
+      "Name": "Tor Onion Service Address",
+      "Alternative Names": [
+         "Onion Address"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:[a-z0-9-]+\\.)*[a-z2-7]{56}\\.onion(?::[0-9]{1,5})?(?:/[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "The address of a version 3 Tor onion service, which only Tor reaches.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Networking",
+         "URL",
+         "Tor"
+      ],
+      "Examples": {
+         "Valid": [
+            "wvj5znaztht22rst3oggjvvciaruzxviyyuqxtlndkvjsbgyqkvufljs.onion",
+            "http://www.wvj5znaztht22rst3oggjvvciaruzxviyyuqxtlndkvjsbgyqkvufljs.onion/index.html"
+         ],
+         "Invalid": [
+            "wvj5znaztht22rst3oggjvvciaruzxviyyuqxtlndkvjsbgyqkvuflj.onion",
+            "wvj5znaztht22rst3oggjvvciaruzxviyyuqxtlndkvjsbgyqkvufljs.onion.com"
+         ]
+      }
+   },
+   {
+      "Name": "Magnet URI",
+      "Alternative Names": [
+         "Magnet Link"
+      ],
+      "Regex": "(?i)^(magnet:\\?(?:[a-z.0-9]+=[^&\\s]*&)*xt=urn:(?:btih:(?:[a-f0-9]{40}|[a-z2-7]{32})|btmh:1220[a-f0-9]{64})(?:&[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A magnet link of a BitTorrent swarm, by its info hash.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Networking",
+         "URL",
+         "BitTorrent"
+      ],
+      "Examples": {
+         "Valid": [
+            "magnet:?xt=urn:btih:e9930dd3c5f06c2072f52ec3a764a4da1c2b1c44&dn=example.iso",
+            "magnet:?dn=x&xt=urn:btmh:122042d945cc02f7ff3ffcc9ba3cb54f3c1998f1933e2f5cad96820fc7471082e6c5",
+            "magnet:?xt=urn:btih:JED42ACCWYRRRHRLFUSYUFT4FWIC75MT"
+         ],
+         "Invalid": [
+            "magnet:?xt=urn:btih:996e97dbb58d7f0b0c4b36c2a651776cf2b47c2",
+            "magnet:?dn=x&tr=udp://t:80"
+         ]
+      }
+   },
+   {
+      "Name": "Database Connection String With Credentials",
+      "Alternative Names": [
+         "Database URL With Password"
+      ],
+      "Regex": "(?i)^((?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\\+srv)?|rediss?|amqps?|mssql|sqlserver|clickhouse|cockroachdb|jdbc:[a-z0-9]+)://[^:@/\\s]+:[^@\\s/]+@[^\\s/@]+(?:/[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "The URL of a database or message broker with a username and password in it.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "Bug Bounty",
+         "Networking",
+         "URL",
+         "Database"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "postgresql://app:",
+               "s3cr3t-pass@db.example.com:5432/app?sslmode=require"
+            ],
+            [
+               "mongodb+srv://admin:",
+               "hunter2@cluster0.example.net/test"
+            ],
+            [
+               "redis://default:",
+               "pa55w0rd@127.0.0.1:6379/0"
+            ]
+         ],
+         "Invalid": [
+            "postgresql://db.example.com:5432/app",
+            "https://user:pass@example.com/"
+         ]
+      }
+   }
+]

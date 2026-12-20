@@ -119,6 +119,15 @@ Python package is a layer over the crate with pyWhat 5's API, and no dependencie
 - Regexes based on gf's patterns (#273) and on the regex101 library (#276), What3Words
   addresses (#265), YouTube links in all common formats (#282), the Italian Fiscal Code (#243),
   and lists of regexes in regex.json (#244).
+- 95 regexes in the area files: 55 cloud and SaaS tokens (gitleaks v8.30.1), 8 cryptocurrency
+  formats (Tron, Cosmos and Cardano addresses, Lightning invoices, LNURL, BIP 32 extended keys,
+  WIF private keys), 6 CTF flag formats, onion addresses, magnet links and database URLs with
+  passwords, 9 IDs (CVE, GHSA, CWE, arXiv, ORCID, IBAN, ISBN-13, UK National Insurance number,
+  Steam ID), registry keys, OCI digests and defanged indicators, and 9 social and messaging
+  formats (Discord, Telegram and WhatsApp links, fediverse handles, Matrix IDs, Nostr keys,
+  Bluesky DIDs); the routable forms of GitLab tokens and Notion's `ntn_` tokens. The validators
+  `bech32`, `bip32-extended-key`, `bitcoin-wif`, `iban`, `orcid` and `isbn-13` check their
+  checksums.
 - `NOTICE`, with the source and licence of the data pyWhat ships (#303).
 
 ### Fixed (since 5.1.0)

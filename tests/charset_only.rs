@@ -72,6 +72,12 @@ const AREAS_BY_HAND: &[(&str, bool, &str)] = &[
     // --- crypto ---
     // --- end crypto ---
     // --- cloud ---
+    (
+        "Sentry Organization Auth Token",
+        false,
+        "its two Base64 runs of up to 200 characters make the DFA too large, but every match \
+         starts with the literal sntrys_eyJpYXQiO, which random strings of these alphabets don't",
+    ),
     // --- end cloud ---
     // --- ctf ---
     // --- end ctf ---
@@ -152,6 +158,9 @@ fn area_validator_factor(validator: &str, alphabet: &str) -> Option<f64> {
     let _ = alphabet;
     match validator {
         // --- crypto ---
+        // A 30 bit BCH checksum; mixed-case strings fail too
+        "bech32" => Some(2f64.powi(-30)),
+        "bip32-extended-key" | "bitcoin-wif" => Some(2f64.powi(-32)),
         // --- end crypto ---
         // --- cloud ---
         // --- end cloud ---
@@ -160,6 +169,9 @@ fn area_validator_factor(validator: &str, alphabet: &str) -> Option<f64> {
         // --- network ---
         // --- end network ---
         // --- ids ---
+        "iban" => Some(1.0 / 97.0),
+        "orcid" => Some(1.0 / 11.0),
+        "isbn-13" => Some(0.1),
         // --- end ids ---
         // --- files ---
         // --- end files ---

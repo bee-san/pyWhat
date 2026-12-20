@@ -1,1 +1,240 @@
-[]
+[
+   {
+      "Name": "CVE Identifier",
+      "Alternative Names": [
+         "CVE ID"
+      ],
+      "Regex": "(?i)^(CVE-[0-9]{4}-[0-9]{4,7})$",
+      "plural_name": false,
+      "Description": "The identifier of a publicly known vulnerability in the CVE list.",
+      "Rarity": 1,
+      "URL": "https://www.cve.org/CVERecord?id=",
+      "Tags": [
+         "Identifiers",
+         "CVE",
+         "Vulnerability",
+         "Bug Bounty"
+      ],
+      "Examples": {
+         "Valid": [
+            "CVE-2021-44228",
+            "cve-2014-0160"
+         ],
+         "Invalid": [
+            "CVE-2021-442",
+            "CVE-21-44228"
+         ]
+      }
+   },
+   {
+      "Name": "GitHub Security Advisory Identifier",
+      "Alternative Names": [
+         "GHSA ID"
+      ],
+      "Regex": "^(GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})$",
+      "plural_name": false,
+      "Description": "The identifier of an advisory in the GitHub Advisory Database.",
+      "Rarity": 1,
+      "URL": "https://github.com/advisories/",
+      "Tags": [
+         "Identifiers",
+         "Vulnerability",
+         "GitHub",
+         "Bug Bounty"
+      ],
+      "Examples": {
+         "Valid": [
+            "GHSA-jfh8-c2jp-5v3q",
+            "GHSA-xxxx-2345-mmmm"
+         ],
+         "Invalid": [
+            "GHSA-jfh8-c2jp-5v3",
+            "GHSA-jfh8-c2jp-5v3a"
+         ]
+      }
+   },
+   {
+      "Name": "CWE Identifier",
+      "Alternative Names": [
+         "CWE ID"
+      ],
+      "Regex": "(?i)^(CWE-[0-9]{1,4})$",
+      "plural_name": false,
+      "Description": "The identifier of a weakness type in MITRE's Common Weakness Enumeration.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Vulnerability"
+      ],
+      "Examples": {
+         "Valid": [
+            "CWE-79",
+            "CWE-1321"
+         ],
+         "Invalid": [
+            "CWE-",
+            "CWE-12345"
+         ]
+      }
+   },
+   {
+      "Name": "arXiv Identifier",
+      "Alternative Names": [
+         "arXiv ID"
+      ],
+      "Regex": "(?i)^(arXiv:(?:[0-9]{4}\\.[0-9]{4,5}|[a-z-]+(?:\\.[a-z]{2})?/[0-9]{7})(?:v[0-9]+)?)$",
+      "plural_name": false,
+      "Description": "The identifier of a paper on arXiv.",
+      "Rarity": 1,
+      "URL": "https://arxiv.org/abs/",
+      "Tags": [
+         "Identifiers",
+         "Research"
+      ],
+      "Examples": {
+         "Valid": [
+            "arXiv:1706.03762",
+            "arXiv:2410.12345v2",
+            "arXiv:hep-th/9901001"
+         ],
+         "Invalid": [
+            "arXiv:1706.037",
+            "1706.03762"
+         ]
+      }
+   },
+   {
+      "Name": "ORCID iD",
+      "Alternative Names": [
+         "ORCID"
+      ],
+      "Regex": "^((?:https?://orcid\\.org/)?[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])$",
+      "Validator": "orcid",
+      "plural_name": false,
+      "Description": "The identifier of a researcher in ORCID, with its ISO 7064 MOD 11-2 check character.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Research"
+      ],
+      "Examples": {
+         "Valid": [
+            "0000-0002-1825-0097",
+            "https://orcid.org/0000-0003-4012-5564"
+         ],
+         "Invalid": [
+            "0000-0002-1825-0090",
+            "0000-0002-1825-00"
+         ]
+      }
+   },
+   {
+      "Name": "International Bank Account Number (IBAN)",
+      "Alternative Names": [
+         "IBAN"
+      ],
+      "Regex": "^([A-Z]{2}[0-9]{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,4})?)$",
+      "Validator": "iban",
+      "plural_name": false,
+      "Description": "The number of a bank account in IBAN form: a country code, two check digits (ISO 7064 MOD 97-10) and the country's account number.",
+      "Rarity": 0.7,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Finance",
+         "Bank Account"
+      ],
+      "Examples": {
+         "Valid": [
+            "GB82WEST12345698765432",
+            "DE89 3704 0044 0532 0130 00",
+            "FR1420041010050500013M02606"
+         ],
+         "Invalid": [
+            "GB00WEST12345698765432",
+            "GB82WEST12345698765433"
+         ]
+      }
+   },
+   {
+      "Name": "United Kingdom (UK) National Insurance Number",
+      "Alternative Names": [
+         "NINO",
+         "NI Number"
+      ],
+      "Regex": "^([A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z] ?[0-9]{2} ?[0-9]{2} ?[0-9]{2} ?[A-D])$",
+      "plural_name": false,
+      "Description": "A UK National Insurance number, which identifies a person in the UK's social security and tax systems.",
+      "Rarity": 0.6,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "UK",
+         "National ID"
+      ],
+      "Examples": {
+         "Valid": [
+            "AB123456C",
+            "AB 12 34 56 D"
+         ],
+         "Invalid": [
+            "AB123456E",
+            "DA123456C"
+         ]
+      }
+   },
+   {
+      "Name": "Steam ID",
+      "Alternative Names": [
+         "SteamID64"
+      ],
+      "Regex": "^(7656119[0-9]{10})$",
+      "plural_name": false,
+      "Description": "The 64 bit ID of a Steam account (SteamID64).",
+      "Rarity": 0.6,
+      "URL": "https://steamcommunity.com/profiles/",
+      "Tags": [
+         "Identifiers",
+         "Steam",
+         "Gaming"
+      ],
+      "Examples": {
+         "Valid": [
+            "76561198012345678",
+            "76561197900000001"
+         ],
+         "Invalid": [
+            "7656119796028793",
+            "86561197960287930"
+         ]
+      }
+   },
+   {
+      "Name": "International Standard Book Number (ISBN-13)",
+      "Alternative Names": [
+         "ISBN"
+      ],
+      "Regex": "^(97[89](?:-?[0-9]){10})$",
+      "Validator": "isbn-13",
+      "plural_name": false,
+      "Description": "The 13 digit ISBN of a book, with its check digit.",
+      "Rarity": 0.5,
+      "URL": "https://isbnsearch.org/isbn/",
+      "Tags": [
+         "Identifiers",
+         "Book"
+      ],
+      "Examples": {
+         "Valid": [
+            "9780306406157",
+            "978-0-306-40615-7"
+         ],
+         "Invalid": [
+            "9780306406158",
+            "9770306406157"
+         ]
+      }
+   }
+]

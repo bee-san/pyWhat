@@ -1,1 +1,128 @@
-[]
+[
+   {
+      "Name": "picoCTF Flag Format",
+      "Regex": "(?i)^(picoctf\\{.*\\})$",
+      "plural_name": false,
+      "Description": "Used for Capture The Flags at picoCTF, the CTF of Carnegie Mellon University, https://picoctf.org",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "CTF Flag"
+      ],
+      "Examples": {
+         "Valid": [
+            "picoCTF{th1s_1s_a_fl4g}",
+            "picoctf{x}"
+         ],
+         "Invalid": [
+            "picoCTF{no_end",
+            "picoCTFx{y}"
+         ]
+      }
+   },
+   {
+      "Name": "DownUnderCTF Flag Format",
+      "Regex": "(?i)^(ductf\\{.*\\})$",
+      "plural_name": false,
+      "Description": "Used for Capture The Flags at DownUnderCTF, https://downunderctf.com",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "CTF Flag"
+      ],
+      "Examples": {
+         "Valid": [
+            "DUCTF{th1s_1s_a_fl4g}",
+            "ductf{x}"
+         ],
+         "Invalid": [
+            "DUCTF{no_end",
+            "DUCTFx{y}"
+         ]
+      }
+   },
+   {
+      "Name": "UIUCTF Flag Format",
+      "Regex": "(?i)^(uiuctf\\{.*\\})$",
+      "plural_name": false,
+      "Description": "Used for Capture The Flags at UIUCTF, the CTF of SIGPwny at the University of Illinois",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "CTF Flag"
+      ],
+      "Examples": {
+         "Valid": [
+            "uiuctf{th1s_1s_a_fl4g}",
+            "uiuctf{x}"
+         ],
+         "Invalid": [
+            "uiuctf{no_end",
+            "uiuctfx{y}"
+         ]
+      }
+   },
+   {
+      "Name": "corCTF Flag Format",
+      "Regex": "(?i)^(corctf\\{.*\\})$",
+      "plural_name": false,
+      "Description": "Used for Capture The Flags at corCTF, https://ctf.cor.team",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "CTF Flag"
+      ],
+      "Examples": {
+         "Valid": [
+            "corctf{th1s_1s_a_fl4g}",
+            "corctf{x}"
+         ],
+         "Invalid": [
+            "corctf{no_end",
+            "corctfx{y}"
+         ]
+      }
+   },
+   {
+      "Name": "LA CTF Flag Format",
+      "Regex": "(?i)^(lactf\\{.*\\})$",
+      "plural_name": false,
+      "Description": "Used for Capture The Flags at LA CTF, the CTF of ACM Cyber at UCLA",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "CTF Flag"
+      ],
+      "Examples": {
+         "Valid": [
+            "lactf{th1s_1s_a_fl4g}",
+            "lactf{x}"
+         ],
+         "Invalid": [
+            "lactf{no_end",
+            "lactfx{y}"
+         ]
+      }
+   },
+   {
+      "Name": "SECCON Flag Format",
+      "Regex": "(?i)^(seccon\\{.*\\})$",
+      "plural_name": false,
+      "Description": "Used for Capture The Flags at SECCON CTF, https://ctf.seccon.jp",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "CTF Flag"
+      ],
+      "Examples": {
+         "Valid": [
+            "SECCON{th1s_1s_a_fl4g}",
+            "seccon{x}"
+         ],
+         "Invalid": [
+            "SECCON{no_end",
+            "SECCONx{y}"
+         ]
+      }
+   }
+]
