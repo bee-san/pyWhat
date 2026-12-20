@@ -135,7 +135,10 @@
       "Alternative Names": [
          "GitLab PAT"
       ],
-      "Regex": "^(glpat-[A-Za-z0-9_-]{20})$",
+      "Regex": [
+         "^(glpat-[A-Za-z0-9_-]{20})$",
+         "^(glpat-[A-Za-z0-9_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7})$"
+      ],
       "plural_name": false,
       "Description": null,
       "Rarity": 1,
@@ -151,6 +154,10 @@
             [
                "glpat-",
                "6XB5BY5ZXL1YgqElRdbP"
+            ],
+            [
+               "glpat-",
+               "PtYgjmUhBel31iEl2hpChYgCfrL1spNxnyVm.019edn581"
             ]
          ],
          "Invalid": [
@@ -199,7 +206,10 @@
    },
    {
       "Name": "GitLab Runner Authentication Token",
-      "Regex": "^(glrt-[A-Za-z0-9_-]{20})$",
+      "Regex": [
+         "^(glrt-[A-Za-z0-9_-]{20})$",
+         "^(glrt-t[0-9]_[A-Za-z0-9_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7})$"
+      ],
       "plural_name": false,
       "Description": null,
       "Rarity": 1,
@@ -215,6 +225,10 @@
             [
                "glrt-",
                "Gwla6_ltXamE1Pa24a-d"
+            ],
+            [
+               "glrt-",
+               "t1_O76UMFxFkM-R5Kjp1vRt_1fjORS-6ilI8ihN.012sywb3w"
             ]
          ],
          "Invalid": [
@@ -763,6 +777,1848 @@
             [
                "123456789",
                ":BBjZDBCVl0irHcexUYrxHud46lm0npca7AA"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "1Password Secret Key",
+      "Regex": "^(A3-[A-Z0-9]{6}-(?:[A-Z0-9]{11}|[A-Z0-9]{6}-[A-Z0-9]{5})-[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5})$",
+      "plural_name": false,
+      "Description": "The Secret Key of a 1Password account. With the account password, it decrypts everything in the account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "Bug Bounty",
+         "1Password"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "A3-",
+               "F8GSY9-SOWAK8BTPL4-9QOK5-EPH9O-OIBCQ"
+            ],
+            [
+               "A3-",
+               "5EMDIQ-CXQMUJ-3A992-P2GHT-HL3RT-3BO1I"
+            ]
+         ],
+         "Invalid": [
+            [
+               "A2-",
+               "7WZ8KW-G8KWJCKPMBX-BI3G9-L6THT-2PSS4"
+            ],
+            [
+               "A3-",
+               "19C82X-CT482FE4KH3-EOWHI-MYCEN-1QVP"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "1Password Service Account Token",
+      "Regex": "^(ops_eyJ[A-Za-z0-9+/]{250,}={0,3})$",
+      "plural_name": false,
+      "Description": "A token that gives a 1Password service account (automation, CI) access to its vaults.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "1Password"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ops_",
+               "eyJ93c2aTRMHLr0mEm9aRlq1FmOeAllGMk/BczpkOGOc/clN61MnpXlEkhDuAViB4oZwwMpM+3wOHL7lam+oDmDB7l2t9NjE8tHpQQSqOs4CNqUqzAGx1t48uMf+A6S8CZKMWh/V/I4nERjv6O+bJi2nHt23uxci/Y3buueSUxSRoI7HpUJ+d7HdYTjBUmpJns7NfTO1hDyzIQg4bfGkyIAwxtB9ioCH943D5sY/BTlzO3elXZmHvgpsIO5nfKEX/UpcFQKi8eKADsI7Ghe2xBGzkG3kKIxLup7wkt/+jQkbekE"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ops_",
+               "eyJWiemcPlWy1s5985VobhceU9SCa6sXVgZnjcFoMlTFhDhyvn9JjffgdmrJ9eRpatFkeptibyph4OBodWjLhDLU0K6wZ8KKTbM7zGf"
+            ],
+            [
+               "opx_",
+               "eyJtPw9GZUBYjj7MtrNFtu3F6fPlBrUxnr4pJY07AIAObplh0YWZ0PfiH3JpAFunxZCEc9Y7l14h4bqRi1tDWcQwO8JG2H31BcrkEKWQR70uRUNMnjB86tkAJrvty30Fj9FdwBMw5ddcBgHLU0X0H8m08b01uZ2N8meHn1ROYHYQx6S7YS7xB4VOrh8Ym4Wxiun9WQ7IKTv4tWHWVyqvbJTqHApNE2TaVqDX6nXaymYFd7UNT8GYNi5VvHHxLmFYDqj6G4ruH4spM5er5AhW22ewTLbq4BGnaYeXebGvIM0LnYq"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Adobe Client Secret",
+      "Regex": "^(p8e-[A-Za-z0-9]{32})$",
+      "plural_name": false,
+      "Description": "The client secret of an Adobe Developer Console project (OAuth server-to-server credentials).",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Adobe"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "p8e-",
+               "lvp0zAgHpa92TWt6Nci7Y68uNomsKUDH"
+            ]
+         ],
+         "Invalid": [
+            [
+               "p8e-",
+               "2JZ3ymbmq4FH3mufHRmsdCejnnAfj6y"
+            ],
+            [
+               "p9e-",
+               "ndKIImYCGVqXLx3XBUo564yhaFsUXamH"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Age Secret Key",
+      "Regex": "^(AGE-SECRET-KEY-1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{58})$",
+      "Validator": "bech32",
+      "plural_name": false,
+      "Description": "The X25519 secret key of age, the file encryption tool: it decrypts every file encrypted to its public key.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "Bug Bounty",
+         "Encryption",
+         "age"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "AGE-SECRET-KEY-",
+               "1P4QPGR0N0DZJ0Q6K0PRA4M3NK62UM6RWJ470WC7J2CRU8CNU5Q43DUQG6R"
+            ]
+         ],
+         "Invalid": [
+            [
+               "AGE-SECRET-KEY-",
+               "1P4QPGR0N0DZJ0Q6K0PRA4M3NK62UM6RWJ470WC7J2CRU8CNU4Q43DUQG6R"
+            ],
+            [
+               "AGE-SECRET-KEY-",
+               "1P4QPGR0N0DZJ0Q6K0PRA4M3NK62UM6RWJ470WC7J2CRU8CNU5Q43DUQG6"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Airtable Personal Access Token",
+      "Regex": "^(pat[A-Za-z0-9]{14}\\.[a-f0-9]{64})$",
+      "plural_name": false,
+      "Description": "A personal access token of the Airtable API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Airtable"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pat",
+               "mwnYWdehWPKQzn.28e8610641fc97c2e4ecc0930bc49230525e42a573dbf28584121c0245818c8c"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pat",
+               "YDIEhdCLmUV2oe.816a74fe7788329ad7ff436ec00d2d197a181d4215240ecdf15d6f20a5ba6bd"
+            ],
+            [
+               "pat",
+               "H9wncwecuQXkq.ca07070a02e7e09606e3e045ee9690c0aea759b91205bb967e716b1a82576567"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Alibaba Cloud AccessKey ID",
+      "Alternative Names": [
+         "Aliyun AccessKey ID"
+      ],
+      "Regex": "^(LTAI[A-Za-z0-9]{12,20})$",
+      "plural_name": false,
+      "Description": "The ID half of an Alibaba Cloud AccessKey pair. Its secret is a separate 30 character string.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Alibaba Cloud"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "LTAI",
+               "fKquETPYPFvPwXUp9RI3"
+            ],
+            [
+               "LTAI",
+               "0GlKMP908023"
+            ]
+         ],
+         "Invalid": [
+            [
+               "LTAI",
+               "YC1XbyqebSg"
+            ],
+            [
+               "LTAJ",
+               "HUd7dggA7brkUqPJbFz4"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "JFrog Artifactory API Key",
+      "Regex": "^(AKCp[A-Za-z0-9]{69})$",
+      "plural_name": false,
+      "Description": "A (deprecated) API key of JFrog Artifactory.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "JFrog",
+         "Artifactory"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "AKCp",
+               "CXD1HgFHMuGt4ResnmQZB4dgtMx11Or19F1tcaDd6pEDWu3MQaZfmLkQUnLuJvN40Zmf1"
+            ]
+         ],
+         "Invalid": [
+            [
+               "AKCp",
+               "0uxayUC3QUztlxplmnJEJybQ4soJuZZcjOhbKeSRIR05n42uMQWqRcVk24jtmwJuorYP"
+            ],
+            [
+               "AKCP",
+               "hK4KtzfKRAXmAgXznBpIkut04cBXyNxxoK1n5pXb2FNzFY1Wq86CscMu4Im9NiS41L10z"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Clojars Deploy Token",
+      "Regex": "^(CLOJARS_[A-Za-z0-9]{60})$",
+      "plural_name": false,
+      "Description": "A deploy token of Clojars, the Clojure package repository: it publishes packages.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Clojars"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "CLOJARS_",
+               "76b11533eb4095076147100d596f9a9a4ce68046a64c946b216e249c09e5"
+            ]
+         ],
+         "Invalid": [
+            [
+               "CLOJARS_",
+               "32c40cd20c9f196611f6b539ccbce2265f7788f28aacdaecc0d2257b7b7"
+            ],
+            [
+               "CLOJAR_",
+               "65c94049f63228f2bf2e719b117363ab974f4b6810cb1300b17076255819"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Cloudflare Origin CA Key",
+      "Regex": "^(v1\\.0-[a-f0-9]{24}-[a-f0-9]{146})$",
+      "plural_name": false,
+      "Description": "A Cloudflare Origin CA key, which creates and revokes origin certificates.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Cloudflare"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "v1.0-",
+               "5a8cec0c216fee8488612806-5bbcb1f9301f9369937889f6847185f4019c49bfceddf48a498b65c9a1b149c07d1f7cd6c1902a33ff7d16dc3c0080191244451d2e0b8b07f2b81f663cb167bf066e552627b9a77b04"
+            ]
+         ],
+         "Invalid": [
+            [
+               "v1.0-",
+               "6387cc5af489f87bf6850c6c-c5b77b0858d654898103feb73650364cc37bad4e2ee734d0fd541db31095873e3ab93857e663df6a4bce11a2fc4c8c13456aec0dcc6f23cae44f57d4db13d186ef8af2f35d56b1188"
+            ],
+            [
+               "v2.0-",
+               "3666dd6e13e4b95870f7c857-b73751e00e24e001a98d3776d01d5b830a5453fc4ee625c279be592b3a654bd6c77b82f7713891f672672ea9d2cd07238651c00d09d2a95671cba9ed3b510e59faa31f1b06a60d46b3"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Duffel Access Token",
+      "Regex": "^(duffel_(?:test|live)_[A-Za-z0-9_=-]{43})$",
+      "plural_name": false,
+      "Description": "An access token of Duffel, the flight booking API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Duffel"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "duffel_live_",
+               "ksMUeE1mKtGkHrvuvgFPvVfPWXP40jBhZ_63KQuvupi"
+            ],
+            [
+               "duffel_test_",
+               "6f_jD_D4LKIsAyo9JSdomSKfboEnbObIr2D-j_-4JG8"
+            ]
+         ],
+         "Invalid": [
+            [
+               "duffel_prod_",
+               "LTXxzJhj0Y1zs1sEEMSrpY4a3T7OP5ukK-FB8wml5bS"
+            ],
+            [
+               "duffel_live_",
+               "ifxifk8OIGETOjX_gHO4ltYYz8wGzUtfg25w3QaEUo"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "EasyPost API Key",
+      "Regex": "^(EZ[AT]K[A-Za-z0-9]{54})$",
+      "plural_name": false,
+      "Description": "A production (EZAK) or test (EZTK) API key of EasyPost, the shipping API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "EasyPost"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "EZAK",
+               "jpweBGjmr1crzs6K4WkytlaR1WHLpYbDstiXdq3Z7Rbz9pnr4r36q5"
+            ],
+            [
+               "EZTK",
+               "RFbYWcNwofMRTm5lrqMLmmdz6cTj6CEaoOjrT8kvp1xuKqJBU8EANn"
+            ]
+         ],
+         "Invalid": [
+            [
+               "EZBK",
+               "Yzb7w8veS3GLil8OeP5fh2CoCaRVgJW4J42Mty51w9ArVVA9oFK8Lr"
+            ],
+            [
+               "EZAK",
+               "tSMeOl1m46YTSgCFBFj2x7sKRi7WpENaR2dOIOLVywhTvYZg4Gejb"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Flutterwave Secret Key",
+      "Regex": "^(FLWSECK(?:_TEST)?-[a-f0-9]{32}-X)$",
+      "plural_name": false,
+      "Description": "A secret key of Flutterwave, the payments API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Flutterwave"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "FLWSECK_TEST-",
+               "7f604dc2fc2924b166dd3ca8d4f950b1-X"
+            ],
+            [
+               "FLWSECK-",
+               "4858f6d11e83687d2e540561514e649d-X"
+            ]
+         ],
+         "Invalid": [
+            [
+               "FLWSECK-",
+               "98dd819665710a6600dac643447e786a-Y"
+            ],
+            [
+               "FLWSECK-",
+               "b2c123fd7596bb7601bfa8500a1b043-X"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Flutterwave Public Key",
+      "Regex": "^(FLWPUBK(?:_TEST)?-[a-f0-9]{32}-X)$",
+      "plural_name": false,
+      "Description": "A public key of Flutterwave, the payments API. It is meant for clients, but identifies the account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "API Keys",
+         "Bug Bounty",
+         "Flutterwave"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "FLWPUBK_TEST-",
+               "523cc82a50d0ec001d4980755bff12eb-X"
+            ],
+            [
+               "FLWPUBK-",
+               "a0c19bd044b0e7f65104d5f18ab9ff9e-X"
+            ]
+         ],
+         "Invalid": [
+            [
+               "FLWPUBK-",
+               "501ea2befbf8b2212a106f1b29ac1a487-X"
+            ],
+            [
+               "FLWPUB-",
+               "bcba3940ce529a66a4633d7e5215bf75-X"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Fly.io Access Token",
+      "Regex": "^(fo1_[A-Za-z0-9_-]{43}|fm1[ar]_[A-Za-z0-9+/]{100,}={0,3}|fm2_[A-Za-z0-9+/]{100,}={0,3})$",
+      "plural_name": false,
+      "Description": "An access token of Fly.io, which deploys and controls the account's apps.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Fly.io"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "fo1_",
+               "sx2inuKkQL2N7iWhjbO-NaYhpin0fhzdxe5z_PqltAq"
+            ],
+            [
+               "fm2_",
+               "GVX8wdNM/q+JIXl+L1wD0LrQv+ZZRA27AdZ/C5+G0ThnHm+enomSm2OFEPcbkRNl90TMnQ0Ub+M5lyOKBoWWdoIdzAw/Qu9McyTIa3Bgw5k/TKSxEFnElC8L4FeBm3KslorR3ewnK90kIbx8B/g3NdcCSotUvzYq=="
+            ]
+         ],
+         "Invalid": [
+            [
+               "fo1_",
+               "pO6IUmJQN829HiSMs0Z9kFClY0U5VCfqeOvLkRs7bR"
+            ],
+            [
+               "fm3_",
+               "8srecvkERD7AX9FDCHjR+1zjsQhY1FctxA1xRYcHrjLukGNoQoUR7RF/o+tjWAODJPUcKJPpm8/+mrrpptcWtgzKffPjc7iLQvw9SJwq/Z7NXpfRce6gMmrnkfwSF2x7J/CIR6Ve4llk1p3MaAgZlcoVjZJT4dHt"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Frame.io Developer Token",
+      "Regex": "^(fio-u-[A-Za-z0-9_=-]{64})$",
+      "plural_name": false,
+      "Description": "A developer token of the Frame.io API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Frame.io",
+         "Adobe"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "fio-u-",
+               "M7Qd_h5X0FRdu2kIYBWcNqXC5Vhu5xa_RZuofBMmnqe6zDlzc4ZyLNYZWEecrYNm"
+            ]
+         ],
+         "Invalid": [
+            [
+               "fio-u-",
+               "4SlZm4y-3Nwjfs13o50L-cusYLenoEhkg_n2V2w29H1CVq8LnaFdmlWcIfCaPcF"
+            ],
+            [
+               "fio-x-",
+               "rpxyiynWtqrN4JLzwmCJAjp-aOqxENvbw-TiPTE6nP9TQwAZ-RU7JZeoFMqz-Wor"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Deploy Token",
+      "Regex": "^(gldt\\-[A-Za-z0-9_-]{20})$",
+      "plural_name": false,
+      "Description": "A GitLab deploy token, which reads (and can write) a project's repository, packages and container registry.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "gldt-",
+               "4BzfK-6_VlD8nviLmZCG"
+            ]
+         ],
+         "Invalid": [
+            [
+               "gldt-",
+               "ZcNKDjLzjL-IIS7I-fB"
+            ],
+            [
+               "gldt_",
+               "EBszBBz1EmK4nv-3A_wC"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Feed Token",
+      "Regex": "^(glft\\-[A-Za-z0-9_-]{20})$",
+      "plural_name": false,
+      "Description": "A GitLab feed token, which reads the RSS and Atom feeds and calendars of a user, including private activity.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glft-",
+               "t69tyqVPuLJdcTYauD-7"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glft-",
+               "C7t-R3631AcMDdQgjgb"
+            ],
+            [
+               "glft_",
+               "oS9mn1uGN-eCQOhTWswE"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Incoming Email Token",
+      "Regex": "^(glimt\\-[A-Za-z0-9_-]{25})$",
+      "plural_name": false,
+      "Description": "A GitLab incoming email token, which creates issues and merge requests by email as its user.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glimt-",
+               "8_5HLBPDgKALxMPyy3DP2HDj8"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glimt-",
+               "cxsJ0rknz8JhqT-0EBb_cLTZ"
+            ],
+            [
+               "glimt_",
+               "eqE9tLMJKxo430GBSWjdPVF6x"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab SCIM Token",
+      "Regex": "^(glsoat\\-[A-Za-z0-9_-]{20})$",
+      "plural_name": false,
+      "Description": "A GitLab SCIM token, which provisions and deprovisions the users of a group.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glsoat-",
+               "vQ1E29ZAFw0LfaOSXopA"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glsoat-",
+               "wjVIRS__DHkE8V7Zl7f"
+            ],
+            [
+               "glsoat_",
+               "nbeeUf4oG-vVNtD59Fj7"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Feature Flags Client Token",
+      "Regex": "^(glffct\\-[A-Za-z0-9_-]{20})$",
+      "plural_name": false,
+      "Description": "A GitLab feature flags client token, which reads a project's feature flags.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glffct-",
+               "64HiVv48eg2xWRA0RTgy"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glffct-",
+               "G1qsM4DbFXssO0ac6KD"
+            ],
+            [
+               "glffct_",
+               "darbM2_BE4brxmLaJ4Bt"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Agent For Kubernetes Token",
+      "Regex": "^(glagent\\-[A-Za-z0-9_-]{50})$",
+      "plural_name": false,
+      "Description": "The token of a GitLab agent for Kubernetes, which connects a cluster to GitLab.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glagent-",
+               "x_ZwtaHajIzK0CiLf1Oj07sOpmufxwTX4ys58cl2pOizr1kF3-"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glagent-",
+               "tWxeNDuPBTu5ihuWoULFLB5cJZ3s2h0o4rRwul0wEnTUI3roN"
+            ],
+            [
+               "glagent_",
+               "2Y5oNVj_AwUg-eHj-yHxIkVOV57Dn5uKvB8KUrVy2Ez2c6AKtm"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab OAuth Application Secret",
+      "Regex": "^(gloas\\-[A-Za-z0-9_-]{64})$",
+      "plural_name": false,
+      "Description": "The secret of an OAuth application of GitLab.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "gloas-",
+               "YvFcJlNRsPNf36btcW70TF9BPoQTQuorn7925OYzbxF2AfBeNXtfIyqmLwBWfiK1"
+            ]
+         ],
+         "Invalid": [
+            [
+               "gloas-",
+               "lKYvd55vzNZdAhL50pYvzIfFwbgzEZZ_vBIoIUgLifDjiVi72LZfCF4DJc9Q5un"
+            ],
+            [
+               "gloas_",
+               "1Yf5cXDeSU-_XpqMRLn2XBLNt6fNKX2-LgR92HIQWkI1fnHxZel2tEbhs6jG099j"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab CI/CD Job Token",
+      "Regex": "^(glcbt-[A-Za-z0-9]{1,5}_[A-Za-z0-9_-]{20})$",
+      "plural_name": false,
+      "Description": "The token of a running GitLab CI/CD job, which acts as the user that started it.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "GitLab"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glcbt-",
+               "64_-xTB6Ccy8x5TBNSN2RDf"
+            ]
+         ],
+         "Invalid": [
+            [
+               "glcbt-",
+               "64_qLq1zZlcQMyvIKhWL32"
+            ],
+            [
+               "glcbt-",
+               "OXLnGA-FB3Bdz-tz8ifE"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "GitLab Session Cookie",
+      "Regex": "^(_gitlab_session=[a-z0-9]{32})$",
+      "plural_name": false,
+      "Description": "The session cookie of a GitLab login: whoever has it is signed in as the user.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "Bug Bounty",
+         "GitLab",
+         "Cookie"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "_gitlab_session=",
+               "rye7j3m0r06uibneyw4jo84ra8z2c2n4"
+            ]
+         ],
+         "Invalid": [
+            [
+               "_gitlab_session=",
+               "lda8zjpbnl74wk71w261dktas6wx9z6"
+            ],
+            [
+               "_github_session=",
+               "lkw6z99wkgy4wc40eau8t8thaulmb8r4"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Grafana Cloud API Token",
+      "Regex": "^(glc_[A-Za-z0-9+/]{32,400}={0,3})$",
+      "plural_name": false,
+      "Description": "A Grafana Cloud access policy token or API key.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Grafana"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "glc_",
+               "4Mdj7+M2IZoo40XpMdh5IVc2/Szi2IBabjTGZxGuxbpMNBs5IcNhKKqzuezkRPOnlMlZV40gOwATzdwiVKlal7jxJAbjLfP2iOtX++/4uGALOfkdyU1c/LEM="
+            ]
+         ],
+         "Invalid": [
+            [
+               "glc_",
+               "oBQcwo6ZjstuASMX/OzwA7ZexH+Mzts"
+            ],
+            [
+               "glx_",
+               "jBEqt4F5YBpk4g9ueJP/ao0LckzvhQkDBIX2k26Hu1BZz3+OmRWbpScm1w7MX6sX46gDSTZvxd8FcDhsjG4i+guZVxpgyCJnwji/wzqVRpVvRy2eeIr76bSN"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Grafana API Key",
+      "Regex": "^(eyJrIjoi[A-Za-z0-9]{70,400}={0,3})$",
+      "plural_name": false,
+      "Description": "A (legacy) API key of a Grafana instance: Base64 of JSON that starts with the key's \"k\".",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Grafana"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "eyJrIjoi",
+               "uR5m0Kph5QqADAbJxuab8IBECkae6jOJgM3sfi583MuFYRQbO4vfKz1h2pZtQk0dtDih2gKfUAtnPOtDN6p0Ulw7kp=="
+            ]
+         ],
+         "Invalid": [
+            [
+               "eyJrIjoi",
+               "BEgfpF3Dy5VmKwvVZ55CsCovFSNLMWyL1VuhcDzPsjGT1h2ZAPEKtRcsy6nP"
+            ],
+            [
+               "eyJhIjoi",
+               "53Vfq4ilti5fq0wrGV6uB2mkoXAOpMHE30Fomc1YmSheg6mWhgQdCdteFndNyoXaMGk1cLAJyEmIiaQCN1NFk8SofB"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Harness Access Token",
+      "Regex": "^((?:pat|sat)\\.[A-Za-z0-9_-]{22}\\.[A-Za-z0-9]{24}\\.[A-Za-z0-9]{20})$",
+      "plural_name": false,
+      "Description": "A personal (pat.) or service account (sat.) access token of Harness, the CI/CD platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Harness"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pat.",
+               "3eeBhDdHJgVNuTHgLo_fBM.qdI7icaH49OC73K94oA9BEgY.WhQ0WbSAyhL0BdWacwC5"
+            ],
+            [
+               "sat.",
+               "eEVB8QHRdDr-WNz-_xpcIT.xgTAYVjdctndDCw6y0BMGvn7.x5Rl8ikP8uk0rL4PACXU"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pat.",
+               "0wuWlklX7omPDw_hP60sCQ.Ml9sypW7PV3h9Grcx4mazp9H.rpiTMfToeSEhk4TeFWj"
+            ],
+            [
+               "pak.",
+               "KTsojYh5z9XVZH6KUBPpZ6.Zd0aPdLCNtpR0d3TCoJtoj5b.YNMsIkfkRIES7keB1nuG"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Hugging Face Organization API Token",
+      "Regex": "^(api_org_[A-Za-z]{34})$",
+      "plural_name": false,
+      "Description": "A (legacy) API token of a Hugging Face organization.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Hugging Face"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "api_org_",
+               "fCEfRpIyRLtcwWlGIaYFLoXepcMfbKeFGN"
+            ]
+         ],
+         "Invalid": [
+            [
+               "api_org_",
+               "BpRgymGtdahnqYMeYZlZsPqXeIwlvwBxn"
+            ],
+            [
+               "api_org_",
+               "YFxKz59X75Am3kSqxqrSZTaD7LOF4LN0F1"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Infracost API Key",
+      "Regex": "^(ico-[A-Za-z0-9]{32})$",
+      "plural_name": false,
+      "Description": "An API key of Infracost, the cloud cost estimator.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Infracost"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ico-",
+               "8sDGwnvkDrShJE8NXwWx6yPwcjbQw19e"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ico-",
+               "mCjBVXIC1AuoAbeHWwEUnvaMwHGOGQc"
+            ],
+            [
+               "icx-",
+               "FTzmDnoJpPtygTx1aeWPQ1nfNwF0fezS"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "42 Intra Client Secret",
+      "Regex": "^(s-s4t2(?:ud|af)-[a-f0-9]{64})$",
+      "plural_name": false,
+      "Description": "The client secret of an application of the intranet of 42, the coding school.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "42"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "s-s4t2ud-",
+               "c97550d013ae793b7e83537aa5c36bb4d2e63e1b55237fd00d36515c40e55f0a"
+            ],
+            [
+               "s-s4t2af-",
+               "16f247663e4d0dc8f1dbfbd416089a5167d90933d7ccb53ba494f23c97493858"
+            ]
+         ],
+         "Invalid": [
+            [
+               "s-s4t2xx-",
+               "348b78589d6528d20f647912cb050718fc1273a93104d1c73fe1ff2d9ce54a8b"
+            ],
+            [
+               "s-s4t2ud-",
+               "72276ba8b93bf0f27c08886853e1aebbc2081ef7e17143b01ddebe254cf2a44"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "MaxMind License Key",
+      "Regex": "^([A-Za-z0-9]{6}_[A-Za-z0-9]{29}_mmk)$",
+      "plural_name": false,
+      "Description": "A license key of MaxMind, which downloads the GeoIP2 and GeoLite2 databases and queries its web services.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "MaxMind"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ye3vhJ_",
+               "yrG0CINl3ptP7GUPEP1Dvbo7lzumh_mmk"
+            ]
+         ],
+         "Invalid": [
+            [
+               "TwwpHB_",
+               "KLIpGIGRB8QnDuKRplZw166bz1Ue_mmk"
+            ],
+            [
+               "vyTcF3_",
+               "udRf1tGznD3hNU0fjESTlPHvud9ST_mmx"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "New Relic Browser API Key",
+      "Regex": "^(NRJS-[a-f0-9]{19})$",
+      "plural_name": false,
+      "Description": "A New Relic browser monitoring key, which sends browser data to an account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "API Keys",
+         "Bug Bounty",
+         "New Relic"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "NRJS-",
+               "494450141160af3cfe2"
+            ]
+         ],
+         "Invalid": [
+            [
+               "NRJS-",
+               "83a2c7aa96c5a967eb"
+            ],
+            [
+               "NRJX-",
+               "bf05e591aab9a0a20dc"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Octopus Deploy API Key",
+      "Regex": "^(API-[A-Z0-9]{26})$",
+      "plural_name": false,
+      "Description": "An API key of Octopus Deploy, which deploys as its user.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Octopus Deploy"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "API-",
+               "1MRMQ7MJEB2117IHD3PUGOKI51"
+            ]
+         ],
+         "Invalid": [
+            [
+               "API-",
+               "QX7LEOVAGUX47TGUPE9TCOQ3N"
+            ],
+            [
+               "API-",
+               "nefdaimlsunpsltpqubpoucuyo"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "OpenShift User Token",
+      "Regex": "^(sha256~[A-Za-z0-9_-]{43})$",
+      "plural_name": false,
+      "Description": "An OAuth access token of a user of a Red Hat OpenShift cluster.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "OpenShift",
+         "Red Hat",
+         "Kubernetes"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sha256~",
+               "0U47-g1lR7Bj4IYws7XWKxicnUn6dO2dv7f93aIs67j"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sha256~",
+               "ep87c-N1EqwlIQ_SZuSmZPef0czPyHx2gkxt0Ub6sl"
+            ],
+            [
+               "sha512~",
+               "2WWbfxHdNVVjKAG9WRMPVGZHO21T7VmfEZlW63njYY5"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Perplexity API Key",
+      "Regex": "^(pplx-[A-Za-z0-9]{48})$",
+      "plural_name": false,
+      "Description": "An API key of Perplexity's API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Perplexity"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pplx-",
+               "8q8fyJs4VZCsjCstLzSRaXli2jNJqCaYB5aS4spOFDg6tTDa"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pplx-",
+               "oPbWZRyj8aNQB2TVxFYblrDhEnEJ5BPryTmz7RL6Nncwm3Q"
+            ],
+            [
+               "pplz-",
+               "xS26FtLMcUkuYdRmCepK5hB02DyQKfpmSIkDiRuMrQBE3bSh"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "PlanetScale Service Token",
+      "Regex": "^(pscale_tkn_[A-Za-z0-9_=.-]{32,64})$",
+      "plural_name": false,
+      "Description": "A service token of PlanetScale, the database platform, with the access its organization gave it.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "PlanetScale",
+         "Database"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pscale_tkn_",
+               "NwePQuOTSgx1QXNjQ3FYu5PbJs8_jJUIZvTh-46gg5q"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pscale_tkn_",
+               "1k3s96_4Hj_AcB_lRpO0O4mE2QKdMcG"
+            ],
+            [
+               "pscal_tkn_",
+               "YSXUAw5GSaQcOgSysK2hSjFGK2mVMJQWSZk_MYqynnr"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "PlanetScale OAuth Token",
+      "Regex": "^(pscale_oauth_[A-Za-z0-9_=.-]{32,64})$",
+      "plural_name": false,
+      "Description": "An OAuth access token of PlanetScale, the database platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "PlanetScale",
+         "Database"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pscale_oauth_",
+               "CS50IYrA9R_EjXTqmYuf2Z8Uskpz7VMtYPQm5P7TZ93"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pscale_oauth_",
+               "MT_ou-ry05RUSNR_uGuPACUU5j-uSWI"
+            ],
+            [
+               "pscal_oauth_",
+               "-WLEtXBj-mMHF-G2sjG66MAMBw3Dc7FNKSSy7Nkcbvg"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "PlanetScale Database Password",
+      "Regex": "^(pscale_pw_[A-Za-z0-9_=.-]{32,64})$",
+      "plural_name": false,
+      "Description": "The password of a PlanetScale database branch: with the host and username, it connects to the database.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "PlanetScale",
+         "Database"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pscale_pw_",
+               "EQapRXsF8WAYhlj80B8zClJkJw6HJ17A1MRJJVy6WuX"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pscale_pw_",
+               "0kgcD8H-yVzmSH6dUbxtFBjZR1gcOx7"
+            ],
+            [
+               "pscal_pw_",
+               "0mVadAxioq89q3L4sMHfP6Zpjox_j8OAoaBAJ-9kWCx"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Prefect API Key",
+      "Regex": "^(pnu_[A-Za-z0-9]{36})$",
+      "plural_name": false,
+      "Description": "An API key of Prefect Cloud, the workflow orchestrator.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Prefect"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pnu_",
+               "oNrhtElyc2FrpLRXL6H9OAZ80I8AxZ6zNyiY"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pnu_",
+               "u39XsOgL9hIv8bEn62ivaI1wBz5h8meA8ji"
+            ],
+            [
+               "pnx_",
+               "yllqnCxyLwPE1yS9N9Z2ce3GetG3nejSx4QS"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "ReadMe API Key",
+      "Regex": "^(rdme_[a-z0-9]{70})$",
+      "plural_name": false,
+      "Description": "An API key of ReadMe, the API documentation platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "ReadMe"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "rdme_",
+               "jsmvt8nr3saqpn08dm8152s6p7afiigxt5sb8orro8l5ufbc2rhlqmkbyx41zbuk0k9qka"
+            ]
+         ],
+         "Invalid": [
+            [
+               "rdme_",
+               "kljoxis9py3hg6vxuzev4dmypzkg83ogl4gexxbfpfbtiwckkwyavtrfecqbhnj2558z5"
+            ],
+            [
+               "rdmx_",
+               "6rgds543g425fgdhfl78u080udncz1eunvf3zz6g4vesyfdwvsq4b1laypr6jis9y1wjw5"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "RubyGems API Key",
+      "Regex": "^(rubygems_[a-f0-9]{48})$",
+      "plural_name": false,
+      "Description": "An API key of RubyGems.org, which can push and yank gems.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "RubyGems",
+         "Ruby"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "rubygems_",
+               "c1d97769abe5367348c6d18eb749ba04a48adb7c1654e131"
+            ]
+         ],
+         "Invalid": [
+            [
+               "rubygems_",
+               "f2cfb742f144dcd7dc395bf2d88fa1c5817b941e9353899"
+            ],
+            [
+               "rubygem_",
+               "99ecc6742e3229da240e8ba6d3b99c67854cfa63365310e1"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Scalingo API Token",
+      "Regex": "^(tk-us-[A-Za-z0-9_-]{48})$",
+      "plural_name": false,
+      "Description": "An API token of Scalingo, the hosting platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Scalingo"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "tk-us-",
+               "nXZzyz8jkOJGVqUNjCuMMiXzrDMhBajaU2NtACDBkRnYDp1z"
+            ]
+         ],
+         "Invalid": [
+            [
+               "tk-us-",
+               "DKYxzpmXkozb3hjPwjRgu7rPxGpy1u2r74CNICiACePEcKl"
+            ],
+            [
+               "tk-eu-",
+               "-8lXQiWzE5aDXOTa5oTfTUMzpEiRGPcsyPus1B5KmUDnT_iT"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Brevo API Key",
+      "Alternative Names": [
+         "Sendinblue API Key"
+      ],
+      "Regex": "^(xkeysib-[a-f0-9]{64}-[A-Za-z0-9]{16})$",
+      "plural_name": false,
+      "Description": "An API key of Brevo (formerly Sendinblue), the email and SMS platform.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Brevo",
+         "Sendinblue",
+         "Email"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "xkeysib-",
+               "83ceecc79beef6706cbe348d02125556851540be52056d6ae798106a404cab66-ruuoQQX1foQ9imvM"
+            ]
+         ],
+         "Invalid": [
+            [
+               "xkeysib-",
+               "c08d2f15e9223d7aac56646b38812388f010ab313909eb78af2e7084c3f8cedd-yt5QP9xmonrQDqr"
+            ],
+            [
+               "xsmtpsib-",
+               "9d8deed94fd17d1f9872540d63b7ef3b5e0b21f9d5a6917b9f37ef8da09f3e18-B9h6DL9dA0f2dozD"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Shippo API Token",
+      "Regex": "^(shippo_(?:live|test)_[a-fA-F0-9]{40})$",
+      "plural_name": false,
+      "Description": "An API token of Shippo, the shipping API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Shippo"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "shippo_live_",
+               "12f067d2468479bc732dc81b58fc7c84a108ee1a"
+            ],
+            [
+               "shippo_test_",
+               "669439479c1c8a4054b274e2e1bf9eff30d51258"
+            ]
+         ],
+         "Invalid": [
+            [
+               "shippo_live_",
+               "1271b20315fe7947bb53252cbeae9ccb3bff64b"
+            ],
+            [
+               "shippo_prod_",
+               "cdbb1b398a1069f93b266075764eccf8213f7f3f"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Slack App-Level Token",
+      "Regex": "^(xapp-[0-9]-[A-Za-z0-9]+-[0-9]+-[A-Za-z0-9]+)$",
+      "plural_name": false,
+      "Description": "An app-level token of a Slack app, which connects it to Slack's Socket Mode and other APIs across workspaces.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Slack"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "xapp-",
+               "1-ACEBRZCQML3-5278880804490-679005248448ed4086462ce69260fe90b3e4f9837a884461fdafd2a1a7db62ea"
+            ]
+         ],
+         "Invalid": [
+            [
+               "xapp-",
+               "A-AHBHSW16LOP-3432980329222-26cc8e9d94ac6c5c64162caebc2591d52dc4a396de563d40e553710607d067f3"
+            ],
+            [
+               "xapp-",
+               "1-ATYB5BP7A7H-A902554172139-98de40027e41223bdd62aa6f9f7bf65bbb8402770be22b67b2dc1ee612ea2350"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Slack Configuration Access Token",
+      "Regex": "^(xoxe\\.xox[bp]-[0-9]-[A-Za-z0-9]{163,166})$",
+      "plural_name": false,
+      "Description": "A Slack app configuration access token, which creates and changes the apps of a workspace.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Slack"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "xoxe.xoxp-",
+               "1-W6mJIkC2AZi7TgHJAkHwhUHQNow33RrPcvqySjDQkfkvQXDyck3bvqep06ckblz8JAtISt4uBg2Jsy7OOocHsElTyv8UpQtBhU3dsCXpMb59Z3QkaJIoDnmYCEjsjt3lz1l2u1pdDUJeRrIf9zRV0Eg5FWD1JH1CzFSR"
+            ]
+         ],
+         "Invalid": [
+            [
+               "xoxe.xoxp-",
+               "1-JFckQOaKfgrE7DrxI6xTcmNYBLDUZFUOKn4G3FWawpQd6uzNCmYzk9PkH2oE4hB4eeDF4jtwe02B4xbWHnViwCL3GiOulLV2qOw4WvkzjvdTuef9qpAWtLhcFIYaatkml2FMcyJ5IUxVURxyvSLqqdTUoYRZFagf4E"
+            ],
+            [
+               "xoxe.xoxa-",
+               "1-oQ3h6jfz0iZQaOIY0qUoRuHBCLefzvzXVovcWtf2j955kP6xS5W13Iba2PDXd69wxYd9BE8gYPSmM9G6rKkkYCuDFSyvUhxo4x0jAQXUx17gz1yCK9teMPj4ioWoXPRTkGwObXdfb5iXnc271jAzIO7APrwpD0bmn0Xp"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Slack Configuration Refresh Token",
+      "Regex": "^(xoxe-[0-9]-[A-Za-z0-9]{146})$",
+      "plural_name": false,
+      "Description": "A Slack app configuration refresh token, which gets new configuration access tokens.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Slack"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "xoxe-",
+               "1-3iyP3btueJBoBJvdhhq4GdvwqcsXAy3pGpstPTmE3rV1Bv9LTKz3YifEuLNggKSSpRg0igLy5Hl3QgaBBbBoV5w9OOGT4xZE2dw6KpuyGwj8GvbulaeQoXBqTJlbRTUTGthimeNX3WGcEpfv0E"
+            ]
+         ],
+         "Invalid": [
+            [
+               "xoxe-",
+               "1-itkec27EjhrDQgcxE3qq14YTPNBwuwD5zokAnZO19YQ0N8vUfuKKKzwaWjjG1QrYZEO3WoLEMF4QGEieBGkZxJRvaljyqpRrkxQCdgE1wME3Iol1FFa3PUriQrjPyPujvefSjgssXNLFzzYyA"
+            ],
+            [
+               "xoxe-",
+               "a-5NupaT7sGVtxD0NfXOKj8EgRmE09g6dMWvrzEqbg9hm6ZiykwDvrwn6H5vyNgJ84QMJKVp6oznTQOfe47OKZzF1JQIzhRGuTXElz6MsKw2FuGdT1A1kSMz1rpX3m3dIuuXMLbK1yiFoh5pochc"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "HashiCorp Vault Batch Token",
+      "Regex": "^(hvb\\.[A-Za-z0-9_-]{138,300})$",
+      "plural_name": false,
+      "Description": "A batch token of HashiCorp Vault, with the policies it was created with.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "HashiCorp",
+         "Vault"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "hvb.",
+               "4fTfLdPlKAWkFHu1Nl40JfO5DavV-RmHuPkNMqrPogxO9DQSLTOHC5fsk2X8_obelQWZBm-ZQFSYo8iKDhcs_IpUD_UajNwDT7lkb_T3nAydeEqo9xObCeJ2aXGxYbh6-k4dCC1GnYksSPlkSn0fTQcFJVZu4kQaZtbNWW8A3tdDCM3S7boK"
+            ]
+         ],
+         "Invalid": [
+            [
+               "hvb.",
+               "VN4iu2huueLQludmFPS2MBzCV-LHuL3B9yes9E48yb0Dtx8oEs3NcD1n2mZHYGKqr_Ep1-Xs67Sb6DfeKLIpN7ADfrI-tWLtHoqXwoNIftCXe5Yu8pnQrOND-dqRiLXoaHWOGQtuZ"
+            ],
+            [
+               "hvx.",
+               "35S4c8wO3n32mh6_07cIKopaKBAUmi0Pjj3F1FR4Tb1R6I2inJ9Phr0_8fI4JlTjI3BG4KLyah__aSJ8a8mxY9C2g_66zUH6IZLAmj1Gi-ZPbKeCF57lJvAcUYrGvJ8LT9fKQQK4KFdZOYkr3Z5WUwPm5i1xX3uzDjsNBgdzTnG5wryxigPC"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Sentry Organization Auth Token",
+      "Regex": "^(sntrys_eyJpYXQiO[A-Za-z0-9+/]{10,200}(?:LCJyZWdpb25fdXJs|InJlZ2lvbl91cmwi|cmVnaW9uX3VybCI6)[A-Za-z0-9+/]{10,200}={0,2}_[A-Za-z0-9+/]{43})$",
+      "plural_name": false,
+      "Description": "An organization auth token of Sentry, which uploads source maps and creates releases.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Sentry"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sntrys_",
+               "eyJpYXQiOjE3NjYyMTc2MDAuMCwidXJsIjoiaHR0cHM6Ly9zZW50cnkuaW8iLCJyZWdpb25fdXJsIjoiaHR0cHM6Ly91cy5zZW50cnkuaW8iLCJvcmciOiJleGFtcGxlIn0_H/1A2wdknCdpAe2ZWKGI1A6zT5YZ+jbnWQxMK0TB/Ii"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sntrys_",
+               "eyJpYXQiOjE3NjYyMTc2MDAuMCwidXJsIjoiaHR0cHM6Ly9zZW50cnkuaW8iLCJyZWdpb25fdXJsIjoiaHR0cHM6Ly91cy5zZW50cnkuaW8iLCJvcmciOiJleGFtcGxlIn0_w8F4nqId3O2ZAqrGtEZ7hPMl1vY72NIrsNR3U8txwJ"
+            ],
+            [
+               "sntryx_",
+               "eyJpYXQiOjE3NjYyMTc2MDAuMCwidXJsIjoiaHR0cHM6Ly9zZW50cnkuaW8iLCJyZWdpb25fdXJsIjoiaHR0cHM6Ly91cy5zZW50cnkuaW8iLCJvcmciOiJleGFtcGxlIn0_AFVorFYr+a61Ta2uHDy58G5xzSBYhpNUk0D0ho0O238"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Sourcegraph Access Token",
+      "Regex": "^(sgp_(?:[a-fA-F0-9]{16}|local)_[a-fA-F0-9]{40}|sgp_[a-fA-F0-9]{40})$",
+      "plural_name": false,
+      "Description": "An access token of a Sourcegraph instance.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Sourcegraph"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sgp_",
+               "f4aac556353f95ad_43048539db0cda4aeeb1681507d2a81d24d2cae4"
+            ],
+            [
+               "sgp_",
+               "local_c3dbd6ab9d0bfa8c2e817626c64dc3a4835069fc"
+            ],
+            [
+               "sgp_",
+               "c774f1155f01f640a44fd6fc3eac739d5afa1384"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sgp_",
+               "f3d36ac5bbfa9ab978e6097e1f5e70637c632b5"
+            ],
+            [
+               "sgx_",
+               "8385aaa16e7f3f5b5af4b7d9305c8a6d742723c5"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "SonarQube Token",
+      "Regex": "^((?:squ|sqp|sqa)_[a-f0-9]{40})$",
+      "plural_name": false,
+      "Description": "A user (squ_), project analysis (sqp_) or global analysis (sqa_) token of SonarQube or SonarCloud.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "SonarQube",
+         "Sonar"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "squ_",
+               "0e9a05e5551a6fd9d5119a9be1b1f040962fa1ef"
+            ],
+            [
+               "sqp_",
+               "77f60e8ff9192efb7af350311ee71a127cff51b0"
+            ]
+         ],
+         "Invalid": [
+            [
+               "squ_",
+               "7da3d3b5b3739d9c2d397856aa6c2c2829d27c3"
+            ],
+            [
+               "sqx_",
+               "8010a660710020915ad4e9c73b2db1ab81c4e248"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Plaid Access Token",
+      "Regex": "^(access-(?:sandbox|development|production)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+      "plural_name": false,
+      "Description": "A Plaid access token, which reads the bank accounts and transactions of a user who linked them.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Plaid",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "access-production-",
+               "f4e993a2-4aec-8688-dc16-c3654d01a9cd"
+            ],
+            [
+               "access-sandbox-",
+               "db4a3150-1f25-2fcf-e7e4-fdfadfe4d198"
+            ]
+         ],
+         "Invalid": [
+            [
+               "access-staging-",
+               "2e0bd326-a614-ff6c-321f-95202a7c9f35"
+            ],
+            [
+               "access-production-",
+               "5ef80373-8103-66a7-187ce8f3945d"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Defined Networking API Key",
+      "Regex": "^(dnkey-[A-Za-z0-9=_-]{26}-[A-Za-z0-9=_-]{52})$",
+      "plural_name": false,
+      "Description": "An API key of Defined Networking, the managed Nebula overlay network.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Defined Networking",
+         "Nebula"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dnkey-",
+               "I8CEMeDLAAgdU9_QHT0-aN6Xy_-yHjZ_bXC8jagH7NsFRnnbWUI8WRw25LaIcobwmTWaceDMuFl9Zi3"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dnkey-",
+               "dgOIvE2hfXXsMDelPEs8ieGSRK-lzAuntsdMb5Hjxw0YYvIz3ErygIEFAZ47w1RlDcgEnqZykjmQGB"
+            ],
+            [
+               "dnkex-",
+               "3M2nvgXrn9MERV7ZWYAZHyY71p-0ojfSuvc2-T4nk3WwZ53ZCFjkhfFqbXQHn8RxZRvZuMWDWvrnFXg"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Typeform Personal Access Token",
+      "Regex": "^(tfp_[A-Za-z0-9_.=-]{59})$",
+      "plural_name": false,
+      "Description": "A personal access token of the Typeform API.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Typeform"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "tfp_",
+               "85sef3PGT09GdXOp9QBbgCmDgb2qTtb_iZgVraFnBc5N_j0DVCnYgMIvdx2"
+            ]
+         ],
+         "Invalid": [
+            [
+               "tfp_",
+               "4WHEFjyiKDGLpZfbCnu4cVlQdvG2ST2KDsK2chyY9u-b03-xfR4jy37l2J"
+            ],
+            [
+               "tfx_",
+               "QAmjZH4flD4EK8aBDpEifi-Xgjzzt5rsmeqM1phkpM0lhaPNYQWNkobQpe4"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Azure Entra ID Client Secret",
+      "Alternative Names": [
+         "Azure AD Client Secret"
+      ],
+      "Regex": "^([A-Za-z0-9_~.]{3}[0-9]Q~[A-Za-z0-9_~.-]{31,34})$",
+      "plural_name": false,
+      "Description": "A client secret of an app registration in Microsoft Entra ID (Azure Active Directory). With the app's client ID and tenant ID, it signs in as the app.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "yQP8Q~",
+               "zG_v21RqQP9~AMI9HjRIxggf60KIhOr~5S"
+            ],
+            [
+               "idx7Q~",
+               "qLIz1FAwxBMZRZXqoUmYueGYbWCvkS8"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ZS78Q-",
+               "YZZ7AIBUCCTyKsZxKpIsuc2xn9qxPDwlB9"
+            ],
+            [
+               "AiX8Q~",
+               "UyPMwqMj526wQeMXOy7w5grDiHSTJA"
             ]
          ]
       }

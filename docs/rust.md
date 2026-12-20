@@ -227,6 +227,37 @@ The results are the same (the golden test). On a 2-vCPU machine (Hetzner cx23, h
 
 Large files are unchanged: there the URL regex, on fancy-regex, is 67 to 77% of the time.
 
+**pyWhat 5.1.0 against 6.0, after the Python implementation was removed.** pyWhat 5.1.0 from
+PyPI and 6.0.0a1 built from main (`maturin develop --release`, and the release `what`), both on
+Python 3.13.5 and Rust 1.100.1, on a 4-vCPU Hetzner cloud server (Xeon Skylake, 7.6 GB, idle
+apart from the measurements). The command line, median of 15 runs (10 for the file):
+
+| | 5.1.0 `pywhat` | 6.0 `what --no-progress` |
+|---|---|---|
+| `THM{a}` | 308 ms | 56 ms |
+| `test@example.com` | 280 ms | 53 ms |
+| an English sentence | 292 ms | 56 ms |
+| `--json fixtures/file` | 9,536 ms | 178 ms |
+
+The Python API, `Identifier().identify(text)` on each of the 7,371 texts of Ciphey's
+plaintext-detection data, 3 rounds, the median of each text's times:
+
+| | total | p50 | p99 | first call |
+|---|---|---|---|---|
+| 5.1.0 | 8.78 s | 1,144 µs | 2,842 µs | 117 ms |
+| 6.0 | 1.20 s | 140 µs | 548 µs | 63 ms |
+
+6.0 finds 304 matches in them and 5.1.0 358: the false-positive fixes of 6.0 (the Luhn check
+on card numbers, Amazon Web Services Access Key, Google ReCaptcha API Key, Phone Number), and 7
+more URLs. `cargo bench --bench whole` on the same machine: `identify_whole` p50 3.67 µs, p99
+11.61 µs, against lemmeknow 0.8.0's 6.23 µs and 12.54 µs.
+
+The text of `cargo xtask bench-corpus` (4,033,220 bytes): `what --json --no-progress` takes
+8.5 s (10.9 s of CPU, 315 MB of JSON), its first 403,322 bytes 1.09 s and its first 39,950
+bytes 0.36 s. pyWhat 5.1.0 finished none of them: on the 39,950 bytes it was stopped after 15
+minutes, having used 119 s of user and 491 s of system CPU and swapped (it had grown to 1.8 GB
+on the whole text).
+
 **WebAssembly.** `cargo rustc --lib --release --target wasm32-unknown-unknown --no-default-features
 --features wasm --crate-type cdylib`, then `wasm-bindgen --target web` and `wasm-opt -Oz` (binaryen
 133):
