@@ -43,11 +43,19 @@ const PHONE_CODES_JSON: &str = include_str!("../pywhat/Data/phone_codes.json");
 #[cfg(not(feature = "children"))]
 const PHONE_CODES_JSON: &str = "{}";
 
+/// The issuers of MasterCard numbers by prefix, for the descriptions of MasterCard Number
+/// matches. Without the `children` feature, they have the regex's own description.
+#[cfg(feature = "children")]
+const MASTERCARD_COMPANIES_JSON: &str = include_str!("../pywhat/Data/mastercard_companies.json");
+#[cfg(not(feature = "children"))]
+const MASTERCARD_COMPANIES_JSON: &str = "{}";
+
 /// The data files that a `Children` entry can name in its `"path"`.
 fn data_file(path: &str) -> Option<&'static str> {
     Some(match path {
         "mac_vendors.json" => MAC_VENDORS_JSON,
         "phone_codes.json" => PHONE_CODES_JSON,
+        "mastercard_companies.json" => MASTERCARD_COMPANIES_JSON,
         "regex.json" => REGEX_JSON,
         // The area files, by their path relative to pywhat/Data
         path if path.starts_with("regexes/") => REGEX_AREA_FILES
@@ -557,7 +565,8 @@ mod tests {
         for entry in regexes() {
             if let Some(children) = &entry.children {
                 if !cfg!(feature = "mac-vendors") && entry.name.starts_with("EUI-48")
-                    || !cfg!(feature = "children") && entry.name == "Phone Number"
+                    || !cfg!(feature = "children")
+                        && (entry.name == "Phone Number" || entry.name == "MasterCard Number")
                 {
                     continue;
                 }

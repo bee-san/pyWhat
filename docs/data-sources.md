@@ -21,19 +21,7 @@ The sha256 of the files as they are now:
 | `mac_vendors.json` | `57b9550b9e6f6db69837f3ca173fbd6b349e7f0254ee7a301005eba96f467393` |
 | `phone_codes.json` | `96b9e39a65456e49e3888f7603c338b1862addc4e643c69944436bfc2585bd80` |
 
-**Removed in 6.0.0:** `mastercard_companies.json`, 1,175 MasterCard issuer prefixes (BINs) and the
-names of their banks, which added "Issuer(s): …" to the description of MasterCard Number matches.
-It was added in 892765a (2021-08-06, #127), most likely from Mastercard's
-[Simplified BIN account range table](https://www.mastercard.us/en-us/business/issuers/get-support/simplified-bin-account-range-table.html),
-which #51 points to: the table has the company name of each account range, and the file had 480
-upper-case company names of at most 60 characters. The page's terms
-([archived on 2021-08-04](https://web.archive.org/web/20210804194632/https://www.mastercard.us/en-us/business/issuers/get-support/simplified-bin-account-range-table.html),
-two days before the file was added, and unchanged in 2023) say: "You may not license, sublicense,
-publish, distribute, copy, reproduce in any form, sell or otherwise transfer, or create any
-derivative work of or from any Content." The MasterCard Number regex and the rest of its output
-stay.
-
-The other files have shipped on PyPI since 2021. New data for pyWhat, whether a data file or a regex
+The files have shipped on PyPI since 2021. New data for pyWhat, whether a data file or a regex
 adapted from another project, may only come from sources that are public domain, CC0, MIT, BSD,
 Apache-2.0 or CC BY, with an attribution in NOTICE ([adding-regexes.md](adding-regexes.md)). A
 new data file gets a row here with its URL, version or retrieval date, sha256 and licence.

@@ -9,15 +9,6 @@ pyWhat 6 is written in Rust: the crate `pywhat` is the search, the filters, the 
 the `pywhat` and `what` commands, with the same options and output, several times faster. The
 Python package is a layer over the crate with pyWhat 5's API, and no dependencies.
 
-### Removed
-
-- **Issuer bank names removed: licence.** MasterCard Number matches no longer name the issuing
-  bank ("Issuer(s): …" in their description), and `pywhat/Data/mastercard_companies.json` is
-  gone. Its source, Mastercard's Simplified BIN Account Range Table, has terms that forbid
-  publishing, distributing, copying and derivative works
-  ([#302](https://github.com/bee-san/pyWhat/issues/302)). The MasterCard Number regex and the
-  rest of its output don't change.
-
 ### The Rust crate (#291, #299)
 
 - The crate `pywhat` (`Identifier`, `Filter`, processors, `identify_inputs`, JSON output equal
