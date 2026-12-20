@@ -5086,20 +5086,19 @@
       }
    },
    {
-      "Name": "TruffleHog Enterprise Key",
+      "Name": "Enterprise Secrets Key",
       "Regex": [
          "^(thog-key-[0-9a-f]{16})$",
          "^(thog-secret-[0-9a-f]{32})$"
       ],
       "plural_name": false,
-      "Description": "TruffleHog Enterprise is a tool for detecting and verifying secrets in your codebase. The keys and secrets detected can be used to access TruffleHog Enterprise services.",
+      "Description": "Enterprise secrets detection service key and secret, used to access its enterprise services.",
       "Rarity": 1,
       "URL": null,
       "Tags": [
          "Credentials",
          "API Keys",
-         "Bug Bounty",
-         "TruffleHog"
+         "Bug Bounty"
       ],
       "Examples": {
          "Valid": [
