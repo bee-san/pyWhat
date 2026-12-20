@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  pyWhat in the browser, on the WebAssembly build of the pywhat crate. Build it with:
+  pyWhat's site: the landing page and a live demo, on the WebAssembly build of the pywhat crate.
+  Build the demo with:
 
     cargo rustc --lib --release --target wasm32-unknown-unknown --no-default-features \
         --features wasm --crate-type cdylib
@@ -13,35 +14,164 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>pyWhat</title>
+<title>pyWhat: identify anything</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Identify emails, IP addresses, API keys, cryptocurrency wallets, CTF flags and more. A command line tool and Rust crate, with a live demo in your browser.">
+<link rel="canonical" href="https://bee-san.github.io/pyWhat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pyWhat">
+<meta property="og:title" content="pyWhat: identify anything">
+<meta property="og:description" content="Identify emails, IP addresses, API keys, cryptocurrency wallets, CTF flags and more. A command line tool and Rust crate, with a live demo in your browser.">
+<meta property="og:url" content="https://bee-san.github.io/pyWhat/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="pyWhat: identify anything">
+<meta name="twitter:description" content="Identify emails, IP addresses, API keys, cryptocurrency wallets, CTF flags and more. A command line tool and Rust crate, with a live demo in your browser.">
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
-  textarea { width: 100%; height: 6rem; font: 14px monospace; }
-  table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
-  td, th { border: 1px solid #ccc; padding: .3rem .5rem; text-align: left; vertical-align: top; }
-  td:first-child { font-family: monospace; word-break: break-all; }
+  :root { --ink: #111; --muted: #555; --line: #d6d6d6; --panel: #f4f4f4; --accent: #0b6b3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff;
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { padding-top: 2rem; padding-bottom: 1rem; }
+  h1 { font-size: 2.4rem; line-height: 1.1; margin: 0 0 .4rem; letter-spacing: -.02em; }
+  h2 { font-size: 1.35rem; margin: 2.5rem 0 .6rem; }
+  p { margin: .6rem 0; }
+  .tagline { font-size: 1.15rem; margin: 0 0 1rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: .4rem 0 0; }
+  nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+  nav a:hover, nav a:focus { border-bottom-color: var(--accent); }
+  a { color: var(--accent); }
+  code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { font-size: .92em; }
+  pre { background: var(--panel); border: 1px solid var(--line); padding: .8rem 1rem; overflow-x: auto;
+        font-size: .85rem; line-height: 1.5; margin: .8rem 0; }
+  pre code { font-size: inherit; }
+  textarea { width: 100%; height: 6rem; font-size: .9rem; padding: .5rem; border: 1px solid #999; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: .92rem; }
+  td, th { border: 1px solid var(--line); padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+  th { background: var(--panel); font-weight: 600; }
+  label { margin-right: 1rem; }
+  input[type=number] { width: 4.5rem; font: inherit; }
+  #status { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem;
+            color: var(--muted); margin: .8rem 0 .2rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin: .3rem 0; }
+  footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.25rem 0 2rem;
+           font-size: .9rem; color: var(--muted); }
+  footer a { color: var(--muted); }
 </style>
 </head>
 <body>
-<h1>pyWhat</h1>
-<p>Identify anything: paste text, and pyWhat finds the email addresses, IP addresses, API keys,
-cryptocurrency wallets, CTF flags and more in it.</p>
-<label for="text">Text to identify</label>
-<textarea id="text" spellcheck="false">0x52908400098527886E0F7030069857D2E4169EE7 HTB{this is a flag} myEmail@host.org</textarea>
-<p>
-  <label><input type="checkbox" id="boundaryless" checked> Find matches inside longer text</label>
-  <label>Rarity from <input type="number" id="rarity" value="0.1" min="0" max="1" step="0.1"></label>
-</p>
-<p id="status">Loading…</p>
-<table>
-  <thead><tr><th>Matched text</th><th>Identified as</th><th>Description</th></tr></thead>
-  <tbody id="results"></tbody>
-</table>
+<header>
+  <div class="wrap">
+    <h1>pyWhat</h1>
+    <p class="tagline">Identify anything: emails, IP addresses, API keys, cryptocurrency wallets,
+    CTF flags and more.</p>
+    <nav>
+      <a href="#demo">Demo</a>
+      <a href="#install">Install</a>
+      <a href="#examples">Examples</a>
+      <a href="#docs">Docs</a>
+      <a href="https://github.com/bee-san/pyWhat">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="demo">
+    <h2>Try it in your browser</h2>
+    <p>Paste text below and pyWhat lists what it finds in it. Nothing you paste leaves your browser:
+    the demo is the <code>pywhat</code> crate compiled to WebAssembly.</p>
+    <label for="text">Text to identify</label>
+    <textarea id="text" spellcheck="false">0x52908400098527886E0F7030069857D2E4169EE7 HTB{this is a flag} myEmail@host.org</textarea>
+    <p>
+      <label><input type="checkbox" id="boundaryless" checked> Find matches inside longer text</label>
+      <label>Rarity from <input type="number" id="rarity" value="0.1" min="0" max="1" step="0.1"></label>
+    </p>
+    <p id="status">Loading…</p>
+    <table>
+      <thead><tr><th>Matched text</th><th>Identified as</th><th>Description</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p>The command line tool does more: file signatures, files and directories, <code>--json</code>,
+    <code>--include</code> and <code>--exclude</code> tags, <code>--verify</code> and an interactive
+    mode. See <a href="#docs">the docs</a>.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+<pre><code>pip install pywhat      # the Python package
+cargo install pywhat    # the Rust crate: the same what and pywhat commands, without Python
+brew install pywhat     # macOS</code></pre>
+    <p>From pyWhat 6, pyWhat is written in Rust. <code>pip install pywhat</code> installs a wheel
+    built from the crate, with the Python API as a thin layer over it; <code>cargo install
+    pywhat</code> installs the commands on their own. Both are the same code, so they find exactly
+    the same things.</p>
+    <p>pyWhat 6 is in alpha: the <code>pywhat</code> crate is the rewrite, and
+    <code>pip install --pre pywhat</code> will install it from PyPI once it is published there.</p>
+  </section>
+
+  <section id="examples">
+    <h2>What it looks like</h2>
+<pre><code>$ what --top 1 0x52908400098527886E0F7030069857D2E4169EE7
+Matched on: 0x52908400098527886E0F7030069857D2E4169EE7
+Name: Ethereum (ETH) Wallet Address
+Link:  https://etherscan.io/address/0x52908400098527886E0F7030069857D2E4169EE7
+
+Showing the 1 most likely of 8 matches. Use --top to show more of them, or --interactive to search through all of them.
+
+$ what 'HTB{this is a flag}'
+Matched on: HTB{this is a flag}
+Name: HackTheBox Flag Format
+Description: Used for Capture The Flags at https://hackthebox.eu
+
+$ what https://skerritt.blog
+Matched on: https://skerritt.blog
+Name: Uniform Resource Locator (URL)</code></pre>
+    <p>It knows 413 formats, from API keys to crypto wallets, and finds them in text, in files and
+    in whole directories:</p>
+    <ul>
+      <li><code>what file1 file2 this/is/a/directory 'some text'</code> searches several inputs at
+      once, and <code>find . -name '*.log' -exec what {} +</code> searches every log file.</li>
+      <li><code>what --include "Bug Bounty" TEXT</code> only shows matches with a tag, and
+      <code>--exclude</code> hides them. <code>what --tags</code> lists every tag.</li>
+      <li><code>what --json TEXT</code> prints the matches as JSON, and <code>what --stream</code>
+      prints each match as soon as it is found.</li>
+      <li><code>what --verify</code> asks the services whether the keys it finds are valid.</li>
+      <li><code>what --interactive .</code> loads a directory once and searches it again and
+      again.</li>
+    </ul>
+  </section>
+
+  <section id="docs">
+    <h2>Documentation</h2>
+    <ul>
+      <li><a href="https://github.com/bee-san/pyWhat/blob/main/docs/cli.md">The <code>what</code>
+      command</a>: options, output, filters and interactive mode.</li>
+      <li><a href="https://github.com/bee-san/pyWhat/blob/main/docs/rust.md">pyWhat in Rust</a>:
+      the <code>pywhat</code> crate and its API.</li>
+      <li><a href="https://github.com/bee-san/pyWhat/blob/main/docs/adding-regexes.md">Adding
+      regexes</a>: how to add a format to the database.</li>
+      <li><a href="https://github.com/bee-san/pyWhat/blob/main/docs/data-sources.md">Data
+      sources</a> and <a href="https://github.com/bee-san/pyWhat/blob/main/docs/regex-sources.md">regex
+      sources</a>: where the data comes from.</li>
+      <li><a href="https://github.com/bee-san/pyWhat/blob/main/docs/releasing.md">Releasing</a>:
+      how a release is cut.</li>
+      <li><a href="https://github.com/bee-san/pyWhat/wiki/API">The Python API</a> (wiki) and the
+      <a href="https://docs.rs/pywhat">crate documentation</a>.</li>
+      <li><a href="https://github.com/bee-san/pyWhat">The source on GitHub</a>.</li>
+    </ul>
+  </section>
+</main>
+
 <footer>
-  <p>pyWhat is under the MIT License.
-  <a href="https://github.com/bee-san/pyWhat/blob/main/NOTICE">NOTICE</a> lists the sources and
-  licences of its data.</p>
+  <div class="wrap">
+    <p>pyWhat is under the MIT License.
+    <a href="https://github.com/bee-san/pyWhat/blob/main/NOTICE">NOTICE</a> lists the sources and
+    licences of its data.</p>
+  </div>
 </footer>
 <script type="module">
 import init, { identify, version } from "./pkg/pywhat.js";

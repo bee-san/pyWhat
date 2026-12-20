@@ -1,0 +1,65 @@
+# The site in web/ on GitHub Pages, on the WebAssembly build of the pywhat crate
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - name: Clippy (wasm32)
+        run: >-
+          cargo clippy --locked --lib --target wasm32-unknown-unknown --no-default-features
+          --features wasm -- -D warnings
+      - name: Build the WebAssembly module
+        run: >-
+          cargo rustc --locked --lib --release --target wasm32-unknown-unknown
+          --no-default-features --features wasm --crate-type cdylib
+      - name: wasm-bindgen
+        run: |
+          # The CLI must be the version of the wasm-bindgen crate (Cargo.toml pins it)
+          curl --proto '=https' --tlsv1.2 -sSfL -o wasm-bindgen.tar.gz https://github.com/rustwasm/wasm-bindgen/releases/download/0.2.130/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz
+          echo "9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f  wasm-bindgen.tar.gz" | sha256sum -c -
+          tar xzf wasm-bindgen.tar.gz
+          bindgen=./wasm-bindgen-0.2.130-x86_64-unknown-linux-musl/wasm-bindgen
+          $bindgen --target web --out-dir web/pkg target/wasm32-unknown-unknown/release/pywhat.wasm
+          $bindgen --target nodejs --out-dir target/wasm-node target/wasm32-unknown-unknown/release/pywhat.wasm
+      - name: Smoke test the WebAssembly module
+        run: node scripts/wasm_smoke.js target/wasm-node/pywhat.js
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: web
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
