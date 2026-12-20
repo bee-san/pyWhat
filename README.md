@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="http://discord.skerritt.blog"><img alt="Discord" src="https://img.shields.io/discord/754001738184392704"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI - Downloads" src="https://pepy.tech/badge/pywhat/month"></a>  <a href="https://twitter.com/bee_sec_san"><img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/bee_sec_san?style=social"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/pywhat"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI" src="https://img.shields.io/pypi/v/pywhat"></a>
+  <a href="http://discord.skerritt.blog"><img alt="Discord" src="https://img.shields.io/discord/754001738184392704"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI - Downloads" src="https://pepy.tech/badge/pywhat/month"></a>  <a href="https://twitter.com/bee_sec_san"><img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/bee_sec_san?style=social"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/pywhat"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI" src="https://img.shields.io/pypi/v/pywhat"></a> <a href="https://crates.io/crates/pywhat"><img alt="Crates.io" src="https://img.shields.io/crates/v/pywhat"></a>
 </p>
 <hr>
 
@@ -18,7 +18,7 @@ Imagine this: You come across some mysterious text 🧙‍♂️ `0x529084000985
 
 Well, with `what` all you have to do is ask `what "0x52908400098527886E0F7030069857D2E4169EE7"` and `what` will tell you!
 
-`what`'s job is to **identify _what_ something is.** Whether it be a file or text! Or even the hex of a file! What about text _within_ files? We have that too! `what` is recursive, it will identify **everything** in text and more!
+`what`'s job is to **identify _what_ something is.** Whether it be a file or text! Or even the hex of a file! What about text _within_ files? We have that too! `what` is recursive, it will identify **everything** in text and more! It knows 273 formats, from API keys to crypto wallets.
 
 # Installation
 
@@ -32,7 +32,7 @@ From pyWhat 6, `What` is written in Rust, and the `pywhat` crate installs the sa
 
 ```$ cargo install pywhat```
 
-pyWhat 6 is in alpha: try it with `pip3 install --pre pywhat` or `cargo install pywhat --version 6.0.0-alpha.1`.
+pyWhat 6 is in alpha: try it with `cargo install pywhat --version 6.0.0-alpha.1` ([crates.io](https://crates.io/crates/pywhat/6.0.0-alpha.1)). `pip3 install --pre pywhat` will get it once it is on PyPI too.
 
 ## 🔨 On Mac?
 
@@ -260,13 +260,14 @@ for found in Identifier::default().identify("bee@skerritt.blog\nthm{a_flag}") {
 
 [docs/rust.md](docs/rust.md) has the whole API and how the Python API maps onto it, and [docs/cli.md](docs/cli.md) has the few differences between the command and pyWhat 5's.
 
-How much faster is it? Measured with hyperfine on a shared 64-core machine, against the Python implementation that pyWhat 6 replaced:
+How much faster is it? pyWhat 6 against pyWhat 5.1.0 from PyPI, on a 4-vCPU cloud server ([docs/rust.md](docs/rust.md#measurements) has the details):
 
-| Command | Rust | Python |
+| | pyWhat 6 (Rust) | pyWhat 5.1.0 (Python) |
 |---|---|---|
-| `what --json --no-progress` on a 4.2 MB text file | 3.05 s | 22.87 s |
-| `what --json --no-progress fixtures/file` | 0.14 s | 0.36 s |
-| `what --no-progress 'THM{a}'` | 0.12 s | 0.30 s |
+| `what 'THM{a}'` | 0.056 s | 0.31 s |
+| `what --json fixtures/file` | 0.18 s | 9.5 s |
+| `Identifier().identify()` on 7,371 short texts | 1.2 s | 8.8 s |
+| `what --json` on a 4 MB text file | 8.5 s | not finished after 15 min on 40 KB of it |
 
 # 👾 Contributing
 
