@@ -25,6 +25,11 @@ add nothing on wasm32). Until 6.0 (#291), the Python package had its own CLI on 
   [Errno 111] Connection refused>`). It trusts the operating system's root certificates, as Python
   does (rustls-platform-verifier), and has no list of its own. The verifier is `pywhat::cli::verify::GoogleApiKeyVerifier`, a
   `Processor` whose `with_http` takes the HTTP call, so that tests don't send anything.
+  `pywhat::cli::verify::KeyVerifier` does the same for the 45 other services in
+  `verify::SERVICES` (xAI, Groq, OpenRouter, Pinecone, ElevenLabs, Cloudflare, CircleCI, Figma,
+  Supabase, ...), with the requests of TruffleHog's detectors: a 2xx status is valid, 401 and 403
+  invalid (some services treat 403 as valid), anything else unknown. A service that needs a
+  domain, an account or a second key is not verified.
 - `--interactive` runs the interactive mode of `src/cli/interactive.rs` and `src/cli/query.rs`,
   a port of the Python package's `pywhat/interactive.py`: the same commands, searches, error messages, paging and
   output, with the options of the command line (`--rarity`, `--include` and `--exclude` are the

@@ -106,6 +106,9 @@ fn fake_google(
     let requests = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
     let seen = requests.clone();
     let verifier = GoogleVerifier {
+        keys: Some(Box::new(|| {
+            verify::KeyVerifier::with_send(Box::new(|_| Ok((200, Vec::new()))))
+        })),
         make: Some(Box::new(move || {
             let (seen, answer) = (seen.clone(), answer.clone());
             verify::GoogleApiKeyVerifier::with_http(Box::new(move |url| {
