@@ -2,9 +2,8 @@
 
 ## 6.0.0 (unreleased)
 
-The first alpha, 6.0.0a1 on PyPI and 6.0.0-alpha.1 on crates.io, has everything below except
-interactive mode in Rust and the Python package on the crate, which came after it.
-docs/releasing.md says how pyWhat is released.
+The first alpha, 6.0.0-alpha.1, is on crates.io (2026-12-20) with everything below; 6.0.0a1 on
+PyPI will be the same commit. docs/releasing.md says how pyWhat is released.
 
 pyWhat 6 is written in Rust: the crate `pywhat` is the search, the filters, the processors and
 the `pywhat` and `what` commands, with the same options and output, several times faster. The
