@@ -269,9 +269,8 @@ on the whole text).
 | `--features wasm,mac-vendors` | 3,579,077 bytes | 1,199,460 bytes |
 
 The data is most of it: `regex.json` is 154 KB and `mac_vendors.json` 1.6 MB. Before `files` and
-`children` also gated their data (and before the MasterCard bank names were removed),
-`--features wasm` was 2,053,094 bytes (693,813 gzipped) with the file signatures, the phone codes
-and the bank names in it, and `--features wasm,mac-vendors` 3,675,505 (1,220,038).
+`children` also gated their data, `--features wasm` was 2,053,094 bytes (693,813 gzipped) with
+the file signatures, the phone codes and the MasterCard bank names in it, and `--features wasm,mac-vendors` 3,675,505 (1,220,038).
 `scripts/wasm_smoke.js` checks the build under Node.js, and `scripts/web_selftest.sh` builds
 `web/index.html`, a page that identifies text in the browser, and checks in headless Chrome that it
 identifies the README's examples.

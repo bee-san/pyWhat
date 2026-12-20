@@ -63,19 +63,23 @@ fn match_description() {
 }
 
 #[test]
-fn mastercard_number_has_no_issuer() {
-    // The issuer bank names were removed in 6.0.0, as the terms of their source forbid
-    // redistribution (docs/data-sources.md); the regex still identifies the number
+fn mastercard_number_issuer() {
     for text in ["5409010000000005", "5409 0100 0000 0005"] {
         let found = first(text);
         assert_eq!(found.regex.name, "MasterCard Number");
-        assert_eq!(found.description, None);
-        let json = found.to_json_value(true);
-        assert_eq!(
-            json["Regex Pattern"]["Description"],
-            serde_json::Value::Null
-        );
-        assert!(json["Regex Pattern"].get("Children").is_none());
+        if cfg!(feature = "children") {
+            assert!(
+                found
+                    .description
+                    .as_deref()
+                    .unwrap_or("")
+                    .contains("UNION NATIONAL BANK"),
+                "{text}: {:?}",
+                found.description
+            );
+        } else {
+            assert_eq!(found.description, None);
+        }
     }
 }
 
