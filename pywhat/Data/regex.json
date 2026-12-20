@@ -2125,7 +2125,10 @@
       ],
       "Examples": {
          "Valid": [
-            "secret_n2ZeRrMx743JQ5wiucZ0DBEe47opfKubUp22N0wIrOy",
+            [
+               "secret_",
+               "n2ZeRrMx743JQ5wiucZ0DBEe47opfKubUp22N0wIrOy"
+            ],
             [
                "ntn_",
                "2917034236663FfkCzJr4i0B3JrTAwR4y9ojfljoQoaF1L"
