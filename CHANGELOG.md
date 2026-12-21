@@ -142,6 +142,12 @@ Python package is a layer over the crate with pyWhat 5's API, and no dependencie
   and v1) and ENS names. New validators check their checksums: `ss58-polkadot`, `ss58-kusama`,
   `stellar-strkey`, `algorand-address`, `tezos-address`, `zcash-transparent-address`,
   `filecoin-address`, `avalanche-address` and `ipfs-cid` (the CID's multihash).
+- 19 ID regexes: IMEI, VIN, ISBN-10, ISSN, ISMN, ISIN, LEI, Aadhaar and PAN (India), CNPJ
+  (Brazil, numeric and alphanumeric), DNI and NIE (Spain), NIR (France), ABN (Australia),
+  Chinese resident ID numbers, UPU S10 and USPS tracking numbers, and IMDb title and name IDs.
+  New validators check their check digits: `isbn-10`, `issn`, `vin`, `isin`, `lei`, `aadhaar`,
+  `cnpj`, `nif`, `nir`, `abn`, `china-resident-id`, `upu-s10` and `usps-impb`. The ISBN-13
+  regex no longer matches ISMNs (979-0).
 - `NOTICE`, with the source and licence of the data pyWhat ships (#303).
 
 ### Fixed (since 5.1.0)

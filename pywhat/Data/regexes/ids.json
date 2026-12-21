@@ -212,11 +212,108 @@
       }
    },
    {
+      "Name": "International Standard Music Number (ISMN)",
+      "Alternative Names": [
+         "ISMN"
+      ],
+      "Regex": "^(979-?0(?:-?[0-9]){9})$",
+      "Validator": "isbn-13",
+      "plural_name": false,
+      "Description": "The 13 digit number of a printed music publication: 979-0, the publisher, the item and a check digit.",
+      "Rarity": 0.6,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Media"
+      ],
+      "Examples": {
+         "Valid": [
+            "9790368875464",
+            "979-0-3688-7546-4"
+         ],
+         "Invalid": [
+            "9790368875460",
+            "979-1-3688-7546-4"
+         ]
+      }
+   },
+   {
+      "Name": "IMDb Title ID",
+      "Regex": "^(tt[0-9]{7,8})$",
+      "plural_name": false,
+      "Description": "The ID of a film, series, episode or video game on IMDb.",
+      "Rarity": 0.6,
+      "URL": "https://www.imdb.com/title/",
+      "Tags": [
+         "Identifiers",
+         "Media"
+      ],
+      "Examples": {
+         "Valid": [
+            "tt99999990",
+            "tt8765432"
+         ],
+         "Invalid": [
+            "tt123456",
+            "TT9876543"
+         ]
+      }
+   },
+   {
+      "Name": "IMDb Name ID",
+      "Regex": "^(nm[0-9]{7,8})$",
+      "plural_name": false,
+      "Description": "The ID of a person on IMDb.",
+      "Rarity": 0.6,
+      "URL": "https://www.imdb.com/name/",
+      "Tags": [
+         "Identifiers",
+         "Media"
+      ],
+      "Examples": {
+         "Valid": [
+            "nm99999990",
+            "nm8765432"
+         ],
+         "Invalid": [
+            "nm123456",
+            "nn9876543"
+         ]
+      }
+   },
+   {
+      "Name": "UPU S10 Postal Item Identifier",
+      "Alternative Names": [
+         "S10 Tracking Number"
+      ],
+      "Regex": "^([A-Z]{2} ?[0-9]{3} ?[0-9]{3} ?[0-9]{3} ?[A-Z]{2})$",
+      "Validator": "upu-s10",
+      "plural_name": false,
+      "Description": "The 13 character tracking number of an international postal item (UPU standard S10), used by Royal Mail, USPS and other postal operators: a service indicator, 8 digits, a check digit and the country code of the operator.",
+      "Rarity": 0.6,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Tracking",
+         "Mailing"
+      ],
+      "Examples": {
+         "Valid": [
+            "RR527791575GB",
+            "EE 173 249 278 US"
+         ],
+         "Invalid": [
+            "RR527791576GB",
+            "RR527791575"
+         ]
+      }
+   },
+   {
       "Name": "International Standard Book Number (ISBN-13)",
       "Alternative Names": [
          "ISBN"
       ],
-      "Regex": "^(97[89](?:-?[0-9]){10})$",
+      "Regex": "^(97(?:8(?:-?[0-9]){10}|9-?[1-9](?:-?[0-9]){9}))$",
       "Validator": "isbn-13",
       "plural_name": false,
       "Description": "The 13 digit ISBN of a book, with its check digit.",
@@ -234,6 +331,413 @@
          "Invalid": [
             "9780306406158",
             "9770306406157"
+         ]
+      }
+   },
+   {
+      "Name": "International Standard Book Number (ISBN-10)",
+      "Alternative Names": [
+         "ISBN-10"
+      ],
+      "Regex": "^(ISBN(?:-10)?:? ?[0-9]{9}[0-9X]|(?:ISBN(?:-10)?:? ?)?[0-9]{1,5}-[0-9]{1,7}-[0-9]{1,6}-[0-9X]|ISBN(?:-10)?:? ?[0-9]{1,5} [0-9]{1,7} [0-9]{1,6} [0-9X])$",
+      "Validator": "isbn-10",
+      "plural_name": false,
+      "Description": "The 10 digit ISBN of a book from before 2007, with its modulus 11 check character, after the letters ISBN or written with hyphens.",
+      "Rarity": 0.5,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Book"
+      ],
+      "Examples": {
+         "Valid": [
+            "ISBN 5294211777",
+            "5-2942-1177-7",
+            "ISBN-10: 8-101-64198-X"
+         ],
+         "Invalid": [
+            "ISBN 5294211771",
+            "5294211777",
+            "5-2942-1177-0"
+         ]
+      }
+   },
+   {
+      "Name": "Legal Entity Identifier (LEI)",
+      "Alternative Names": [
+         "LEI"
+      ],
+      "Regex": "^([0-9A-Z]{18}[0-9]{2})$",
+      "Validator": "lei",
+      "plural_name": false,
+      "Description": "The 20 character code of a legal entity in financial transactions (ISO 17442), with two ISO 7064 MOD 97-10 check digits.",
+      "Rarity": 0.4,
+      "URL": "https://search.gleif.org/#/record/",
+      "Tags": [
+         "Identifiers",
+         "Finance",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "595I00PF7AKLFKSBV085",
+            "50890014J3RV87D7M123"
+         ],
+         "Invalid": [
+            "595I00PF7AKLFKSBV086",
+            "595I00PF7AKLFKSBV08"
+         ]
+      }
+   },
+   {
+      "Name": "Brazilian CNPJ Number",
+      "Alternative Names": [
+         "CNPJ"
+      ],
+      "Regex": "^([0-9A-Z]{2}\\.?[0-9A-Z]{3}\\.?[0-9A-Z]{3}\\/?[0-9A-Z]{4}-?[0-9]{2})$",
+      "Validator": "cnpj",
+      "plural_name": false,
+      "Description": "The number of a company in Brazil's national register of legal entities, numeric or (since July 2026) alphanumeric, with two modulus 11 check digits.",
+      "Rarity": 0.4,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Finance",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "99.991.972/0001-52",
+            "HU3CGO5M000193"
+         ],
+         "Invalid": [
+            "99.991.972/0001-53",
+            "9999197200015"
+         ]
+      }
+   },
+   {
+      "Name": "Chinese Resident Identity Card Number",
+      "Alternative Names": [
+         "Citizen Identification Number"
+      ],
+      "Regex": "^([1-9][0-9]{5}(?:18|19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9X])$",
+      "Validator": "china-resident-id",
+      "plural_name": false,
+      "Description": "The 18 character citizen identification number of a Chinese citizen (GB 11643-1999): area code, date of birth, a serial number and an ISO 7064 MOD 11-2 check character.",
+      "Rarity": 0.4,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "National ID"
+      ],
+      "Examples": {
+         "Valid": [
+            "110101199003072455",
+            "44030520010815368X"
+         ],
+         "Invalid": [
+            "11010119900307245X",
+            "110101199013072455"
+         ]
+      }
+   },
+   {
+      "Name": "Indian Permanent Account Number (PAN)",
+      "Alternative Names": [
+         "PAN"
+      ],
+      "Regex": "^([A-Z]{3}[ABCFGHJLPT][A-Z][0-9]{4}[A-Z])$",
+      "plural_name": false,
+      "Description": "The 10 character tax number of the Indian Income Tax Department: 3 letters, the holder's status (P for an individual, C for a company, ...), a letter, 4 digits and a check letter.",
+      "Rarity": 0.4,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "National ID",
+         "Finance"
+      ],
+      "Examples": {
+         "Valid": [
+            "ABCPV1234K",
+            "QWEFR7065Z"
+         ],
+         "Invalid": [
+            "ABCXV1234K",
+            "ABCP1234KV"
+         ]
+      }
+   },
+   {
+      "Name": "Spanish Foreigner Identity Number (NIE)",
+      "Alternative Names": [
+         "NIE"
+      ],
+      "Regex": "^([XYZ]-?[0-9]{7}-?[A-HJ-NP-TV-Z])$",
+      "Validator": "nif",
+      "plural_name": false,
+      "Description": "The identity and tax number of a foreigner in Spain: X, Y or Z, 7 digits and a check letter.",
+      "Rarity": 0.4,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "National ID"
+      ],
+      "Examples": {
+         "Valid": [
+            "X7050068Q",
+            "Y1254992B",
+            "Z1254992W"
+         ],
+         "Invalid": [
+            "X7050068H",
+            "W7050068Q"
+         ]
+      }
+   },
+   {
+      "Name": "International Standard Serial Number (ISSN)",
+      "Alternative Names": [
+         "ISSN"
+      ],
+      "Regex": "^((?:ISSN:? ?)?[0-9]{4}-[0-9]{3}[0-9X])$",
+      "Validator": "issn",
+      "plural_name": false,
+      "Description": "The number of a serial publication (a journal, magazine or series), with its modulus 11 check character.",
+      "Rarity": 0.3,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Book",
+         "Media"
+      ],
+      "Examples": {
+         "Valid": [
+            "ISSN 8973-6222",
+            "6685-038X"
+         ],
+         "Invalid": [
+            "8973-6223",
+            "89736222"
+         ]
+      }
+   },
+   {
+      "Name": "Spanish National Identity Document (DNI) Number",
+      "Alternative Names": [
+         "DNI",
+         "NIF"
+      ],
+      "Regex": "^([0-9]{8}-?[A-HJ-NP-TV-Z])$",
+      "Validator": "nif",
+      "plural_name": false,
+      "Description": "The number of a Spanish identity card, which is also the tax number (NIF) of a Spanish person: 8 digits and a check letter.",
+      "Rarity": 0.3,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "National ID"
+      ],
+      "Examples": {
+         "Valid": [
+            "76376556L",
+            "96749020-A"
+         ],
+         "Invalid": [
+            "76376556X",
+            "76376556I"
+         ]
+      }
+   },
+   {
+      "Name": "French Social Security Number (NIR)",
+      "Alternative Names": [
+         "NIR",
+         "INSEE Number"
+      ],
+      "Regex": "^([12] ?[0-9]{2} ?(?:0[1-9]|1[0-2]) ?(?:[0-9]{2}|2[AB]) ?[0-9]{3} ?[0-9]{3} ?[0-9]{2})$",
+      "Validator": "nir",
+      "plural_name": false,
+      "Description": "The registration number of a person in France's national register (INSEE), the social security number: sex, year and month of birth, place of birth, a serial number and a 2 digit key.",
+      "Rarity": 0.3,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "National ID",
+         "Social Security Number"
+      ],
+      "Examples": {
+         "Valid": [
+            "179127502249179",
+            "2 56 05 2A 551 634 26",
+            "109072B84765239"
+         ],
+         "Invalid": [
+            "179127502249180",
+            "579127502249179"
+         ]
+      }
+   },
+   {
+      "Name": "United States Postal Service (USPS) Tracking Number",
+      "Alternative Names": [
+         "USPS IMpb"
+      ],
+      "Regex": "^(9[2-4][0-9]{2}(?: ?[0-9]{4}){4,5} ?[0-9]{2})$",
+      "Validator": "usps-impb",
+      "plural_name": false,
+      "Description": "The 22 or 26 digit tracking number of a USPS package (Intelligent Mail package barcode), with a MOD 10 check digit.",
+      "Rarity": 0.3,
+      "URL": "https://tools.usps.com/go/TrackConfirmAction?tLabels=",
+      "Tags": [
+         "Identifiers",
+         "Tracking",
+         "Mailing",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "9400467468878145512159",
+            "9205 7962 7911 0410 8348 53",
+            "93612421195196992723602247"
+         ],
+         "Invalid": [
+            "9400467468878145512150",
+            "9100467468878145512159"
+         ]
+      }
+   },
+   {
+      "Name": "Vehicle Identification Number (VIN)",
+      "Alternative Names": [
+         "VIN"
+      ],
+      "Regex": "^([A-HJ-NPR-Z0-9]{8}[0-9X][A-HJ-NPR-TV-Y1-9][A-HJ-NPR-Z0-9]{3}[0-9]{4})$",
+      "Validator": "vin",
+      "plural_name": false,
+      "Description": "The 17 character number of a motor vehicle, without I, O or Q, with the check digit in position 9 that 49 CFR 565 requires for vehicles sold in the United States and Canada.",
+      "Rarity": 0.3,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "1M8GDM9A8K4M38283",
+            "5YJ3E1EA5PRAC4213"
+         ],
+         "Invalid": [
+            "1M8GDM9AXK4M38283",
+            "1M8GOM9A8K4M38283"
+         ]
+      }
+   },
+   {
+      "Name": "International Securities Identification Number (ISIN)",
+      "Alternative Names": [
+         "ISIN"
+      ],
+      "Regex": "^([A-Z]{2}[A-Z0-9]{9}[0-9])$",
+      "Validator": "isin",
+      "plural_name": false,
+      "Description": "The 12 character code of a security (ISO 6166): a country code, 9 characters and a Luhn check digit.",
+      "Rarity": 0.3,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Finance",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "XS4321001100",
+            "DE0003YZRZZ8"
+         ],
+         "Invalid": [
+            "XS4321001102",
+            "xs4321001100"
+         ]
+      }
+   },
+   {
+      "Name": "Indian Aadhaar Number",
+      "Alternative Names": [
+         "Aadhaar"
+      ],
+      "Regex": "^([2-9][0-9]{3} ?[0-9]{4} ?[0-9]{4})$",
+      "Validator": "aadhaar",
+      "plural_name": false,
+      "Description": "The 12 digit identity number of a resident of India, issued by UIDAI, with a Verhoeff check digit.",
+      "Rarity": 0.2,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "National ID",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "325512666592",
+            "9255 4849 4527"
+         ],
+         "Invalid": [
+            "325512666593",
+            "125512666592"
+         ]
+      }
+   },
+   {
+      "Name": "Australian Business Number (ABN)",
+      "Alternative Names": [
+         "ABN"
+      ],
+      "Regex": "^([0-9]{2} ?[0-9]{3} ?[0-9]{3} ?[0-9]{3})$",
+      "Validator": "abn",
+      "plural_name": false,
+      "Description": "The 11 digit number of a business in the Australian Business Register, with two modulus 89 check digits.",
+      "Rarity": 0.2,
+      "URL": "https://abr.business.gov.au/ABN/View?abn=",
+      "Tags": [
+         "Identifiers",
+         "Finance",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "10101265308",
+            "10 101 265 308"
+         ],
+         "Invalid": [
+            "10101265309",
+            "1010126530"
+         ]
+      }
+   },
+   {
+      "Name": "International Mobile Equipment Identity (IMEI)",
+      "Alternative Names": [
+         "IMEI"
+      ],
+      "Regex": "^([0-9]{15})$",
+      "Validator": "luhn",
+      "plural_name": false,
+      "Description": "The 15 digit number of a mobile phone or modem (3GPP TS 23.003): an 8 digit Type Allocation Code, a 6 digit serial number and a Luhn check digit.",
+      "Rarity": 0.1,
+      "URL": null,
+      "Tags": [
+         "Identifiers",
+         "Phone",
+         "Charset Only"
+      ],
+      "Examples": {
+         "Valid": [
+            "350178133203489",
+            "868391286068428"
+         ],
+         "Invalid": [
+            "350178133203481",
+            "35017813320348"
          ]
       }
    }

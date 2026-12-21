@@ -186,6 +186,12 @@ fn area_validator_factor(validator: &str, alphabet: &str) -> Option<f64> {
         "iban" => Some(1.0 / 97.0),
         "orcid" => Some(1.0 / 11.0),
         "isbn-13" => Some(0.1),
+        "isbn-10" | "issn" | "vin" | "china-resident-id" => Some(1.0 / 11.0),
+        "isin" | "aadhaar" | "upu-s10" | "usps-impb" => Some(0.1),
+        "lei" | "nir" => Some(1.0 / 97.0),
+        "cnpj" => Some(0.01),
+        "nif" => Some(1.0 / 23.0),
+        "abn" => Some(1.0 / 89.0),
         // --- end ids ---
         // --- files ---
         // --- end files ---

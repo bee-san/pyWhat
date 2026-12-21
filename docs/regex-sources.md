@@ -59,6 +59,23 @@ change different lines:
 
 | Regexes | Project | URL | Version | Licence |
 |---|---|---|---|---|
+| Australian Business Number (ABN) | Australian Business Register, Format of the ABN | https://abr.business.gov.au/Help/AbnFormat | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Brazilian CNPJ Number | Receita Federal, Manual de Cálculo do DV do CNPJ (alphanumeric CNPJ) | https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/documentos-tecnicos/cnpj | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Chinese Resident Identity Card Number | GB 11643-1999, Citizen identification number (copy published by the Beijing government; the standard's record on openstd.samr.gov.cn) | https://zjw.beijing.gov.cn/Portals/0/zhuanti/fazhan/身份证GB11643-1999.pdf | fetched 2026-12-21 | own regex, written from the format's documentation |
+| French Social Security Number (NIR) | INSEE, Identifiant d'individus : NIR | https://xml.insee.fr/schema/nir.html | fetched 2026-12-21 | own regex, written from the format's documentation |
+| IMDb Name ID, IMDb Title ID | IMDb Developer, Key Concepts (IMDb IDs) | https://developer.imdb.com/documentation/key-concepts | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Indian Aadhaar Number | UIDAI, Approach for Aadhaar Seeding v1.1 (June 2015): 12 digits, not starting with 0 or 1, Verhoeff check | https://ia801601.us.archive.org/13/items/aadhaar_seeding_june_2015_v1.1/aadhaar_seeding_june_2015_v1.1.pdf | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Indian Permanent Account Number (PAN) | Income Tax Department, How PAN is formed | https://www.incometaxindia.gov.in/w/how-pan-is-formed-and-how-it-gets-its-unique-identity- | fetched 2026-12-21 | own regex, written from the format's documentation |
+| International Mobile Equipment Identity (IMEI) | 3GPP TS 23.003, clause 6.2.1 and annex B | https://www.3gpp.org/ftp/Specs/archive/23_series/23.003/ | fetched 2026-12-21 | own regex, written from the format's documentation |
+| International Securities Identification Number (ISIN) | ISO/TC 68, What is ISIN? | https://committee.iso.org/sites/tc68/home/articles/content-left-area/articles/what-is-isin.html | fetched 2026-12-21 | own regex, written from the format's documentation |
+| International Standard Book Number (ISBN-10) | ISBN Users' Manual, 4. Structure of ISBN (International ISBN Agency, archived) | https://web.archive.org/web/20130522043458/www.isbn.org/standards/home/isbn/international/html/usm4.htm | fetched 2026-12-21 | own regex, written from the format's documentation |
+| International Standard Music Number (ISMN) | Library of Congress (U.S. ISMN Agency), Numerical Structure of ISMN | https://www.loc.gov/ismn/structure.html | fetched 2026-12-21 | own regex, written from the format's documentation |
+| International Standard Serial Number (ISSN) | ISSN International Centre, What is an ISSN?; Library of Congress, Calculating the Check Digit | https://www.issn.org/understanding-the-issn/what-is-an-issn/ | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Legal Entity Identifier (LEI) | ISO 17442-1:2019, clauses 4 and 5 (ISO's preview) | https://cdn.standards.iteh.ai/samples/75998/2b77042cb3a346fda3b26dfd6bfd42ca/ISO-17442-2019.pdf | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Spanish Foreigner Identity Number (NIE), Spanish National Identity Document (DNI) Number | Ministerio del Interior, Cálculo del dígito de control del NIF/NIE | https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/calculo-del-digito-de-control-del-nif-nie/ | fetched 2026-12-21 | own regex, written from the format's documentation |
+| UPU S10 Postal Item Identifier | UPU standard S10-12, 5.4 Check digit | https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf | fetched 2026-12-21 | own regex, written from the format's documentation |
+| United States Postal Service (USPS) Tracking Number | USPS Publication 199, version 35 (IMpb, MOD 10 check digit) | https://postalpro.usps.com/pub199 | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Vehicle Identification Number (VIN) | 49 CFR 565.13 and 565.15 | https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-565 | fetched 2026-12-21 | own regex, written from the format's documentation |
 
 ## files
 
