@@ -299,3 +299,41 @@ fn url_regex_does_not_backtrack_catastrophically() {
         assert_fast(&[URL], &[Boundaryless], id, &text);
     }
 }
+
+/// The links that have their own regex (network.json, social.json) are still URLs: the URL
+/// regex matches them whole, next to the specific regex.
+#[test]
+fn links_with_their_own_regex_are_still_urls() {
+    let cases: &[(&str, &str)] = &[
+        ("WebSocket URL", "wss://stream.example.com/v1/socket"),
+        (
+            "Spotify URL",
+            "https://open.spotify.com/track/0123456789ABCDEFabcdef",
+        ),
+        ("Twitch URL", "https://www.twitch.tv/videos/2012345678"),
+        (
+            "Reddit Post URL",
+            "https://www.reddit.com/r/rust/comments/1abc2de/a_title/",
+        ),
+        (
+            "X Post URL",
+            "https://x.com/ExampleUser/status/1870000000000000001",
+        ),
+        ("Vimeo Video URL", "https://vimeo.com/123456789"),
+        (
+            "Apple App Store URL",
+            "https://apps.apple.com/us/app/example-app/id1234567890",
+        ),
+        ("Google Meet URL", "https://meet.google.com/abc-mnop-xyz"),
+        (
+            "Zoom Meeting URL",
+            "https://us02web.zoom.us/j/81234567890?pwd=abcdef",
+        ),
+    ];
+    let identifier = identifier(Filter::default());
+    for &(name, link) in cases {
+        let text = format!("Visit {link} today");
+        assert_eq!(matched(&identifier, &text, URL), [link], "{name}");
+        assert_eq!(matched(&identifier, &text, name), [link], "{name}");
+    }
+}

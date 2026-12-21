@@ -230,6 +230,330 @@
       }
    },
    {
+      "Name": "Base64 Data URI",
+      "Alternative Names": [
+         "Data URL"
+      ],
+      "Regex": "(?i)^(data:[a-z]+/[a-z0-9][a-z0-9.+-]*(?:;[a-z0-9-]+=[a-z0-9._+-]+)*;base64,[a-z0-9+/]{4,}={0,2})$",
+      "plural_name": false,
+      "Description": "A data: URI (RFC 2397) with a media type and a Base64 payload, as used for inline images.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Base64"
+      ],
+      "Examples": {
+         "Valid": [
+            "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+            "data:text/plain;charset=utf-8;base64,SGVsbG8sIHB5V2hhdCE="
+         ],
+         "Invalid": [
+            "data:,A%20brief%20note",
+            "data:text/plain,hello",
+            "data:image/png;base64,",
+            "data:;base64,SGVsbG8="
+         ]
+      }
+   },
+   {
+      "Name": "Git SSH Remote URL",
+      "Alternative Names": [
+         "Git SSH URL"
+      ],
+      "Regex": "(?i)^((?:ssh://git@[a-z0-9.-]+(?::[0-9]{1,5})?/|git@[a-z0-9-]+(?:\\.[a-z0-9-]+)+:)~?[a-z0-9_.-]+(?:/[a-z0-9_.-]+)+/?)$",
+      "plural_name": false,
+      "Description": "A Git repository reached over SSH, in the scp-like form (git@host:owner/repo.git) or as an ssh:// URL.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Networking",
+         "SSH"
+      ],
+      "Examples": {
+         "Valid": [
+            "git@github.com:example-org/example-repo.git",
+            "git@gitlab.example.com:group/subgroup/project.git",
+            "ssh://git@git.example.org:2222/team/tool.git"
+         ],
+         "Invalid": [
+            "git@github.com",
+            "git@localhost:repo.git",
+            "https://github.com/example-org/example-repo.git"
+         ]
+      }
+   },
+   {
+      "Name": "Mailto URI",
+      "Alternative Names": [
+         "Mailto Link"
+      ],
+      "Regex": "(?i)^(mailto:[a-z0-9._%+-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+(?:,[a-z0-9._%+-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+)*(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A mailto: link (RFC 6068) to one or more email addresses, optionally with header fields such as subject.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Email"
+      ],
+      "Examples": {
+         "Valid": [
+            "mailto:someone@example.com",
+            "mailto:alice@example.org,bob@example.net?subject=Hello%20there&body=Hi"
+         ],
+         "Invalid": [
+            "mailto:",
+            "mailto:someone",
+            "mailto:someone@localhost"
+         ]
+      }
+   },
+   {
+      "Name": "Tel URI",
+      "Alternative Names": [
+         "Telephone URI"
+      ],
+      "Regex": "(?i)^(tel:(?:\\+[0-9().-]*[0-9][0-9().-]*|[0-9a-f*#().-]*[0-9a-f*#][0-9a-f*#().-]*(?:;[a-z0-9-]+(?:=[^\\s;]+)?)*;phone-context=[^\\s;]+)(?:;[a-z0-9-]+(?:=[^\\s;]+)?)*)$",
+      "plural_name": false,
+      "Description": "A tel: URI (RFC 3966): a global number starting with +, or a local number with a phone-context.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Phone"
+      ],
+      "Examples": {
+         "Valid": [
+            "tel:+1-201-555-0123",
+            "tel:+44(0)20.7946.0958;ext=12",
+            "tel:7042;phone-context=example.com"
+         ],
+         "Invalid": [
+            "tel:",
+            "tel:+",
+            "tel:7042",
+            "tel:+---"
+         ]
+      }
+   },
+   {
+      "Name": "WebSocket URL",
+      "Alternative Names": [
+         "WebSocket URI"
+      ],
+      "Regex": "(?i)^(wss?://(?:[a-z0-9-]+(?:\\.[a-z0-9-]+)*|\\[[0-9a-f:.]+\\])(?::[0-9]{1,5})?(?:/[^\\s#]*)?(?:\\?[^\\s#]*)?)$",
+      "plural_name": false,
+      "Description": "A WebSocket URL (RFC 6455): ws:// or wss://, a host, an optional port, path and query.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Networking"
+      ],
+      "Examples": {
+         "Valid": [
+            "wss://stream.example.com/v1/socket?token=abc",
+            "ws://127.0.0.1:8080/",
+            "ws://[::1]:9000/chat"
+         ],
+         "Invalid": [
+            "wss://",
+            "https://example.com/socket",
+            "ws:/example.com"
+         ]
+      }
+   },
+   {
+      "Name": "RTSP URL With Credentials",
+      "Alternative Names": [
+         "RTSP Stream URL With Password"
+      ],
+      "Regex": "(?i)^(rtsps?://[^\\s:@/]+:[^\\s@/]+@[^\\s/@]+(?:/[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "An RTSP stream URL (RFC 7826), as used by IP cameras, with a username and password in it.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "Bug Bounty",
+         "Networking",
+         "URL"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "rtsp://admin:",
+               "camera-pass-1@192.0.2.10:554/stream1"
+            ],
+            [
+               "rtsps://viewer:",
+               "s3cret@cam.example.com/live"
+            ]
+         ],
+         "Invalid": [
+            "rtsp://192.0.2.10:554/stream1",
+            "rtsp://admin@192.0.2.10/stream1"
+         ]
+      }
+   },
+   {
+      "Name": "SMB URL With Credentials",
+      "Alternative Names": [
+         "SMB Share URL With Password"
+      ],
+      "Regex": "(?i)^(smb://(?:[^\\s;:@/]+;)?[^\\s;:@/]+:[^\\s@/]+@[^\\s/@]+(?:/[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "An smb:// URL of a Windows (SMB/CIFS) share with a username and password in it.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "Bug Bounty",
+         "Networking",
+         "URL",
+         "Windows"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "smb://WORKGROUP;user:",
+               "share-pass-1@fileserver/share/folder/file.txt"
+            ],
+            [
+               "smb://backup:",
+               "p4ss@192.0.2.20/backups"
+            ]
+         ],
+         "Invalid": [
+            "smb://fileserver/share",
+            "smb://user@fileserver/share"
+         ]
+      }
+   },
+   {
+      "Name": "MQTT URL With Credentials",
+      "Alternative Names": [
+         "MQTT Broker URL With Password"
+      ],
+      "Regex": "(?i)^(mqtts?://[^\\s:@/]*:[^\\s@/]+@[^\\s/@]+(?:/[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "The URL of an MQTT broker with a username and password in it.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Credentials",
+         "Bug Bounty",
+         "Networking",
+         "URL",
+         "IoT"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "mqtt://sensor:",
+               "mqtt-pass-1@broker.example.com:1883"
+            ],
+            [
+               "mqtts://:",
+               "token123@broker.example.com:8883"
+            ]
+         ],
+         "Invalid": [
+            "mqtt://broker.example.com:1883",
+            "mqtt://sensor@broker.example.com"
+         ]
+      }
+   },
+   {
+      "Name": "I2P Base32 Address",
+      "Alternative Names": [
+         "I2P Address"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:[a-z2-7]{51}[aq]|[a-z2-7]{56,})\\.b32\\.i2p(?::[0-9]{1,5})?(?:/[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "An I2P destination: the Base32 SHA-256 hash of the destination (52 characters, or 56 or more for encrypted lease sets) followed by .b32.i2p.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Networking",
+         "URL",
+         "I2P"
+      ],
+      "Examples": {
+         "Valid": [
+            "a4btuv7vnm2vrkvwunj2npackiyi7i2aanfyghpp6a46evs6dohq.b32.i2p",
+            "http://a4btuv7vnm2vrkvwunj2npackiyi7i2aanfyghpp6a46evs6dohq.b32.i2p/index.html",
+            "2rbq5r6cusgf57am6bie74z5bvaeqxfmhzlxs57ed6gkyavdk2wlnsoo.b32.i2p"
+         ],
+         "Invalid": [
+            "a4btuv7vnm2vrkvwunj2npackiyi7i2aanfyghpp6a46evs6doh.b32.i2p",
+            "a4btuv7vnm2vrkvwunj2npackiyi7i2aanfyghpp6a46evs6dohb.b32.i2p",
+            "a4btuv7vnm2vrkvwunj2npackiyi7i2aanfyghpp6a46evs6dohq.i2p",
+            "a4btuv7vnm2vrkvwunj2npackiyi7i2aanfyghpp6a46evs6dohq.onion"
+         ]
+      }
+   },
+   {
+      "Name": "IPFS URL",
+      "Alternative Names": [
+         "IPFS URI",
+         "IPFS Gateway URL"
+      ],
+      "Regex": "^((?:ipfs://(?:Qm[1-9A-HJ-NP-Za-km-z]{44}|b[a-z2-7]{58,})|https?://[a-z0-9.-]+(?::[0-9]{1,5})?/ipfs/(?:Qm[1-9A-HJ-NP-Za-km-z]{44}|b[a-z2-7]{58,})|https?://b[a-z2-7]{58,}\\.ipfs\\.[a-z0-9.-]+(?::[0-9]{1,5})?)(?:[/?][^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to IPFS content: an ipfs:// URI, a path gateway URL (/ipfs/<CID>) or a subdomain gateway URL (<CID>.ipfs.<gateway>).",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "IPFS"
+      ],
+      "Examples": {
+         "Valid": [
+            "ipfs://bafkreidjog4mr3f6cry3s5pe6nm4n477q442e5ln7ditlziiyxqmrhmodi",
+            "ipfs://QmXEnru6Ah3tZ5sNcxavZBf2uqFuFo8t7JSYtdQ9RUpDHD/readme.txt",
+            "https://ipfs.io/ipfs/bafkreidjog4mr3f6cry3s5pe6nm4n477q442e5ln7ditlziiyxqmrhmodi/index.html",
+            "https://bafkreidjog4mr3f6cry3s5pe6nm4n477q442e5ln7ditlziiyxqmrhmodi.ipfs.dweb.link/"
+         ],
+         "Invalid": [
+            "ipfs://bafkreidjog4mr3f6cry",
+            "https://ipfs.io/ipfs/",
+            "https://ipfs.io/ipns/example.com"
+         ]
+      }
+   },
+   {
+      "Name": "JDBC URL",
+      "Alternative Names": [
+         "JDBC Connection String"
+      ],
+      "Regex": "(?i)^(jdbc:[a-z][a-z0-9]*:[^\\s]+)$",
+      "plural_name": false,
+      "Description": "A Java database connection URL, jdbc:<subprotocol>:<subname>.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Database",
+         "Java"
+      ],
+      "Examples": {
+         "Valid": [
+            "jdbc:postgresql://db.example.com:5432/app",
+            "jdbc:mysql://localhost:3306/mysql",
+            "jdbc:derby:testdb;create=true",
+            "jdbc:oracle:thin:@db.example.com:1521:ORCL"
+         ],
+         "Invalid": [
+            "jdbc:",
+            "jdbc:postgresql",
+            "odbc:postgresql://db.example.com/app"
+         ]
+      }
+   },
+   {
       "Name": "Aha Domain",
       "Regex": "^(([A-Za-z0-9](?:[A-Za-z0-9\\-]{0,61}[A-Za-z0-9])\\.aha\\.io))$",
       "plural_name": false,
@@ -947,6 +1271,33 @@
                "chat.",
                "zulip.or"
             ]
+         ]
+      }
+   },
+   {
+      "Name": "Windows UNC Path",
+      "Alternative Names": [
+         "UNC Path"
+      ],
+      "Regex": "^(\\\\\\\\[A-Za-z0-9][A-Za-z0-9.-]*[A-Za-z0-9]\\\\[A-Za-z0-9_$-][A-Za-z0-9._$-]*(?:\\\\[A-Za-z0-9_$-][A-Za-z0-9._$-]*)*\\\\?)$",
+      "plural_name": false,
+      "Description": "A Windows network path to a share: \\\\host\\share, optionally followed by folders and a file.",
+      "Rarity": 0.8,
+      "URL": null,
+      "Tags": [
+         "Networking",
+         "Windows"
+      ],
+      "Examples": {
+         "Valid": [
+            "\\\\fileserver\\share",
+            "\\\\fileserver.example.com\\Public\\Reports\\2026-q4.xlsx",
+            "\\\\192.0.2.20\\C$\\Windows"
+         ],
+         "Invalid": [
+            "\\\\fileserver",
+            "C:\\Windows\\System32",
+            "\\fileserver\\share"
          ]
       }
    }
