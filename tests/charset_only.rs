@@ -167,6 +167,14 @@ fn area_validator_factor(validator: &str, alphabet: &str) -> Option<f64> {
         // A 30 bit BCH checksum; mixed-case strings fail too
         "bech32" => Some(2f64.powi(-30)),
         "bip32-extended-key" | "bitcoin-wif" => Some(2f64.powi(-32)),
+        // 2 byte checksums (BLAKE2b, CRC16)
+        "ss58-polkadot" | "ss58-kusama" | "stellar-strkey" => Some(2f64.powi(-16)),
+        "algorand-address" | "tezos-address" | "zcash-transparent-address" | "filecoin-address" => {
+            Some(2f64.powi(-32))
+        }
+        "avalanche-address" => Some(2f64.powi(-30)),
+        // no checksum: the regexes' prefixes have to do it
+        "ipfs-cid" => Some(1.0),
         // --- end crypto ---
         // --- cloud ---
         // --- end cloud ---

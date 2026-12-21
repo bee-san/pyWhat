@@ -76,11 +76,15 @@ fn validators() {
                 "bitcoincash:qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
                 "qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
                 "BITCOINCASH:QPM2QSZNHKS23Z7629MMS6S4CWEF74VCWVY22GDX6A",
+                // Kaspa addresses use the same checksum (rusty-kaspa's test vectors)
+                "kaspatest:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhqrxplya",
+                "kaspatest:qyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhe837j2d",
             ],
             &[
                 "qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lr",
                 "bitcoincash:Qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
                 "bchtest:qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
+                "kaspatest:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhqrxplyq",
                 "q",
             ],
         ),

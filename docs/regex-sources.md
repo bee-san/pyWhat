@@ -24,6 +24,17 @@ change different lines:
 
 | Regexes | Project | URL | Version | Licence |
 |---|---|---|---|---|
+| Polkadot (DOT) Wallet Address, Kusama (KSM) Wallet Address | Polkadot SDK documentation (SS58 format); `SS58PRE` from polkadot-sdk `substrate/primitives/core/src/crypto.rs` | https://developers.polkadot.com/reference/parachains/accounts/ | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Stellar (XLM) Wallet Address, Stellar Secret Seed | SEP-23 (strkey) | https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Algorand (ALGO) Wallet Address | Algorand developer portal | https://dev.algorand.co/concepts/accounts/keys-signing | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Tezos (XTZ) Address | Tezos documentation; the prefixes from Octez `src/lib_crypto/base58.ml` | https://docs.tezos.com/architecture/accounts | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Zcash (ZEC) Transparent Address, Zcash (ZEC) Sapling Address | Zcash protocol specification, sections 5.6.1.1 and 5.6.3.1 | https://zips.z.cash/protocol/protocol.pdf | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Dash (DASH) Wallet Address | Dash Core `src/chainparams.cpp` (`PUBKEY_ADDRESS` 76) | https://github.com/dashpay/dash/blob/master/src/chainparams.cpp | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Filecoin (FIL) Address | Filecoin specification, Address | https://spec.filecoin.io/appendix/address/ | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Avalanche (AVAX) Wallet Address | Avalanche documentation, Cryptographic Primitives | https://build.avax.network/docs/rpcs/other/standards/cryptographic-primitives | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Kaspa (KAS) Wallet Address | rusty-kaspa `crypto/addresses` (prefix, versions, checksum) | https://github.com/kaspanet/rusty-kaspa/tree/master/crypto/addresses | fetched 2026-12-21 | own regex, written from the format's documentation |
+| IPFS Content Identifier (CIDv0), IPFS Content Identifier (CIDv1) | IPFS documentation, Content Identifiers | https://docs.ipfs.tech/concepts/content-addressing/ | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Ethereum Name Service (ENS) Name | ENS documentation, ETH Registrar (names of 3 characters or more) | https://docs.ens.domains/registry/eth/ | fetched 2026-12-21 | own regex, written from the format's documentation |
 
 ## cloud
 
