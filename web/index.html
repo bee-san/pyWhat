@@ -61,6 +61,12 @@
   footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.25rem 0 2rem;
            font-size: .9rem; color: var(--muted); }
   footer a { color: var(--muted); }
+  #star { position: fixed; right: 1rem; bottom: 1rem; max-width: 20rem; z-index: 10;
+          background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent);
+          box-shadow: 0 4px 16px rgba(0, 0, 0, .15); padding: .7rem 2.2rem .7rem 1rem; font-size: .95rem; }
+  #star[hidden] { display: none; }
+  #star button { position: absolute; top: .3rem; right: .4rem; border: 0; background: none;
+                 font-size: 1.2rem; line-height: 1; color: var(--muted); cursor: pointer; padding: .2rem; }
 </style>
 </head>
 <body>
@@ -236,6 +242,32 @@ if (new URLSearchParams(location.search).has("selftest")) {
   }
   show();
 }
+</script>
+<div id="star" role="status" hidden>
+  If you like pyWhat, please <a href="https://github.com/bee-san/pyWhat">star it on GitHub</a>.
+  Thank you!
+  <button type="button" aria-label="Close">&times;</button>
+</div>
+<script>
+// Asks for a GitHub star each time someone identifies their own text (not the example text).
+(() => {
+  const text = document.getElementById("text");
+  const star = document.getElementById("star");
+  const example = text.defaultValue;
+  let shownFor = null;
+  let timer;
+  text.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const value = text.value.trim();
+      if (!value || value === example.trim() || value === shownFor) return;
+      shownFor = value;
+      star.hidden = false;
+    }, 1000);
+  });
+  star.querySelector("button").addEventListener("click", () => { star.hidden = true; });
+  star.querySelector("a").addEventListener("click", () => { star.hidden = true; });
+})();
 </script>
 </body>
 </html>
