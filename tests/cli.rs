@@ -477,6 +477,23 @@ fn stdin_without_inputs() {
     assert_eq!(names(&stdout), ["TryHackMe Flag Format"]);
 }
 
+#[cfg(unix)]
+#[test]
+fn closed_stdin_is_empty_stdin() {
+    // fd 0 is closed (`what <&-`): Python's `sys.stdin` was None and it crashed (#312);
+    // Rust's std gives a closed fd 0 /dev/null, so it is read as empty stdin
+    let output = Command::new("sh")
+        .arg("-c")
+        .arg(format!("exec {} <&-", env!("CARGO_BIN_EXE_what")))
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .expect("sh runs");
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(String::from_utf8_lossy(&output.stdout), "Nothing found!\n");
+}
+
 fn utf16_with_bom(text: &str) -> Vec<u8> {
     let mut data = vec![0xFF, 0xFE];
     data.extend(text.encode_utf16().flat_map(u16::to_le_bytes));
