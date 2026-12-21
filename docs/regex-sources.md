@@ -75,6 +75,18 @@ change different lines:
 | Regexes | Project | URL | Version | Licence |
 |---|---|---|---|---|
 | Aha Domain, Azure API Management Direct Management Key, Azure API Management Subscription Key, Azure Function URL, Azure OpenAI Endpoint, ClickHelp URL, Couchbase Capella URL, Datadog Site, Deputy Domain, Duo Security Domain, FTP URL With Credentials, Fibery Domain, Freshdesk Domain, HashiCorp Cloud (HCP) Vault URL, Hasura Domain, InvoiceOcean Domain, Kanban Tool Domain, LDAP URL, LiveAgent Domain, Loggly Domain, Mite Domain, OpenVPN API URL, SQL Server Connection String, Sauce Labs Domain, SignalWire Domain, Sumo Logic API Endpoint, Tines Webhook URL, URL With Credentials, User.com Domain, ZulipChat Domain | secrets detector database | | bb97c3e | AGPL-3.0 |
+| Base64 Data URI | RFC 2397, The "data" URL scheme | https://www.rfc-editor.org/rfc/rfc2397 | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Git SSH Remote URL | git-clone documentation, GIT URLS (ssh:// and the scp-like syntax) | https://git-scm.com/docs/git-clone#_git_urls | fetched 2026-12-21 | own regex, written from the format's documentation |
+| I2P Base32 Address | I2P, Naming and Address Book (Base32 Names, Extended Base32 Names) | https://i2p.net/en/docs/overview/naming/ | fetched 2026-12-21 | own regex, written from the format's documentation |
+| IPFS URL | IPFS Docs, Address IPFS on the web (ipfs://, path and subdomain gateways) | https://docs.ipfs.tech/how-to/address-ipfs-on-web/ | fetched 2026-12-21 | own regex, written from the format's documentation |
+| JDBC URL | Java SE API, java.sql.DriverManager (jdbc:subprotocol:subname); the JDBC tutorial's examples | https://docs.oracle.com/javase/tutorial/jdbc/basics/connecting.html | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Mailto URI | RFC 6068, The 'mailto' URI Scheme | https://www.rfc-editor.org/rfc/rfc6068 | fetched 2026-12-21 | own regex, written from the format's documentation |
+| MQTT URL With Credentials | mqtt.org, URI Scheme (registered with IANA as provisional `mqtt`) | https://github.com/mqtt/mqtt.org/wiki/URI-Scheme | fetched 2026-12-21 | own regex, written from the format's documentation |
+| RTSP URL With Credentials | RFC 7826 (RTSP 2.0), RTSP URIs use the generic syntax of RFC 3986, whose userinfo is user:password | https://www.rfc-editor.org/rfc/rfc7826 | fetched 2026-12-21 | own regex, written from the format's documentation |
+| SMB URL With Credentials | IANA provisional URI scheme `smb` (syntax with domain;user:password@server) | https://www.iana.org/assignments/uri-schemes/prov/smb | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Tel URI | RFC 3966, The tel URI for Telephone Numbers | https://www.rfc-editor.org/rfc/rfc3966 | fetched 2026-12-21 | own regex, written from the format's documentation |
+| WebSocket URL | RFC 6455, section 3, WebSocket URIs | https://www.rfc-editor.org/rfc/rfc6455#section-3 | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Windows UNC Path | [MS-DTYP] 2.2.57 UNC | https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/62e862f4-2a51-452e-8eeb-dc4ff5ee33cc | fetched 2026-12-21 | own regex, written from the format's documentation |
 
 ## ids
 
@@ -107,3 +119,17 @@ change different lines:
 
 | Regexes | Project | URL | Version | Licence |
 |---|---|---|---|---|
+| Apple App Store URL | Apple Developer Documentation, Requesting App Store reviews (`https://apps.apple.com/app/id<ID>`); the region and name form from Apple's own sample READMEs | https://developer.apple.com/documentation/storekit/requesting-app-store-reviews | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Google Meet URL | Google Meet REST API, Resource: Space (`meetingUri`, `meetingCode` format `[a-z]+-[a-z]+-[a-z]+`) | https://developers.google.com/workspace/meet/api/reference/rest/v2/spaces | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Google Play Store URL | Android Developers, Linking to Google Play; application ID rules in Configure the app module | https://developer.android.com/distribute/marketing-tools/linking-to-google-play | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Instagram Post URL | Meta for Developers, Instagram oEmbed, URL Formats (`/p/` and `/reel/`) | https://developers.facebook.com/docs/instagram-platform/oembed | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Microsoft Teams Meeting URL | Microsoft Graph, Get onlineMeeting (`joinWebUrl` examples) | https://learn.microsoft.com/en-us/graph/api/onlinemeeting-get | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Reddit Post URL, Subreddit URL | reddit API documentation (`[/r/subreddit]/comments/article`, article is an ID36); subreddit names from `subreddit_rx` and `language_subreddit_rx` in reddit's source (r2/r2/models/subreddit.py) | https://www.reddit.com/dev/api#GET_comments_{article} | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Signal Group Link | Signal-Android, GroupInviteLinkUrl.java and GroupLinkPassword.java (`https://signal.group/#` + base64url of the GroupInviteLink protobuf: a 32-byte master key and a 16-byte password) | https://github.com/signalapp/Signal-Android/blob/main/app/src/main/java/org/thoughtcrime/securesms/groups/v2/GroupInviteLinkUrl.java | fetched 2026-12-21 | own regex, written from the format's documentation |
+| SoundCloud URL | SoundCloud Developers, oEmbed (track, set and user URLs) | https://developers.soundcloud.com/docs/oembed | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Spotify URI, Spotify URL | Spotify for Developers, Spotify URIs and IDs | https://developer.spotify.com/documentation/web-api/concepts/spotify-uris-ids | fetched 2026-12-21 | own regex, written from the format's documentation |
+| TikTok Video URL | TikTok for Developers, Embed Videos (oEmbed example URL) | https://developers.tiktok.com/doc/embed-videos | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Twitch URL | Twitch Developers, API Reference: Videos (`url` of a video); usernames are 4 to 25 characters (Twitch Help, Creating an Account with Twitch) | https://dev.twitch.tv/docs/api/reference/videos | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Vimeo Video URL | vimeo/player.js README (`https://vimeo.com/<id>`, `https://player.vimeo.com/video/<id>`) | https://github.com/vimeo/player.js | fetched 2026-12-21 | own regex, written from the format's documentation |
+| X Post URL | X Developer Platform, oEmbed API (`https://x.com/<user>/status/<id>`, `https://twitter.com/...`) | https://docs.x.com/x-for-websites/oembed-api | fetched 2026-12-21 | own regex, written from the format's documentation |
+| Zoom Meeting URL | Zoom API v1 docs (`join_url` `https://zoom.us/j/<id>`, `https://success.zoom.us/j/123456789?pwd=...`); meeting IDs from Zoom Support, Frequently asked questions about meeting and webinar IDs | https://github.com/zoom/api-v1 | fetched 2026-12-21 | own regex, written from the format's documentation |

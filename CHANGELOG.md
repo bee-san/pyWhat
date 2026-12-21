@@ -154,6 +154,12 @@ Python package is a layer over the crate with pyWhat 5's API, and no dependencie
   Tavily, Firecrawl, Browserbase, E2B, Cerebras, Together AI, Axiom, Honeycomb, Polar and
   Bitwarden Secrets Manager. A new validator, `polar-crc32`, checks Polar's checksum. Doppler
   personal tokens now match 40 to 44 characters, as Doppler documents.
+- 28 URI and link regexes. Network: data: URIs with a Base64 payload, Git SSH remotes, mailto:
+  and tel: URIs, WebSocket URLs, RTSP, SMB and MQTT URLs with a password, Windows UNC paths, I2P
+  addresses, IPFS URLs and JDBC URLs. Social and media: Spotify URIs and URLs, Twitch, TikTok,
+  Instagram, Reddit (posts and subreddits), X, Vimeo and SoundCloud links, App Store and Google
+  Play app links, Signal group links, and Zoom, Google Meet and Microsoft Teams meeting links.
+  The generic URL regex still matches the same links.
 - `NOTICE`, with the source and licence of the data pyWhat ships (#303).
 
 ### Fixed (since 5.1.0)
