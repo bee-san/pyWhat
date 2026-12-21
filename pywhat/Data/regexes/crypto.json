@@ -215,5 +215,407 @@
             ]
          ]
       }
+   },
+   {
+      "Name": "Polkadot (DOT) Wallet Address",
+      "Regex": "^(1[1-9A-HJ-NP-Za-km-z]{46,47})$",
+      "Validator": "ss58-polkadot",
+      "plural_name": false,
+      "Description": "A Polkadot address in the SS58 format: Base58 of the network byte 0, a 32 byte account and a 2 byte BLAKE2b checksum.",
+      "Rarity": 1,
+      "URL": "https://polkadot.subscan.io/account/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Polkadot Wallet",
+         "Polkadot"
+      ],
+      "Examples": {
+         "Valid": [
+            "1Yf7Gxuszgh669KdjbuTNqPWK31x8kxTJdMPq58rnNc9FfW",
+            "14dBR16MEGjF4pA1cNRiMe3ifAzrK14APuXoJ1wgwYAcU8ny"
+         ],
+         "Invalid": [
+            "1Yf7Gxuszgh669KdjbuTNqPWK31x8kxTJdMPq58rnNc9FfX",
+            "14dBR16MEGjF4pA1cNRiMe3ifAzrK14APuXoJ1wgwYAcU8n",
+            "EMzoMLnxoVUS2v13Jbvn9QzTGq136Zde21ojRcBPk9ov3sV"
+         ]
+      }
+   },
+   {
+      "Name": "Kusama (KSM) Wallet Address",
+      "Regex": "^([C-HJ][1-9A-HJ-NP-Za-km-z]{46})$",
+      "Validator": "ss58-kusama",
+      "plural_name": false,
+      "Description": "A Kusama address in the SS58 format: Base58 of the network byte 2, a 32 byte account and a 2 byte BLAKE2b checksum.",
+      "Rarity": 1,
+      "URL": "https://kusama.subscan.io/account/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Kusama Wallet",
+         "Kusama"
+      ],
+      "Examples": {
+         "Valid": [
+            "EMzoMLnxoVUS2v13Jbvn9QzTGq136Zde21ojRcBPk9ov3sV",
+            "FhojNZwxwrxk77uM2KKrkrpuodWuWFEixmRYu63UtV9ARiZ"
+         ],
+         "Invalid": [
+            "EMzoMLnxoVUS2v13Jbvn9QzTGq136Zde21ojRcBPk9ov3sW",
+            "FhojNZwxwrxk77uM2KKrkrpuodWuWFEixmRYu63UtV9ARi"
+         ]
+      }
+   },
+   {
+      "Name": "Stellar (XLM) Wallet Address",
+      "Alternative Names": [
+         "Stellar Account ID"
+      ],
+      "Regex": "^(G[A-D][A-Z2-7]{54})$",
+      "Validator": "stellar-strkey",
+      "plural_name": false,
+      "Description": "A Stellar account ID: strkey (SEP-23) Base32 of the version byte 6 << 3, an ED25519 public key and a CRC16 checksum.",
+      "Rarity": 1,
+      "URL": "https://stellar.expert/explorer/public/account/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Stellar Wallet",
+         "Stellar"
+      ],
+      "Examples": {
+         "Valid": [
+            "GD7EI7BPAZKF6LCRS4FK7UFMDDM7ETXLR2WBYYOYEJLKXJZXK7IN6AZZ",
+            "GDL255KFWC7YHBMYUJLTJ6K7H6TO4EZQO34WJ3GJOH7MBONMYDH7XQWJ"
+         ],
+         "Invalid": [
+            "GD7EI7BPAZKF6LCRS4FK7UFMDDM7ETXLR2WBYYOYEJLKXJZXK7IN6AZ2",
+            "GDL255KFWC7YHBMYUJLTJ6K7H6TO4EZQO34WJ3GJOH7MBONMYDH7XQW",
+            "SD7EI7BPAZKF6LCRS4FK7UFMDDM7ETXLR2WBYYOYEJLKXJZXK7IN6AZZ"
+         ]
+      }
+   },
+   {
+      "Name": "Stellar Secret Seed",
+      "Alternative Names": [
+         "Stellar Secret Key"
+      ],
+      "Regex": "^(S[A-D][A-Z2-7]{54})$",
+      "Validator": "stellar-strkey",
+      "plural_name": false,
+      "Description": "A Stellar secret seed (private key): strkey (SEP-23) Base32 of the version byte 18 << 3, an ED25519 seed and a CRC16 checksum. Anyone with it controls the account.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Finance",
+         "Credentials",
+         "Bug Bounty",
+         "Stellar"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "SCPRMXIZUXYBXKIUBDESCQNJSF",
+               "D7ADC3KODC3J6DTKVKYLORP6JAKE5O"
+            ],
+            [
+               "SDKIT7WKXBMGA6R5UFKLI6QC5Q",
+               "NXYZ7332JZMDFLOCST46IIF6TSVCNX"
+            ]
+         ],
+         "Invalid": [
+            "SCPRMXIZUXYBXKIUBDESCQNJSFD7ADC3KODC3J6DTKVKYLORP6JAKE5P",
+            "SDKIT7WKXBMGA6R5UFKLI6QC5QNXYZ7332JZMDFLOCST46IIF6TSVCN"
+         ]
+      }
+   },
+   {
+      "Name": "Algorand (ALGO) Wallet Address",
+      "Regex": "^([A-Z2-7]{57}[AEIMQUY4])$",
+      "Validator": "algorand-address",
+      "plural_name": false,
+      "Description": "An Algorand address: Base32 of a 32 byte public key and the last 4 bytes of its SHA-512/256 hash.",
+      "Rarity": 1,
+      "URL": "https://allo.info/account/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Algorand Wallet",
+         "Algorand"
+      ],
+      "Examples": {
+         "Valid": [
+            "PVOLWAJPWFSTAYXKI6WFK4VRVRTDEN24LIIAE2RVSOHBR7L33PNHVRU7EU",
+            "R3YUHCDV5IGK34RBUNHEARQDM46D2TX3CLJFBFIP7Z6BSGFSUYWUP4JTJY"
+         ],
+         "Invalid": [
+            "PVOLWAJPWFSTAYXKI6WFK4VRVRTDEN24LIIAE2RVSOHBR7L33PNHVRU7EE",
+            "R3YUHCDV5IGK34RBUNHEARQDM46D2TX3CLJFBFIP7Z6BSGFSUYWUP4JTJ"
+         ]
+      }
+   },
+   {
+      "Name": "Tezos (XTZ) Address",
+      "Regex": "^((?:tz[1-4]|KT1)[1-9A-HJ-NP-Za-km-z]{33})$",
+      "Validator": "tezos-address",
+      "plural_name": false,
+      "Description": "A Tezos account (tz1, tz2, tz3, tz4) or smart contract (KT1) address: Base58Check of a 3 byte prefix and a 20 byte hash.",
+      "Rarity": 1,
+      "URL": "https://tzkt.io/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Tezos Wallet",
+         "Tezos"
+      ],
+      "Examples": {
+         "Valid": [
+            "tz1McAwoiX1BzLNGeP2D3bG6djsSfvepuJXY",
+            "tz2UkPcJS3UNvrA569WdsQ58G2qAtr9iFWQQ",
+            "tz3UX6wBFdj6459kBH1ei2GojmNJZG8CopED",
+            "tz4ExvKpVeoDhDHo9VXrcgzSeki5SWNFJdKd",
+            "KT1Jtj5jMmwvEstEtSdQ6HBccacRRyB4aRrf"
+         ],
+         "Invalid": [
+            "tz1McAwoiX1BzLNGeP2D3bG6djsSfvepuJXZ",
+            "tz2UkPcJS3UNvrA569WdsQ58G2qAtr9iFWQ",
+            "tz5McAwoiX1BzLNGeP2D3bG6djsSfvepuJXY"
+         ]
+      }
+   },
+   {
+      "Name": "Zcash (ZEC) Transparent Address",
+      "Regex": "^(t[13][1-9A-HJ-NP-Za-km-z]{33})$",
+      "Validator": "zcash-transparent-address",
+      "plural_name": false,
+      "Description": "A Zcash transparent address: Base58Check of the two bytes 0x1C 0xB8 (t1, P2PKH) or 0x1C 0xBD (t3, P2SH) and a 20 byte hash.",
+      "Rarity": 1,
+      "URL": "https://blockchair.com/zcash/address/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Zcash Wallet",
+         "Zcash"
+      ],
+      "Examples": {
+         "Valid": [
+            "t1XjVqz7XR7k2JxYRGXh5VbtETUjztVFttb",
+            "t3Ukox5Fg6tJRhSpJKpj55pqXxnAXJX61T8"
+         ],
+         "Invalid": [
+            "t1XjVqz7XR7k2JxYRGXh5VbtETUjztVFttc",
+            "t3Ukox5Fg6tJRhSpJKpj55pqXxnAXJX61T"
+         ]
+      }
+   },
+   {
+      "Name": "Zcash (ZEC) Sapling Address",
+      "Regex": "^(zs1[02-9ac-hj-np-z]{75})$",
+      "Validator": "bech32",
+      "plural_name": false,
+      "Description": "A Zcash Sapling shielded payment address: Bech32 with the prefix zs of an 11 byte diversifier and a 32 byte key.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Zcash Wallet",
+         "Zcash"
+      ],
+      "Examples": {
+         "Valid": [
+            "zs1gwmpusdwue525tcrlvks02fswjrh6rupsx3khz67gnkn8xzz30v3420cx9s3fx4t8tx0w2l8xeq",
+            "zs1d9t9efgasgqzxsu45kf6cnx7sa9n9kk4vkxlvzldmv970mlhljw2qd2nh05exnp8qalkcllvcdt"
+         ],
+         "Invalid": [
+            "zs1gwmpusdwue525tcrlvks02fswjrh6rupsx3khz67gnkn8xzz30v3420cx9s3fx4t8tx0w2l8xep",
+            "zs1d9t9efgasgqzxsu45kf6cnx7sa9n9kk4vkxlvzldmv970mlhljw2qd2nh05exnp8qalkcllvcd"
+         ]
+      }
+   },
+   {
+      "Name": "Dash (DASH) Wallet Address",
+      "Regex": "^(X[1-9A-HJ-NP-Za-km-z]{33})$",
+      "Validator": "base58check",
+      "plural_name": false,
+      "Description": "A Dash P2PKH address: Base58Check of the version byte 76 and a 20 byte hash.",
+      "Rarity": 1,
+      "URL": "https://blockchair.com/dash/address/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Dash Wallet",
+         "Dash"
+      ],
+      "Examples": {
+         "Valid": [
+            "XpbD4by8ZLL7kuW3yq6JeJVK2yReeVdd9B",
+            "XnuQstu9ovi1HfWfj6JGi1gqzNNj9Cwjs8"
+         ],
+         "Invalid": [
+            "XpbD4by8ZLL7kuW3yq6JeJVK2yReeVdd9C",
+            "XnuQstu9ovi1HfWfj6JGi1gqzNNj9Cwjs"
+         ]
+      }
+   },
+   {
+      "Name": "Filecoin (FIL) Address",
+      "Regex": "^(f[12][a-z2-7]{38}[aiqy]|f3[a-z2-7]{83}[aq])$",
+      "Validator": "filecoin-address",
+      "plural_name": false,
+      "Description": "A Filecoin address of protocol 1 (secp256k1), 2 (actor) or 3 (BLS): Base32 of its payload and a 4 byte BLAKE2b checksum.",
+      "Rarity": 1,
+      "URL": "https://filfox.info/en/address/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Filecoin Wallet",
+         "Filecoin"
+      ],
+      "Examples": {
+         "Valid": [
+            "f1m6h7ipaul6sj273o323kpgdgbrn3rvyvzfxloma",
+            "f3xyn2b35mt2zebzumgoiigz426y4yb5ncfzbitzt5hc4mfddcprgsthaunwhum4ucgqiblf4utx3xff3pk63q"
+         ],
+         "Invalid": [
+            "f1m6h7ipaul6sj273o323kpgdgbrn3rvyvzfxlomq",
+            "f2m6h7ipaul6sj273o323kpgdgbrn3rvyvzfxloma",
+            "f3xyn2b35mt2zebzumgoiigz426y4yb5ncfzbitzt5hc4mfddcprgsthaunwhum4ucgqiblf4utx3xff3pk63"
+         ]
+      }
+   },
+   {
+      "Name": "Avalanche (AVAX) Wallet Address",
+      "Regex": "^([XP]-avax1[02-9ac-hj-np-z]{38})$",
+      "Validator": "avalanche-address",
+      "plural_name": false,
+      "Description": "An Avalanche X-Chain or P-Chain address: the chain, a dash, and Bech32 with the prefix avax of a 20 byte hash.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Avalanche Wallet",
+         "Avalanche"
+      ],
+      "Examples": {
+         "Valid": [
+            "X-avax1e5xvrgpt3fdme2fnnxgepu2ek50y3rfkxjh362",
+            "P-avax17fw6pvvtvh94f35gh7a72znwawtgllp2rc3muw"
+         ],
+         "Invalid": [
+            "X-avax1e5xvrgpt3fdme2fnnxgepu2ek50y3rfkxjh36t",
+            "P-avax17fw6pvvtvh94f35gh7a72znwawtgllp2rc3mu",
+            "avax1e5xvrgpt3fdme2fnnxgepu2ek50y3rfkxjh362"
+         ]
+      }
+   },
+   {
+      "Name": "Kaspa (KAS) Wallet Address",
+      "Regex": "^(kaspa:(?:[qp][02-9ac-hj-np-z]{60}|q[02-9ac-hj-np-z]{62}))$",
+      "Validator": "cashaddr",
+      "plural_name": false,
+      "Description": "A Kaspa address: the prefix kaspa, a colon, and a version byte, a public key or script hash, and an 8 character checksum in the CashAddr encoding.",
+      "Rarity": 1,
+      "URL": "https://explorer.kaspa.org/addresses/",
+      "Tags": [
+         "Finance",
+         "Cryptocurrency Wallet",
+         "Kaspa Wallet",
+         "Kaspa"
+      ],
+      "Examples": {
+         "Valid": [
+            "kaspa:qpvr83v4taqvnpvwdl8hehsm9nlhykkpdazz5393mfcdgwke3c2q2tsz2udyu",
+            "kaspa:q9sy5anzl8ru2url60t8ts2cjmrj39rx6x2k6tqzkqzu0g7rxh8e6hg0w67dcsz",
+            "kaspa:pqvpzw90yjk83zrwz09rnm744l3ydz4jg76nft4668adfy8pu7dpy3akhylkk"
+         ],
+         "Invalid": [
+            "kaspa:qpvr83v4taqvnpvwdl8hehsm9nlhykkpdazz5393mfcdgwke3c2q2tsz2udya",
+            "kaspa:q9sy5anzl8ru2url60t8ts2cjmrj39rx6x2k6tqzkqzu0g7rxh8e6hg0w67dcs",
+            "kaspatest:qpvr83v4taqvnpvwdl8hehsm9nlhykkpdazz5393mfcdgwke3c2q2tsz2udyu"
+         ]
+      }
+   },
+   {
+      "Name": "IPFS Content Identifier (CIDv1)",
+      "Alternative Names": [
+         "IPFS CIDv1"
+      ],
+      "Regex": "^(baf(?:ybei|krei)[a-z2-7]{51}[aeimquy4])$",
+      "Validator": "ipfs-cid",
+      "plural_name": false,
+      "Description": "An IPFS content identifier, version 1, in Base32: the dag-pb (bafybei...) or raw (bafkrei...) codec and a SHA-256 hash.",
+      "Rarity": 1,
+      "URL": "https://ipfs.io/ipfs/",
+      "Tags": [
+         "Identifiers",
+         "IPFS"
+      ],
+      "Examples": {
+         "Valid": [
+            "bafybeif3alaeycyshyqlbthdqxfixgitaa6q3fiaezdidrt6slcnr3gyn4",
+            "bafkreicceuz4iiaqzq3hryzirgy6fbesxuvyqj7vq2ujwb6vg6xu7k6jai"
+         ],
+         "Invalid": [
+            "bafybeif3alaeycyshyqlbthdqxfixgitaa6q3fiaezdidrt6slcnr3gyn",
+            "bafkreicceuz4iiaqzq3hryzirgy6fbesxuvyqj7vq2ujwb6vg6xu7k6jab",
+            "BAFYBEIF3ALAEYCYSHYQLBTHDQXFIXGITAA6Q3FIAEZDIDRT6SLCNR3GYN4"
+         ]
+      }
+   },
+   {
+      "Name": "IPFS Content Identifier (CIDv0)",
+      "Alternative Names": [
+         "IPFS CIDv0"
+      ],
+      "Regex": "^(Qm[1-9A-HJ-NP-Za-km-z]{44})$",
+      "Validator": "ipfs-cid",
+      "plural_name": false,
+      "Description": "An IPFS content identifier, version 0: Base58 of a SHA-256 multihash.",
+      "Rarity": 0.6,
+      "URL": "https://ipfs.io/ipfs/",
+      "Tags": [
+         "Identifiers",
+         "IPFS"
+      ],
+      "Examples": {
+         "Valid": [
+            "Qmf7sNS7fayYSMiaYchWF6ZFdG1wy1uYdwGY1YE1PZxkeY",
+            "QmfTYxPZiiEe2rELEtwCDqcSej875rSe6BqYNvcEPZ9pNL"
+         ],
+         "Invalid": [
+            "Qmf7sNS7fayYSMiaYchWF6ZFdG1wy1uYdwGY1YE1PZxke",
+            "QnfTYxPZiiEe2rELEtwCDqcSej875rSe6BqYNvcEPZ9pNL"
+         ]
+      }
+   },
+   {
+      "Name": "Ethereum Name Service (ENS) Name",
+      "Alternative Names": [
+         "ENS Name"
+      ],
+      "Regex": "^((?:[a-z0-9-]+\\.)*[a-z0-9-]{3,}\\.eth)$",
+      "plural_name": false,
+      "Description": "A name in the Ethereum Name Service under .eth, which resolves to an Ethereum address. Names under .eth are at least 3 characters long.",
+      "Rarity": 0.5,
+      "URL": "https://app.ens.domains/",
+      "Tags": [
+         "Ethereum",
+         "Identifiers"
+      ],
+      "Examples": {
+         "Valid": [
+            "pywhat-example.eth",
+            "wallet.pywhat-example.eth"
+         ],
+         "Invalid": [
+            "ab.eth",
+            "pywhat-example.ethereum",
+            "Pywhat-Example.eth",
+            ".eth"
+         ]
+      }
    }
 ]
