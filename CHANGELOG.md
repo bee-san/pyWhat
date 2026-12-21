@@ -15,6 +15,7 @@ below; 6.0.0a1 on PyPI will be the same commit. docs/releasing.md says how pyWha
 pyWhat 6 is written in Rust: the crate `pywhat` is the search, the filters, the processors and
 the `pywhat` and `what` commands, with the same options and output, several times faster. The
 Python package is a layer over the crate with pyWhat 5's API, and no dependencies.
+It knows 504 formats; pyWhat 5.1.0 knew 139.
 
 ### The Rust crate (#291, #299)
 
