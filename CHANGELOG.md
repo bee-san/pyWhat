@@ -137,6 +137,11 @@ Python package is a layer over the crate with pyWhat 5's API, and no dependencie
   Flexport, Webex, Zoho CRM, Loops, Prontuno, Humio, SonarCloud, FlightLabs, Adafruit IO, Apify,
   Bannerbear, Caflou, HubSpot, New Relic and Signable, with the requests of a secrets detector
   database. Each key is sent once, and the answer is added to its description.
+- 15 cryptocurrency regexes: Polkadot, Kusama, Stellar, Algorand, Tezos, Zcash (transparent and
+  Sapling), Dash, Filecoin, Avalanche and Kaspa addresses, Stellar secret seeds, IPFS CIDs (v0
+  and v1) and ENS names. New validators check their checksums: `ss58-polkadot`, `ss58-kusama`,
+  `stellar-strkey`, `algorand-address`, `tezos-address`, `zcash-transparent-address`,
+  `filecoin-address`, `avalanche-address` and `ipfs-cid` (the CID's multihash).
 - `NOTICE`, with the source and licence of the data pyWhat ships (#303).
 
 ### Fixed (since 5.1.0)
