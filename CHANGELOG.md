@@ -148,6 +148,12 @@ Python package is a layer over the crate with pyWhat 5's API, and no dependencie
   New validators check their check digits: `isbn-10`, `issn`, `vin`, `isin`, `lei`, `aadhaar`,
   `cnpj`, `nif`, `nir`, `abn`, `china-resident-id`, `upu-s10` and `usps-impb`. The ISBN-13
   regex no longer matches ISMNs (979-0).
+- 29 prefixed token regexes: Stripe webhook signing secrets, Amazon Bedrock API keys (long and
+  short term), Azure Storage connection strings, Kubernetes bootstrap tokens, five more Doppler
+  token types, Netlify, Render, Neon, Supabase (secret and publishable), Vercel, Langfuse,
+  Tavily, Firecrawl, Browserbase, E2B, Cerebras, Together AI, Axiom, Honeycomb, Polar and
+  Bitwarden Secrets Manager. A new validator, `polar-crc32`, checks Polar's checksum. Doppler
+  personal tokens now match 40 to 44 characters, as Doppler documents.
 - `NOTICE`, with the source and licence of the data pyWhat ships (#303).
 
 ### Fixed (since 5.1.0)

@@ -177,6 +177,7 @@ fn area_validator_factor(validator: &str, alphabet: &str) -> Option<f64> {
         "ipfs-cid" => Some(1.0),
         // --- end crypto ---
         // --- cloud ---
+        "polar-crc32" => Some(2f64.powi(-32)),
         // --- end cloud ---
         // --- ctf ---
         // --- end ctf ---

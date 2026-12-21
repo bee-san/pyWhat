@@ -152,6 +152,10 @@ fn checksums_keep_valid_matches() {
         ("1G4AH59H45G118341", "Vehicle Identification Number (VIN)"),
         ("RR473124829GB", "UPU S10 Postal Item Identifier"),
         ("12.ABC.345/01DE-35", "Brazilian CNPJ Number"),
+        (
+            "polar_oat_pyWhatExampleToken00000000000000000002YDnOk",
+            "Polar Organization Access Token",
+        ),
     ] {
         assert!(names(text, &all()).iter().any(|n| n == name), "{text}");
     }
@@ -180,6 +184,10 @@ fn checksums_filter_out_wrong_matches() {
         ("1G4AH59H55G118341", "Vehicle Identification Number (VIN)"),
         ("RR473124828GB", "UPU S10 Postal Item Identifier"),
         ("12.ABC.345/01DE-36", "Brazilian CNPJ Number"),
+        (
+            "polar_oat_pyWhatExampleToken00000000000000000002YDnOl",
+            "Polar Organization Access Token",
+        ),
     ] {
         assert!(!names(text, &all()).iter().any(|n| n == name), "{text}");
         // Without processing, the regexes still match them
