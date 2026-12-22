@@ -2156,7 +2156,7 @@ mod tests {
         let (_, outputs) = run_shell(&[
             "QUIT", "tags,x", "top", "more", "top 2", "more", "more", "top 5%", "top",
         ]);
-        assert!(outputs[1].starts_with("Search: \"QUIT\", rarity:\"0.1:1\" (0 of 229 matches)\n"));
+        assert!(outputs[1].starts_with("Search: \"QUIT\", rarity:\"0.1:1\" (0 of 236 matches)\n"));
         assert!(outputs[2].starts_with("Search: \"QUIT\""));
         assert_eq!(
             outputs[3],
@@ -2168,7 +2168,7 @@ mod tests {
         );
         assert_eq!(
             outputs[5],
-            "Search: \"QUIT\", rarity:\"0.1:1\" (0 of 229 matches)\nNothing found!\n"
+            "Search: \"QUIT\", rarity:\"0.1:1\" (0 of 236 matches)\nNothing found!\n"
         );
         assert_eq!(outputs[6], format!("{NO_MORE}\n"));
         assert_eq!(
@@ -2178,10 +2178,10 @@ mod tests {
         // Paging
         let (_, outputs) = run_shell(&["top 2", "more", "top all", "top x"]);
         assert!(outputs[1].ends_with(
-            "\nShowing the 2 most likely of 212 matches. Type 'more' to see the next 2.\n"
+            "\nShowing the 2 most likely of 219 matches. Type 'more' to see the next 2.\n"
         ));
         assert!(outputs[2]
-            .ends_with("\nShowing matches 3 to 4 of 212. Type 'more' to see the next 2.\n"));
+            .ends_with("\nShowing matches 3 to 4 of 219. Type 'more' to see the next 2.\n"));
         assert!(!outputs[3].contains("Showing"));
         assert_eq!(
             outputs[4],
@@ -2191,7 +2191,7 @@ mod tests {
         // Without 'top', the suggestion is made once
         let (_, outputs) = run_shell(&["search", "search"]);
         let suggestion =
-            "\nThere are 212 matches. Type 'top 10' to only see the 10 most likely, then \
+            "\nThere are 219 matches. Type 'top 10' to only see the 10 most likely, then \
                           'more' to see the next ones.\n";
         assert!(outputs[1].ends_with(suggestion));
         assert!(!outputs[2].contains("There are"));

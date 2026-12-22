@@ -167,8 +167,17 @@ fn area_validator_factor(validator: &str, alphabet: &str) -> Option<f64> {
         // A 30 bit BCH checksum; mixed-case strings fail too
         "bech32" => Some(2f64.powi(-30)),
         "bip32-extended-key" | "bitcoin-wif" => Some(2f64.powi(-32)),
+        // 2 byte checksums (BLAKE2b, CRC16)
+        "ss58-polkadot" | "ss58-kusama" | "stellar-strkey" => Some(2f64.powi(-16)),
+        "algorand-address" | "tezos-address" | "zcash-transparent-address" | "filecoin-address" => {
+            Some(2f64.powi(-32))
+        }
+        "avalanche-address" => Some(2f64.powi(-30)),
+        // no checksum: the regexes' prefixes have to do it
+        "ipfs-cid" => Some(1.0),
         // --- end crypto ---
         // --- cloud ---
+        "polar-crc32" => Some(2f64.powi(-32)),
         // --- end cloud ---
         // --- ctf ---
         // --- end ctf ---
@@ -178,6 +187,12 @@ fn area_validator_factor(validator: &str, alphabet: &str) -> Option<f64> {
         "iban" => Some(1.0 / 97.0),
         "orcid" => Some(1.0 / 11.0),
         "isbn-13" => Some(0.1),
+        "isbn-10" | "issn" | "vin" | "china-resident-id" => Some(1.0 / 11.0),
+        "isin" | "aadhaar" | "upu-s10" | "usps-impb" => Some(0.1),
+        "lei" | "nir" => Some(1.0 / 97.0),
+        "cnpj" => Some(0.01),
+        "nif" => Some(1.0 / 23.0),
+        "abn" => Some(1.0 / 89.0),
         // --- end ids ---
         // --- files ---
         // --- end files ---

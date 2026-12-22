@@ -167,6 +167,406 @@
       }
    },
    {
+      "Name": "Spotify URI",
+      "Regex": "^(spotify:(?:track|album|artist|playlist|show|episode|audiobook|chapter):[0-9A-Za-z]{22})$",
+      "plural_name": false,
+      "Description": "A Spotify URI of a track, album, artist, playlist, show, episode, audiobook or chapter.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "Media",
+         "Spotify"
+      ],
+      "Examples": {
+         "Valid": [
+            "spotify:track:vwusB3WT8DEKNp9K6DTTvx",
+            "spotify:album:d1vIHFizM6rgBhhb88h494"
+         ],
+         "Invalid": [
+            "spotify:track:vwusB3WT8DEKNp9K6DTTv",
+            "spotify:song:vwusB3WT8DEKNp9K6DTTvx"
+         ]
+      }
+   },
+   {
+      "Name": "Spotify URL",
+      "Regex": "(?i)^((?:https?://)?open\\.spotify\\.com/(?:track|album|artist|playlist|show|episode|audiobook|chapter)/[0-9a-z]{22}(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to a Spotify track, album, artist, playlist, show, episode, audiobook or chapter.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Media",
+         "Spotify"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://open.spotify.com/track/vwusB3WT8DEKNp9K6DTTvx",
+            "https://open.spotify.com/show/aNq61lStBHQCiZsACruYaS?si=abc123"
+         ],
+         "Invalid": [
+            "https://open.spotify.com/track/vwusB3WT8DEKNp9K6DTTv",
+            "https://spotify.com/track/vwusB3WT8DEKNp9K6DTTvx"
+         ]
+      }
+   },
+   {
+      "Name": "Twitch URL",
+      "Alternative Names": [
+         "Twitch Channel URL",
+         "Twitch Video URL"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:www\\.|m\\.)?twitch\\.tv/(?:videos/[0-9]+|[a-z0-9_]{4,25})/?)$",
+      "plural_name": false,
+      "Description": "A link to a Twitch channel or to a video (VOD) on Twitch.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Media",
+         "Twitch"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://www.twitch.tv/videos/2012345678",
+            "https://www.twitch.tv/example_streamer"
+         ],
+         "Invalid": [
+            "https://www.twitch.tv/abc",
+            "https://twitch.example.com/videos/2012345678"
+         ]
+      }
+   },
+   {
+      "Name": "TikTok Video URL",
+      "Regex": "(?i)^((?:https?://)?(?:www\\.|m\\.)?tiktok\\.com/@[a-z0-9_.]+/video/[0-9]+(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to a TikTok video.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Media",
+         "TikTok"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://www.tiktok.com/@example.user/video/7312345678901234567",
+            "tiktok.com/@example_user/video/7312345678901234567?lang=en"
+         ],
+         "Invalid": [
+            "https://www.tiktok.com/@example.user",
+            "https://www.tiktok.com/video/7312345678901234567"
+         ]
+      }
+   },
+   {
+      "Name": "Instagram Post URL",
+      "Alternative Names": [
+         "Instagram Reel URL"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:www\\.)?instagram\\.com/(?:p|reel)/[a-z0-9_-]+/?(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to an Instagram post or reel.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Media",
+         "Instagram"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://www.instagram.com/p/C0exAmple12/",
+            "https://www.instagram.com/reel/C1exAmple34/?igsh=abc"
+         ],
+         "Invalid": [
+            "https://www.instagram.com/example_user",
+            "https://www.instagram.com/p/"
+         ]
+      }
+   },
+   {
+      "Name": "Reddit Post URL",
+      "Regex": "(?i)^((?:https?://)?(?:[a-z]+\\.)?reddit\\.com/r/[a-z0-9_]{2,21}/comments/[a-z0-9]+(?:/[^\\s?#]*)?(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to a Reddit post (or a comment under it).",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Reddit"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://www.reddit.com/r/rust/comments/1abc2de/example_post_title/",
+            "https://old.reddit.com/r/learnpython/comments/9xyz8/a_question/e5f6g7h/"
+         ],
+         "Invalid": [
+            "https://www.reddit.com/r/rust/",
+            "https://www.reddit.com/user/example/comments/"
+         ]
+      }
+   },
+   {
+      "Name": "Subreddit URL",
+      "Alternative Names": [
+         "Subreddit Link"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:[a-z]+\\.)?reddit\\.com/r/[a-z0-9][a-z0-9_]{1,20}/?)$",
+      "plural_name": false,
+      "Description": "A link to a subreddit (a Reddit community).",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Reddit"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://www.reddit.com/r/rust/",
+            "reddit.com/r/de"
+         ],
+         "Invalid": [
+            "https://www.reddit.com/r/_rust/",
+            "https://www.reddit.com/r/a/",
+            "https://www.reddit.com/user/example"
+         ]
+      }
+   },
+   {
+      "Name": "X Post URL",
+      "Alternative Names": [
+         "Twitter Status URL",
+         "Tweet URL"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/[a-z0-9_]+/status/[0-9]+(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to a post (tweet) on X, formerly Twitter.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Twitter"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://x.com/ExampleUser/status/1870000000000000001",
+            "https://twitter.com/example_user/status/1870000000000000002?s=20"
+         ],
+         "Invalid": [
+            "https://x.com/ExampleUser",
+            "https://x.com/ExampleUser/status/"
+         ]
+      }
+   },
+   {
+      "Name": "Vimeo Video URL",
+      "Regex": "(?i)^((?:https?://)?(?:www\\.)?(?:vimeo\\.com|player\\.vimeo\\.com/video)/[0-9]+(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to a Vimeo video, or to its embedded player.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Media",
+         "Vimeo"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://vimeo.com/123456789",
+            "https://player.vimeo.com/video/123456789?h=0a1b2c3d4e"
+         ],
+         "Invalid": [
+            "https://vimeo.com/channels/staffpicks",
+            "https://vimeo.com/"
+         ]
+      }
+   },
+   {
+      "Name": "SoundCloud URL",
+      "Regex": "(?i)^((?:https?://)?(?:www\\.|m\\.)?soundcloud\\.com/[a-z0-9_-]+(?:/sets)?(?:/[a-z0-9_-]+)?/?(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to a SoundCloud track, set (playlist) or user.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Media",
+         "SoundCloud"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://soundcloud.com/example-artist/example-track",
+            "https://soundcloud.com/example-artist/sets/example-album",
+            "https://soundcloud.com/example-artist"
+         ],
+         "Invalid": [
+            "https://soundcloud.com/",
+            "https://soundcloud.example.com/example-artist/example-track"
+         ]
+      }
+   },
+   {
+      "Name": "Apple App Store URL",
+      "Alternative Names": [
+         "App Store Link"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:apps|itunes)\\.apple\\.com/(?:[a-z]{2}/)?app/(?:[^\\s/?#]+/)?id[0-9]+(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to an app in Apple's App Store; the number after id is the app's App Store ID.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Apple"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://apps.apple.com/us/app/example-app/id1234567890",
+            "https://apps.apple.com/app/id1234567890?action=write-review",
+            "https://itunes.apple.com/gb/app/example/id987654321?mt=8"
+         ],
+         "Invalid": [
+            "https://apps.apple.com/us/app/example-app",
+            "https://apps.apple.com/us/developer/example/id123"
+         ]
+      }
+   },
+   {
+      "Name": "Google Play Store URL",
+      "Alternative Names": [
+         "Google Play App Link"
+      ],
+      "Regex": "(?i)^((?:https?://)?play\\.google\\.com/store/apps/details\\?(?:[^\\s#&]+&)*id=[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)+(?:&[^\\s#]*)?)$",
+      "plural_name": false,
+      "Description": "A link to an app's listing on Google Play; id is the app's package name.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Google",
+         "Android"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://play.google.com/store/apps/details?id=com.example.android",
+            "https://play.google.com/store/apps/details?hl=en_GB&id=org.example.app&launch=true"
+         ],
+         "Invalid": [
+            "https://play.google.com/store/apps/details?id=example",
+            "https://play.google.com/store/apps/developer?id=Example+Inc"
+         ]
+      }
+   },
+   {
+      "Name": "Signal Group Link",
+      "Alternative Names": [
+         "Signal Group Invite Link"
+      ],
+      "Regex": "^((?:https://|sgnl://)?signal\\.group/#CjQKI[A-Za-z0-9_-]{67})$",
+      "plural_name": false,
+      "Description": "An invite link to a Signal group. The part after # holds the group's master key and invite password, so anyone with the link can ask to join.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Messaging",
+         "Signal"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://signal.group/#CjQKIKSdVbD4ieEo9INVVZD2jiszwdzu8XX9cjXk1Ndxf7puEhDDK54ebjPYBAzbaIHb-W_Y",
+            "sgnl://signal.group/#CjQKIKSdVbD4ieEo9INVVZD2jiszwdzu8XX9cjXk1Ndxf7puEhDDK54ebjPYBAzbaIHb-W_Y"
+         ],
+         "Invalid": [
+            "https://signal.group/#CjQKIKSdVbD4ieEo9INVVZD2jiszwdzu8XX9cjXk1Ndxf7puEhDDK54ebjPYBAzbaIHb-W_",
+            "https://signal.group/#ChQKILR9U9gDwjn4ce6_lzhNDA0",
+            "https://signal.org/#CjQKIKSdVbD4ieEo9INVVZD2jiszwdzu8XX9cjXk1Ndxf7puEhDDK54ebjPYBAzbaIHb-W_Y"
+         ]
+      }
+   },
+   {
+      "Name": "Zoom Meeting URL",
+      "Alternative Names": [
+         "Zoom Meeting Link"
+      ],
+      "Regex": "(?i)^((?:https?://)?(?:[a-z0-9-]+\\.)?zoom\\.us/j/[0-9]{9,11}(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to join a Zoom meeting; the number is the meeting ID, and a pwd parameter holds the passcode.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Zoom"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://us02web.zoom.us/j/81234567890?pwd=abcdefghijklmnop",
+            "https://zoom.us/j/123456789",
+            "https://example-company.zoom.us/j/9876543210"
+         ],
+         "Invalid": [
+            "https://zoom.us/j/12345678",
+            "https://zoom.us/j/123456789012",
+            "https://zoom.example.com/j/123456789"
+         ]
+      }
+   },
+   {
+      "Name": "Google Meet URL",
+      "Alternative Names": [
+         "Google Meet Link"
+      ],
+      "Regex": "(?i)^((?:https?://)?meet\\.google\\.com/[a-z]+-[a-z]+-[a-z]+(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to join a Google Meet meeting by its meeting code.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Google"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://meet.google.com/abc-mnop-xyz",
+            "meet.google.com/qrs-tuvw-xyz?authuser=0"
+         ],
+         "Invalid": [
+            "https://meet.google.com/abc-mnop",
+            "https://meet.google.com/new",
+            "https://meet.google.com/abc-123-xyz"
+         ]
+      }
+   },
+   {
+      "Name": "Microsoft Teams Meeting URL",
+      "Alternative Names": [
+         "Teams Meeting Link"
+      ],
+      "Regex": "(?i)^(https://teams\\.microsoft\\.com/l/meetup-join/19(?:%3a|:)+meeting_[a-z0-9_-]+(?:%40|@)thread\\.v2/[0-9]+(?:\\?[^\\s]*)?)$",
+      "plural_name": false,
+      "Description": "A link to join a Microsoft Teams meeting.",
+      "Rarity": 1,
+      "URL": null,
+      "Tags": [
+         "URL",
+         "Microsoft",
+         "Microsoft Teams"
+      ],
+      "Examples": {
+         "Valid": [
+            "https://teams.microsoft.com/l/meetup-join/19%3ameeting_zkX0Mzh7hswencfZXoFCCf4Vqe3NVENJpdxwcbb8NZN6b4%40thread.v2/0?context=%7b%22Tid%22%3a%22example%22%7d",
+            "https://teams.microsoft.com/l/meetup-join/19:meeting_zkX0Mzh7hswencfZXoFCCf4Vqe3NVENJpdxwcbb8NZN6b4@thread.v2/0"
+         ],
+         "Invalid": [
+            "https://teams.microsoft.com/l/chat/19:meeting_zkX0Mzh7hswencfZXoFCCf4Vqe3NVENJpdxwcbb8NZN6b4@thread.v2/0",
+            "https://teams.microsoft.com/l/meetup-join/19%3ameeting_%40thread.v2/0"
+         ]
+      }
+   },
+   {
       "Name": "Fediverse Handle",
       "Alternative Names": [
          "Mastodon Handle"

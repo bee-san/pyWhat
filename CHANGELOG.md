@@ -15,6 +15,7 @@ below; 6.0.0a1 on PyPI will be the same commit. docs/releasing.md says how pyWha
 pyWhat 6 is written in Rust: the crate `pywhat` is the search, the filters, the processors and
 the `pywhat` and `what` commands, with the same options and output, several times faster. The
 Python package is a layer over the crate with pyWhat 5's API, and no dependencies.
+It knows 504 formats; pyWhat 5.1.0 knew 139.
 
 ### The Rust crate (#291, #299)
 
@@ -137,6 +138,29 @@ Python package is a layer over the crate with pyWhat 5's API, and no dependencie
   Flexport, Webex, Zoho CRM, Loops, Prontuno, Humio, SonarCloud, FlightLabs, Adafruit IO, Apify,
   Bannerbear, Caflou, HubSpot, New Relic and Signable, with the requests of a secrets detector
   database. Each key is sent once, and the answer is added to its description.
+- 15 cryptocurrency regexes: Polkadot, Kusama, Stellar, Algorand, Tezos, Zcash (transparent and
+  Sapling), Dash, Filecoin, Avalanche and Kaspa addresses, Stellar secret seeds, IPFS CIDs (v0
+  and v1) and ENS names. New validators check their checksums: `ss58-polkadot`, `ss58-kusama`,
+  `stellar-strkey`, `algorand-address`, `tezos-address`, `zcash-transparent-address`,
+  `filecoin-address`, `avalanche-address` and `ipfs-cid` (the CID's multihash).
+- 19 ID regexes: IMEI, VIN, ISBN-10, ISSN, ISMN, ISIN, LEI, Aadhaar and PAN (India), CNPJ
+  (Brazil, numeric and alphanumeric), DNI and NIE (Spain), NIR (France), ABN (Australia),
+  Chinese resident ID numbers, UPU S10 and USPS tracking numbers, and IMDb title and name IDs.
+  New validators check their check digits: `isbn-10`, `issn`, `vin`, `isin`, `lei`, `aadhaar`,
+  `cnpj`, `nif`, `nir`, `abn`, `china-resident-id`, `upu-s10` and `usps-impb`. The ISBN-13
+  regex no longer matches ISMNs (979-0).
+- 29 prefixed token regexes: Stripe webhook signing secrets, Amazon Bedrock API keys (long and
+  short term), Azure Storage connection strings, Kubernetes bootstrap tokens, five more Doppler
+  token types, Netlify, Render, Neon, Supabase (secret and publishable), Vercel, Langfuse,
+  Tavily, Firecrawl, Browserbase, E2B, Cerebras, Together AI, Axiom, Honeycomb, Polar and
+  Bitwarden Secrets Manager. A new validator, `polar-crc32`, checks Polar's checksum. Doppler
+  personal tokens now match 40 to 44 characters, as Doppler documents.
+- 28 URI and link regexes. Network: data: URIs with a Base64 payload, Git SSH remotes, mailto:
+  and tel: URIs, WebSocket URLs, RTSP, SMB and MQTT URLs with a password, Windows UNC paths, I2P
+  addresses, IPFS URLs and JDBC URLs. Social and media: Spotify URIs and URLs, Twitch, TikTok,
+  Instagram, Reddit (posts and subreddits), X, Vimeo and SoundCloud links, App Store and Google
+  Play app links, Signal group links, and Zoom, Google Meet and Microsoft Teams meeting links.
+  The generic URL regex still matches the same links.
 - `NOTICE`, with the source and licence of the data pyWhat ships (#303).
 
 ### Fixed (since 5.1.0)

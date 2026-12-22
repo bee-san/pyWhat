@@ -76,11 +76,15 @@ fn validators() {
                 "bitcoincash:qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
                 "qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
                 "BITCOINCASH:QPM2QSZNHKS23Z7629MMS6S4CWEF74VCWVY22GDX6A",
+                // Kaspa addresses use the same checksum (rusty-kaspa's test vectors)
+                "kaspatest:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhqrxplya",
+                "kaspatest:qyqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhe837j2d",
             ],
             &[
                 "qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lr",
                 "bitcoincash:Qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
                 "bchtest:qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
+                "kaspatest:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhqrxplyq",
                 "q",
             ],
         ),
@@ -145,6 +149,13 @@ fn checksums_keep_valid_matches() {
             "qzlg6uvceehgzgtz6phmvy8gtdqyt6vf359at4n3lq",
             "Bitcoin Cash (BCH) Wallet Address",
         ),
+        ("1G4AH59H45G118341", "Vehicle Identification Number (VIN)"),
+        ("RR473124829GB", "UPU S10 Postal Item Identifier"),
+        ("12.ABC.345/01DE-35", "Brazilian CNPJ Number"),
+        (
+            "polar_oat_pyWhatExampleToken00000000000000000002YDnOk",
+            "Polar Organization Access Token",
+        ),
     ] {
         assert!(names(text, &all()).iter().any(|n| n == name), "{text}");
     }
@@ -170,6 +181,13 @@ fn checksums_filter_out_wrong_matches() {
             "Bitcoin Cash (BCH) Wallet Address",
         ),
         (&vigenere, "Facebook Access Token"),
+        ("1G4AH59H55G118341", "Vehicle Identification Number (VIN)"),
+        ("RR473124828GB", "UPU S10 Postal Item Identifier"),
+        ("12.ABC.345/01DE-36", "Brazilian CNPJ Number"),
+        (
+            "polar_oat_pyWhatExampleToken00000000000000000002YDnOl",
+            "Polar Organization Access Token",
+        ),
     ] {
         assert!(!names(text, &all()).iter().any(|n| n == name), "{text}");
         // Without processing, the regexes still match them

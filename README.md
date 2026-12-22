@@ -18,7 +18,7 @@ Imagine this: You come across some mysterious text 🧙‍♂️ `0x529084000985
 
 Well, with `what` all you have to do is ask `what "0x52908400098527886E0F7030069857D2E4169EE7"` and `what` will tell you!
 
-`what`'s job is to **identify _what_ something is.** Whether it be a file or text! Or even the hex of a file! What about text _within_ files? We have that too! `what` is recursive, it will identify **everything** in text and more! It knows 413 formats, from API keys to crypto wallets.
+`what`'s job is to **identify _what_ something is.** Whether it be a file or text! Or even the hex of a file! What about text _within_ files? We have that too! `what` is recursive, it will identify **everything** in text and more! It knows 504 formats, from API keys to crypto wallets.
 
 # Installation
 

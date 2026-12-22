@@ -472,11 +472,11 @@
    },
    {
       "Name": "Doppler Personal Token",
-      "Regex": "^(dp\\.pt\\.[A-Za-z0-9]{43})$",
+      "Regex": "^(dp\\.pt\\.[A-Za-z0-9]{40,44})$",
       "plural_name": false,
       "Description": null,
       "Rarity": 1,
-      "URL": null,
+      "URL": "https://docs.doppler.com/reference/auth-token-formats",
       "Tags": [
          "Credentials",
          "API Keys",
@@ -493,7 +493,7 @@
          "Invalid": [
             [
                "dp.pt.",
-               "3FqpwFU3GLyxYwpugI0KSQK4VMIHTYVCFDMu8sWwyU"
+               "LncZ6ZFAWY5vdSYkSY8Di8l7DfnXEXo8jBvuUbu"
             ],
             [
                "dp.xx.",
@@ -5325,6 +5325,894 @@
       }
    },
    {
+      "Name": "Stripe Webhook Signing Secret",
+      "Regex": "^(whsec_[A-Za-z0-9]{24,128})$",
+      "plural_name": false,
+      "Description": "The secret that Stripe signs webhook events with. Anyone with it can forge events that the endpoint accepts.",
+      "Rarity": 1,
+      "URL": "https://docs.stripe.com/webhooks",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Stripe"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "whsec_",
+               "yQVemz2N1pEePuxJ2b53w8Hg7JPwXI8j"
+            ],
+            [
+               "whsec_",
+               "2919ff82e8481a64ef774f2c9b1a255a6aa87f3452a535aace61ae17db2f56ab"
+            ]
+         ],
+         "Invalid": [
+            [
+               "whsec_",
+               "w8MVek4zLtlD"
+            ],
+            [
+               "whsek_",
+               "x90H7auFqdD3p8nLTTi3DB5kh9hYpotA"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Amazon Bedrock API Key",
+      "Alternative Names": [
+         "AWS Bedrock API Key"
+      ],
+      "Regex": "^(ABSKQmVkcm9ja0FQSUtleS[A-Za-z0-9+/]{20,}={0,2})$",
+      "plural_name": false,
+      "Description": "A long-term API key of Amazon Bedrock, tied to an IAM user. ABSK is followed by Base64 of \"BedrockAPIKey-\".",
+      "Rarity": 1,
+      "URL": "https://aws.amazon.com/blogs/security/securing-amazon-bedrock-api-keys-best-practices-for-implementation-and-management/",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "AWS",
+         "Amazon",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "ABSK",
+               "QmVkcm9ja0FQSUtleS1Va3k1LWF0LTM3ODk0MDUzMjU4Njo0MFZKSVQ1WENJMkFFbFhQT0JtVjV5VzR6cWoyeVNoajlCVm5vdnhH"
+            ]
+         ],
+         "Invalid": [
+            [
+               "ABSK",
+               "U29tZXRoaW5nRWxzZS1HejNlTjJYMzNnQWoyc1Ziamx6YVp2MUp6WVVKZVNJVGUyWnk1RjFQ"
+            ],
+            "ABSKQmVkcm9ja0FQSUtleS0="
+         ]
+      }
+   },
+   {
+      "Name": "Amazon Bedrock Short-Term API Key",
+      "Alternative Names": [
+         "AWS Bedrock Short-Term API Key"
+      ],
+      "Regex": "^(bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFs[A-Za-z0-9+/]{40,}={0,2})$",
+      "plural_name": false,
+      "Description": "A short-term API key of Amazon Bedrock: Base64 of a presigned request URL, valid for up to 12 hours.",
+      "Rarity": 1,
+      "URL": "https://aws.amazon.com/blogs/security/securing-amazon-bedrock-api-keys-best-practices-for-implementation-and-management/",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "AWS",
+         "Amazon",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "bedrock-api-key-",
+               "YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFs",
+               "PUFTSUE4OThYQUc4MUFaRjhXNzUyJTJGMjAyNjEyMjElMkZ1cy1lYXN0LTElMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjEyMjFUMTIwMDAwWiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNlY3VyaXR5LVRva2VuPXAxaGdMenpoVXVqeUdObWJDRjY4VFJvbndzd3RDeVdMd2hGaWRCVE5tcWFZczVPZzlmNTJwQXZZUnBIT3FkemlXS3dST1Y4dHZSczkwTlkwWTd6RVJNZHU4QTh2ZnJ6d0RBUXRyZWhxSUppTFBJVUhyTEFQNjFzdCZYLUFtei1TaWduYXR1cmU9ODkyMzI1ZmVkNzkwNTBlOTA1MzI2OTI1ZWI4MmM5YmU0Y2Q1ZDhlNjlhZTk3MjgxZGU0NTVlMjM1N2NhYWE1ZSZWZXJzaW9uPTE="
+            ]
+         ],
+         "Invalid": [
+            [
+               "bedrock-api-key-",
+               "ZXhhbXBsZS5jb20vP0FjdGlvbj1DYWxsV2l0aEJlYXJlclRva2VuJmEzeTNMaHBvNlpuSkxsejRFVUM1U3dUV0lYSmZ6MzlLa01RUG5kcjNicjd4NnJaanE4MDkwSWF3OVVNSA=="
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Azure Storage Account Connection String",
+      "Alternative Names": [
+         "Azure Storage Connection String"
+      ],
+      "Regex": "^(DefaultEndpointsProtocol=https?;AccountName=[a-z0-9]{3,24};AccountKey=[A-Za-z0-9+/]{86}==(?:;EndpointSuffix=[a-z0-9.]+)?;?)$",
+      "plural_name": false,
+      "Description": "A connection string with the account key of an Azure Storage account, which gives full access to its data.",
+      "Rarity": 1,
+      "URL": "https://learn.microsoft.com/en-us/azure/storage/common/storage-configure-connection-string",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Azure",
+         "Microsoft"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "DefaultEndpointsProtocol=https;AccountName=pywhatexample;AccountKey=",
+               "zetB7l3ChwaZiBpiAty4wb",
+               "MDXiiKoKrSuKXIWpJpwPO5",
+               "nNsmUxqRHHOfkishEXwxdR",
+               "OYPW5fgDbcie0eFGBqoA==",
+               ";EndpointSuffix=core.windows.net"
+            ],
+            [
+               "DefaultEndpointsProtocol=http;AccountName=pywhat01;AccountKey=",
+               "EV9sHFrSYZSaPuG98Dj+Br",
+               "kGzUoExlPUBLbvRQ7Huf+o",
+               "kjcYcqqJJFHJZRHDvsMnIu",
+               "5EuISg1dUlorX6/y+xWg=="
+            ]
+         ],
+         "Invalid": [
+            [
+               "DefaultEndpointsProtocol=https;AccountName=pywhatexample;AccountKey=",
+               "evJ/D53Sv9x1iL541COyvE",
+               "j7Hcq2LwznSyP/acUaFDby",
+               ";EndpointSuffix=core.windows.net"
+            ],
+            [
+               "DefaultEndpointsProtocol=https;AccountName=PyWhat-Example;AccountKey=",
+               "uOuVqZ+Z9T73eh8sHwNxTm",
+               "X+Z0E5K0iPg4yWemlNfG3A",
+               "+UiMmOcS+1+hKCpCmFzVy5",
+               "e1JR07+mIh1xuEu9y6Eg=="
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Doppler Service Token",
+      "Regex": "^(dp\\.st\\.(?:[a-z0-9_-]{2,35}\\.)?[A-Za-z0-9]{40,44})$",
+      "plural_name": false,
+      "Description": "A read-only token of Doppler for one config of a project.",
+      "Rarity": 1,
+      "URL": "https://docs.doppler.com/reference/auth-token-formats",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Doppler"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dp.st.",
+               "hXkKjzyITYfIdlTn8DjcrLHbnSj73pUaQOus6jbpaOk"
+            ],
+            [
+               "dp.st.",
+               "dev.2cBGyFYHr4RZtn5ODBRrsFPVJdFnw2BbWui8dRM37y4"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dp.st.",
+               "Cw1WFfIrpGYfdEFiEcQgpBIbzgM6ZNuvbRWKZdh"
+            ],
+            [
+               "dp.st.",
+               "Dev.6BM3Z52ZnXUOHy0khKrzyq87FlNothrso6PaRK1ovnR"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Doppler CLI Token",
+      "Regex": "^(dp\\.ct\\.[A-Za-z0-9]{40,44})$",
+      "plural_name": false,
+      "Description": "A token that the Doppler CLI gets when you log in.",
+      "Rarity": 1,
+      "URL": "https://docs.doppler.com/reference/auth-token-formats",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Doppler"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dp.ct.",
+               "nC9zNZP7li14744MznFxOYkJuK34KeF60PcfVZaFwSo"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dp.ct.",
+               "URQFfAD4lZ20lME3jY2Ye8coEXmP92Qszx6fWa1"
+            ],
+            [
+               "dp.ct.",
+               "QZA3a6qvXipvQPxCJ3LKSaNVRtPdJvXp5NoCc9ssDK5lr"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Doppler SCIM Token",
+      "Regex": "^(dp\\.scim\\.[A-Za-z0-9]{40,44})$",
+      "plural_name": false,
+      "Description": "A token of Doppler's SCIM user provisioning.",
+      "Rarity": 1,
+      "URL": "https://docs.doppler.com/reference/auth-token-formats",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Doppler"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dp.scim.",
+               "u8Y8t12iKRECFXj4HOrlMIdAendb2zAvn6RkUtcwPRj"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dp.scim.",
+               "W74xLTXdVwPENpXbyNXCTtZcXWMBmLvOY1C0eO2"
+            ],
+            [
+               "dp.scim.",
+               "ZcxREcrixesywAaYh52CzI2UsTK9UzINgHk1fvYJvtRyD"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Doppler Service Account Token",
+      "Regex": "^(dp\\.sa\\.[A-Za-z0-9]{40,44})$",
+      "plural_name": false,
+      "Description": "A token of a Doppler service account.",
+      "Rarity": 1,
+      "URL": "https://docs.doppler.com/reference/auth-token-formats",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Doppler"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dp.sa.",
+               "B3X0xVBnq4oAXAJLuzIAnmH98f2dkifcFATGUlibU2o"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dp.sa.",
+               "lgRDVz6D0UCkPefH7DW5ZwhgazW3MnAbL3crVoJ"
+            ],
+            [
+               "dp.sa.",
+               "lhkIXg6rxqHz6jLqZbwVBxGxerES2nTN7luL3DTj240SM"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Doppler Audit Token",
+      "Regex": "^(dp\\.audit\\.[A-Za-z0-9]{40,44})$",
+      "plural_name": false,
+      "Description": "A read-only token of Doppler's audit log API.",
+      "Rarity": 1,
+      "URL": "https://docs.doppler.com/reference/auth-token-formats",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Doppler"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "dp.audit.",
+               "6zkqUe5FuBhDVlpyleNMXS4JFZEFzDvBxHz8ZwRi2ey"
+            ]
+         ],
+         "Invalid": [
+            [
+               "dp.audit.",
+               "mnlF9DWLzD6atdqg7Pdm6ES1egjqa0fqxopRAS0"
+            ],
+            [
+               "dp.audit.",
+               "ziU3ZAKGHJkWW13SNsfDF15Xj35PHtW3RtehIRRwwiyoL"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Netlify Personal Access Token",
+      "Regex": "^(nfp_[A-Za-z0-9]{20,64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://answers.netlify.com/t/change-to-the-netlify-authentication-token-format/106146",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Netlify"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "nfp_",
+               "DkGYdYuVN3ISHJLBFvFGxWPqcxyztMKzx2lj"
+            ]
+         ],
+         "Invalid": [
+            [
+               "nfp_",
+               "3OhYEZhEo5ks"
+            ],
+            [
+               "nfx_",
+               "ElaLi9DqbgSIGQYTsqwetlOwrCscw01UWg6X"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Render API Key",
+      "Regex": "^(rnd_[A-Za-z0-9]{20,64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://github.com/render-oss/sdk",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Render"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "rnd_",
+               "O8r8clpisDdWdGB4R9Na2oXXmgnRscf7"
+            ]
+         ],
+         "Invalid": [
+            [
+               "rnd_",
+               "m9TDwd1ZRj"
+            ],
+            [
+               "rnd-",
+               "0dUq53OpSaWGdIyY3pKRQ2aguAZpL6AN"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Neon API Key",
+      "Regex": "^(napi_[a-z0-9]{64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://neon.com/docs/manage/api-keys",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Neon"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "napi_",
+               "1rt455k2c1hspztpr8fdhol2ocdwfsep9pg69rbqb6s2trz8noasx38z7eoqwjuq"
+            ]
+         ],
+         "Invalid": [
+            [
+               "napi_",
+               "6gflxsbfppe0269jtpxlwer1emi5gb11xb6vuh28gwhret5mjpb90ep5hwlt1mp"
+            ],
+            [
+               "napi_",
+               "r6onln6e29l323gpvac9erqzmid6dpvgv3kqiozvdy3tdz1k282n3dffedbqsy44e"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Supabase Secret Key",
+      "Regex": "^(sb_secret_[A-Za-z0-9_-]{22}_[A-Za-z0-9_-]{8})$",
+      "plural_name": false,
+      "Description": "A secret API key of a Supabase project, which bypasses Row Level Security.",
+      "Rarity": 1,
+      "URL": "https://supabase.com/docs/guides/getting-started/api-keys",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Supabase"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sb_secret_",
+               "VL_CrYa2mfSvAVqy6fvK9W_HlvenKrJ"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sb_secret_",
+               "pMDGC79_vCqdEtbSxSP0XI-ybh-FPU7"
+            ],
+            [
+               "sb_secret_",
+               "XuFr_jIRww5LioLFRUEw_Udfgp6gI"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Vercel Personal Access Token",
+      "Regex": "^(vcp_[A-Za-z0-9]{20,64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://vercel.com/changelog/new-token-formats-and-secret-scanning",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Vercel"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "vcp_",
+               "oQAe8hAGkoNGfS3UFoQNLiFH7XmaAwL8ltLsf8SV"
+            ]
+         ],
+         "Invalid": [
+            [
+               "vcp_",
+               "cSDeLpq40L6U"
+            ],
+            [
+               "vcx_",
+               "lCdcqKKHGag2L6AMV70WXtsUvQjuU2H5ZvW10PAa"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Langfuse Secret Key",
+      "Regex": "^(sk-lf-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://github.com/langfuse/langfuse/blob/main/packages/shared/src/server/auth/apiKeys.ts",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Langfuse",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sk-lf-",
+               "2db69d92-199e-47ff-916f-1c2d452762b7"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sk-lf-",
+               "8039ffcc-9506-4520-abdf-eb24add4181"
+            ],
+            [
+               "sk-lf-",
+               "B2D14824-02EF-46C5-A6F5-06B0009FA7BB"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Tavily API Key",
+      "Regex": "^(tvly-[A-Za-z0-9-]{20,64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Tavily",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "tvly-",
+               "1JhLx5eMICArUJHQhY4qkPasiU6QCKlW"
+            ],
+            [
+               "tvly-",
+               "dev-r7XyWSjmrpIkbnBu9vl6vC7wCy81wq7n"
+            ]
+         ],
+         "Invalid": [
+            [
+               "tvly-",
+               "Vwu5Pmi72y"
+            ],
+            [
+               "tvly_",
+               "3SRXIqUPmdfSDgkael5WH6XqKOfYrMZW"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Firecrawl API Key",
+      "Regex": "^(fc-[0-9a-f]{32})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://github.com/firecrawl/firecrawl/blob/main/apps/api/src/lib/parseApi.ts",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Firecrawl",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "fc-",
+               "60b3a96552a94336b8dd10f4e02a5dbc"
+            ]
+         ],
+         "Invalid": [
+            [
+               "fc-",
+               "79113bd769ab4dcf8be32f9f5a0c5c4"
+            ],
+            [
+               "fc-",
+               "7AADE4EA45684188ACD006904A8EBB8C"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Browserbase API Key",
+      "Regex": "^(bb_live_[A-Za-z0-9_-]{20,64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://github.com/browserbase/stagehand/blob/main/packages/cli/README.md",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Browserbase",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "bb_live_",
+               "JhqXqFhA3pd-AckLoxqlUgQCBzs"
+            ]
+         ],
+         "Invalid": [
+            [
+               "bb_live_",
+               "ikWV1bv0cq"
+            ],
+            [
+               "bb_test_",
+               "Ec6u1ChvZqVdFFzQ4kWy8rEHfoX"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "E2B API Key",
+      "Regex": "^(e2b_[0-9a-f]{40})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://github.com/e2b-dev/infra/blob/main/packages/shared/pkg/keys/key.go",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "E2B",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "e2b_",
+               "ce640e02a85f7753a0fcad3579dcf6c8eb4c1559"
+            ]
+         ],
+         "Invalid": [
+            [
+               "e2b_",
+               "910d56c26b8693e374368d3ae47815080c5720e"
+            ],
+            [
+               "e2b_",
+               "230478386B2D04190B2EA4D574240E90638CD22A"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Cerebras API Key",
+      "Regex": "^(csk[-_][A-Za-z0-9]{48})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://github.com/Cerebras/vscode-cerebras-chat/blob/main/src/provider.ts",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Cerebras",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "csk-",
+               "3s1g08ftg1ep35wlk4tqfngw22u3ckzjp8y0ya4aq5lfy46w"
+            ]
+         ],
+         "Invalid": [
+            [
+               "csk-",
+               "z6umr51pnwrp4sfnqq01p07mnlaoq12id8y9zmfblmf5tf9"
+            ],
+            [
+               "csk.",
+               "u4odgneg7ysv0tvdplmgfo8zty6gnvisf1c9tacderqagowk"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Together AI API Key",
+      "Regex": "^(tg[op]_v1_[A-Za-z0-9_-]{20,128})$",
+      "plural_name": false,
+      "Description": "An organization (tgo_v1_) or project (tgp_v1_) API key of Together AI.",
+      "Rarity": 1,
+      "URL": "https://docs.together.ai/docs/administration/api-keys",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Together AI",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "tgp_v1_",
+               "dUD_LIAVvkM23AD-sGNk91uEPu4Ka1Lb1ftaKe9-Ndu"
+            ],
+            [
+               "tgo_v1_",
+               "-bQgCfugQMZNA3pIRTdZmEZyKhPypIZ8VissuADEFX5"
+            ]
+         ],
+         "Invalid": [
+            [
+               "tgp_v1_",
+               "CYOUIkzZR8"
+            ],
+            [
+               "tgx_v1_",
+               "6NBtr0XaR5rODBopVukwB2Ctan0MTs8AVA8BJ0lQENX"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Axiom API Token",
+      "Regex": "^(xaat-[A-Za-z0-9-]{20,64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://github.com/axiomhq/axiom-py/blob/main/src/axiom_py/util.py",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Axiom"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "xaat-",
+               "5e23263a-14a1-4ed4-a255-e40727dabc1e"
+            ]
+         ],
+         "Invalid": [
+            [
+               "xaat-",
+               "F2P0eFTrR4"
+            ],
+            [
+               "xaat_",
+               "90752ddd-1d54-4212-ac6a-2e26ddd53535"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Axiom Personal Access Token",
+      "Regex": "^(xapt-[A-Za-z0-9-]{20,64})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 1,
+      "URL": "https://github.com/axiomhq/axiom-py/blob/main/src/axiom_py/util.py",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Axiom"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "xapt-",
+               "621cb955-22c6-4a4a-8512-20956aea82ec"
+            ]
+         ],
+         "Invalid": [
+            [
+               "xapt-",
+               "VTg8yet6k2"
+            ],
+            [
+               "xapt_",
+               "177995a4-0a68-4cc1-a9b8-7b6ec67f8bf6"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Honeycomb Ingest Key",
+      "Regex": "^(hc[a-z]i[kc]_[a-z0-9]{58})$",
+      "plural_name": false,
+      "Description": "A key that sends events to Honeycomb.",
+      "Rarity": 1,
+      "URL": "https://github.com/honeycombio/libhoney-go/blob/main/libhoney.go",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Honeycomb"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "hcaik_",
+               "xer7hdm0xldvwngrxesn08dkzekuu5bu56g7fjdjyic8qwk1dudgj77572"
+            ],
+            [
+               "hcxik_",
+               "wvbz0p42rzmcmu1f9vjgsxj6pv0wymhr2wpmw1tv6ohoowh783zkqm1taz"
+            ]
+         ],
+         "Invalid": [
+            [
+               "hcaik_",
+               "da40ilrux8qub418rlyg1m0ss3ppi2t4s7fr7nijqn6pu2ktggmmv4e53"
+            ],
+            [
+               "hcaik_",
+               "HNBTQBLLQFTMEGFIENRDVOSDACYKLPWXCOLXHMSZOOXSKXHSVPOYAVHZOL"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Polar Organization Access Token",
+      "Regex": "^(polar_oat_[A-Za-z0-9]{43})$",
+      "plural_name": false,
+      "Description": "An access token of a Polar organization. Its last 6 characters are a CRC32 checksum of the 37 before them.",
+      "Rarity": 1,
+      "URL": "https://docs.polar.sh/integrate/oat",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Polar"
+      ],
+      "Validator": "polar-crc32",
+      "Examples": {
+         "Valid": [
+            [
+               "polar_oat_",
+               "038WZHZVkHzrQ0sRc3kE6dvVq3W5GZQ7gWEb80skVUO"
+            ],
+            [
+               "polar_oat_",
+               "LMTWgnJCrIsr1OaXZppVjDhGFa6WNCG46jdcp0TRH2O"
+            ]
+         ],
+         "Invalid": [
+            [
+               "polar_oat_",
+               "smuoNGYmqYEIWmSnlWjyTqBLC8vTYhzyMpLVw3jGH32"
+            ],
+            [
+               "polar_oat_",
+               "XeoYRkMw4qK2FtRJLTIS4GJWxQK6sBpHuF8Dy1NbkN"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Bitwarden Secrets Manager Access Token",
+      "Regex": "^(0\\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.[A-Za-z0-9]{20,64}:[A-Za-z0-9+/]{22}==)$",
+      "plural_name": false,
+      "Description": "An access token of a Bitwarden Secrets Manager machine account: version 0, the key's UUID, the client secret and Base64 of a 16 byte encryption key seed.",
+      "Rarity": 1,
+      "URL": "https://bitwarden.com/help/access-tokens/",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Bitwarden"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "0.64957001-3cf9-4797-8eb4-6f7d7de7ab8b.",
+               "tsZn3jS6m6j66iwUGr5cvR1ouQtjEG:phBy/+ywG7RlPD7CFBsJ0w=="
+            ]
+         ],
+         "Invalid": [
+            [
+               "1.08c11ff4-0998-4cdc-8adc-833bbcf29dda.",
+               "fUqfhC2RGeKsOlybRod7ujtMBb3NwI:oHEn7BaxTXo134NYMbk97Q=="
+            ],
+            [
+               "0.2ec775ff-f4ce-4384-8dc9-d16d0e3731b3.",
+               "Bv2rguBQI4YmhSOa2BI5XlrdJwimPs:AQxEmDMRLbIRw3eqrEDVFQ"
+            ]
+         ]
+      }
+   },
+   {
       "Name": "Azure Entra ID Client Secret",
       "Alternative Names": [
          "Azure AD Client Secret"
@@ -5591,6 +6479,71 @@
       }
    },
    {
+      "Name": "Supabase Publishable Key",
+      "Regex": "^(sb_publishable_[A-Za-z0-9_-]{22}_[A-Za-z0-9_-]{8})$",
+      "plural_name": false,
+      "Description": "A publishable API key of a Supabase project, safe to ship in a browser or app.",
+      "Rarity": 0.8,
+      "URL": "https://supabase.com/docs/guides/getting-started/api-keys",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Supabase"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "sb_publishable_",
+               "FEu4z6o91h1PQi3Iw4PW8H_Sw0YO9VA"
+            ]
+         ],
+         "Invalid": [
+            [
+               "sb_publishable_",
+               "CYi2i2yVA9egx2WDKsuGhR-vFMfyO2o"
+            ],
+            [
+               "sb_publishable_",
+               "5tuHpGZKdaibfzY-9BrN_jP6bGBPH"
+            ]
+         ]
+      }
+   },
+   {
+      "Name": "Langfuse Public Key",
+      "Regex": "^(pk-lf-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$",
+      "plural_name": false,
+      "Description": null,
+      "Rarity": 0.8,
+      "URL": "https://github.com/langfuse/langfuse/blob/main/packages/shared/src/server/auth/apiKeys.ts",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Langfuse",
+         "AI"
+      ],
+      "Examples": {
+         "Valid": [
+            [
+               "pk-lf-",
+               "fd5bc652-2f0a-46ff-bb84-4f5e6b9f5b8e"
+            ]
+         ],
+         "Invalid": [
+            [
+               "pk-lf-",
+               "849c82ec-9346-4594-9194-1380105952d"
+            ],
+            [
+               "pk-lf-",
+               "80BEB660-3669-4854-9A7F-950098B18F31"
+            ]
+         ]
+      }
+   },
+   {
       "Name": "Anypoint Platform Client ID",
       "Regex": "^(([0-9a-z]{8}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{12}))$",
       "plural_name": false,
@@ -5686,6 +6639,29 @@
          ],
          "Invalid": [
             "43756"
+         ]
+      }
+   },
+   {
+      "Name": "Kubernetes Bootstrap Token",
+      "Regex": "^([a-z0-9]{6}\\.[a-z0-9]{16})$",
+      "plural_name": false,
+      "Description": "A bearer token that new nodes use to join a Kubernetes cluster (kubeadm join --token): a 6 character token ID, a dot and a 16 character secret.",
+      "Rarity": 0.3,
+      "URL": "https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/",
+      "Tags": [
+         "Credentials",
+         "API Keys",
+         "Bug Bounty",
+         "Kubernetes"
+      ],
+      "Examples": {
+         "Valid": [
+            "b7sr9r.zsejkcgwh78u32ll"
+         ],
+         "Invalid": [
+            "rpw8kf.iobgpban3pao1ve",
+            "Abcdef.1sxucw7qm039ygz0"
          ]
       }
    }
