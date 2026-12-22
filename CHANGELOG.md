@@ -174,6 +174,8 @@ It knows 504 formats; pyWhat 5.1.0 knew 139.
 - `--json` output is valid JSON on one line, without progress bars in it (#284).
 - API key regexes caught by new tests (#283); Google Client ID (#246); Bitcoin addresses with a
   wrong checksum are filtered out (#285).
+- Nano addresses: `v`, which Nano's alphabet doesn't have, no longer matches. The entry is now named
+  `Nano (XNO) Wallet Address` and links to a live explorer (#333, by @dhyabi2).
 
 ### Data and licences
 

@@ -1749,15 +1749,16 @@
       }
    },
    {
-      "Name": "Nano (NANO) Wallet Address",
+      "Name": "Nano (XNO) Wallet Address",
       "Alternative Names": [
-         "Nano Wallet"
+         "Nano Wallet",
+         "XNO Wallet"
       ],
-      "Regex": "^((nano|xrb)_[13]{1}[1a-km-z3-9]{59})$",
+      "Regex": "^((nano|xrb)_[13][13-9a-km-uw-z]{59})$",
       "plural_name": false,
       "Description": null,
       "Rarity": 1,
-      "URL": "https://nanocrawler.cc/explorer/account/",
+      "URL": "https://blocklattice.io/account/",
       "Tags": [
          "Finance",
          "Cryptocurrency Wallet",
@@ -1766,9 +1767,16 @@
       ],
       "Examples": {
          "Valid": [
-            "nano_1c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5ymn"
+            "nano_1c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5ymn",
+            "xrb_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"
          ],
-         "Invalid": []
+         "Invalid": [
+            "nano_1c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5yvn",
+            "nano_1c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5y0n",
+            "nano_2c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5ymn",
+            "nano_1c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5ym",
+            "xno_1c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5ymn"
+         ]
       }
    },
    {
