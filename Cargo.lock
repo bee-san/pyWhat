@@ -627,7 +627,7 @@ dependencies = [
 
 [[package]]
 name = "pywhat"
-version = "6.0.0-alpha.2"
+version = "6.0.0-alpha.3"
 dependencies = [
  "aho-corasick",
  "anstyle-query",
@@ -653,7 +653,7 @@ dependencies = [
 
 [[package]]
 name = "pywhat-py"
-version = "6.0.0-alpha.2"
+version = "6.0.0-alpha.3"
 dependencies = [
  "pyo3",
  "pywhat",

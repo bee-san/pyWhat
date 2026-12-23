@@ -1,5 +1,16 @@
 # Changelog
 
+## 6.0.0-alpha.3 (2026-12-23)
+
+- 91 new regexes, so pyWhat knows 504 formats: 15 for cryptocurrencies (#332), 19 for IDs with
+  check digits, such as IMEI, VIN, ISIN and national ID numbers (#334), 29 for prefixed API
+  tokens (#335), and 28 for URIs, network paths and links (#336). "Added" below lists them.
+- 23 new validators check the checksums and check digits of those formats.
+- Nano addresses: `v`, which Nano's alphabet doesn't have, no longer matches. The entry is now
+  named `Nano (XNO) Wallet Address` (#333, by @dhyabi2).
+- The ISBN-13 regex no longer matches ISMNs (979-0) (#334), and Doppler personal tokens match 40
+  to 44 characters (#335).
+
 ## 6.0.0-alpha.2 (2026-12-20)
 
 - `--verify` checks 45 more services, not only Google API keys (#325).
@@ -9,8 +20,8 @@
 
 ## 6.0.0 (unreleased)
 
-The alphas, 6.0.0-alpha.1 and 6.0.0-alpha.2, are on crates.io (2026-12-20) with everything
-below; 6.0.0a1 on PyPI will be the same commit. docs/releasing.md says how pyWhat is released.
+The alphas, 6.0.0-alpha.1 to 6.0.0-alpha.3, are on crates.io; the last one has everything below.
+They aren't on PyPI yet. docs/releasing.md says how pyWhat is released.
 
 pyWhat 6 is written in Rust: the crate `pywhat` is the search, the filters, the processors and
 the `pywhat` and `what` commands, with the same options and output, several times faster. The
