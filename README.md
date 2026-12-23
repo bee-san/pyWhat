@@ -32,7 +32,7 @@ From pyWhat 6, `What` is written in Rust, and the `pywhat` crate installs the sa
 
 ```$ cargo install pywhat```
 
-pyWhat 6 is in alpha: try it with `cargo install pywhat --version 6.0.0-alpha.2` ([crates.io](https://crates.io/crates/pywhat/6.0.0-alpha.2)). `pip3 install --pre pywhat` will get it once it is on PyPI too.
+pyWhat 6 is in alpha: try it with `cargo install pywhat --version 6.0.0-alpha.3` ([crates.io](https://crates.io/crates/pywhat/6.0.0-alpha.3)). `pip3 install --pre pywhat` will get it once it is on PyPI too.
 
 ## 🔨 On Mac?
 
