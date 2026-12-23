@@ -6338,7 +6338,8 @@
          "API Keys",
          "Bug Bounty",
          "Azure",
-         "Microsoft"
+         "Microsoft",
+         "Charset Only"
       ],
       "Examples": {
          "Valid": [

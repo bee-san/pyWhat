@@ -2,8 +2,9 @@
 //! long it is. Matches of them say little: decoder output and random strings match them.
 //!
 //! A regex is "Charset Only" when random strings over one of nine common alphabets (digits,
-//! hex, HEX, lower, upper, alphanumeric, Base64, Base64url, Base58), of the right length, match
-//! the whole of it more than 1 time in 1,000 (THRESHOLD), counting its checksum: a Luhn check
+//! hex, HEX, lower, upper, alphanumeric, Base64, Base64url, Base58), of the right length, or
+//! Base64 ended by its `=` or `==` padding, as encoded text is (PADDINGS), match the whole of
+//! it more than 1 time in 1,000 (THRESHOLD), counting its checksum: a Luhn check
 //! passes 1 in 10 random numbers, Base58Check 1 in 2^32. The chance is computed exactly, from
 //! the regex's DFA: for every length up to 200 (or 50 past the regex's shortest match), the
 //! share of the strings of that length that end in a match state. Regexes the DFA can't be built for are in `BY_HAND`, with a reason.
@@ -41,6 +42,22 @@ const ALPHABETS: [(&str, &str); 9] = [
     (
         "Base58",
         "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz",
+    ),
+];
+
+/// Base64 padding: the Base64 of a number of bytes that isn't a multiple of 3 ends in one or
+/// two `=`, so `^[A-Za-z0-9]{86}==$` matches the Base64 of 64 random bytes 1 time in 15 (all
+/// of its 86 characters but `+` and `/`), which random Base64 strings almost never are.
+const PADDINGS: [(&str, &str, &[u8]); 2] = [
+    (
+        "Base64 and =",
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+        b"=",
+    ),
+    (
+        "Base64 and ==",
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+        b"==",
     ),
 ];
 
@@ -97,9 +114,20 @@ const AREAS_BY_HAND: &[(&str, bool, &str)] = &[
     // --- end social ---
 ];
 
-/// The chance that random strings over `alphabet` of each length up to `max_length` match
-/// all of the DFA.
-fn chances(dfa: &dense::DFA<Vec<u32>>, alphabet: &[u8], max_length: usize) -> Vec<f64> {
+/// The chance that random strings over `alphabet` of each length up to `max_length`, and
+/// then `suffix`, match all of the DFA. The lengths are without the suffix.
+fn chances(
+    dfa: &dense::DFA<Vec<u32>>,
+    alphabet: &[u8],
+    max_length: usize,
+    suffix: &[u8],
+) -> Vec<f64> {
+    let matches = |state: StateID| {
+        let end = suffix
+            .iter()
+            .fold(state, |state, &byte| dfa.next_state(state, byte));
+        dfa.is_match_state(dfa.next_eoi_state(end))
+    };
     let start = dfa
         .start_state_forward(&Input::new("").anchored(Anchored::Yes))
         .expect("anchored start state");
@@ -110,7 +138,7 @@ fn chances(dfa: &dense::DFA<Vec<u32>>, alphabet: &[u8], max_length: usize) -> Ve
         out.push(
             states
                 .iter()
-                .filter(|(state, _)| dfa.is_match_state(dfa.next_eoi_state(**state)))
+                .filter(|(state, _)| matches(**state))
                 .map(|(_, chance)| chance)
                 .sum(),
         );
@@ -255,13 +283,18 @@ fn weakness(entry: &pywhat::RegexEntry) -> Result<(f64, String), String> {
         (entry.name == "Bitcoin (\u{20bf}) Wallet Address").then_some("base58check"),
     );
     let mut best = (0.0, String::from("nothing matches"));
-    for (name, alphabet) in ALPHABETS {
+    let samples = ALPHABETS
+        .iter()
+        .map(|&(name, alphabet)| (name, alphabet, &b""[..]))
+        .chain(PADDINGS);
+    for (name, alphabet, suffix) in samples {
         let factor = validator_factor(validator, alphabet);
-        for (length, chance) in chances(&dfa, alphabet.as_bytes(), max_length)
+        for (length, chance) in chances(&dfa, alphabet.as_bytes(), max_length, suffix)
             .iter()
             .enumerate()
         {
             if chance * factor > best.0 {
+                let length = length + suffix.len();
                 best = (chance * factor, format!("{name}, length {length}"));
             }
         }

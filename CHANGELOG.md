@@ -165,6 +165,9 @@ It knows 504 formats; pyWhat 5.1.0 knew 139.
 
 ### Fixed (since 5.1.0)
 
+- The Azure Cosmos DB Key regex is tagged `Charset Only`: the Base64 of any 64 bytes without
+  `+` or `/` matched it, so Ciphey stopped at encoded text. `tests/charset_only.rs` now samples
+  Base64 with its `=` padding too (#291).
 - File signatures are identified from the contents rather than the file name (#294), and read
   completely (#296).
 - Recursive results keep their nested paths (#295), and directory names are literal paths, not

@@ -146,9 +146,9 @@ regexes with a rarity of 0.1 or more by default.
 ## The "Charset Only" tag
 
 `tests/charset_only.rs` computes, from each regex's DFA, the largest share of random strings of
-nine alphabets (digits, hex, HEX, lower, upper, alphanumeric, Base64, Base64url, Base58) and of
-every length up to 200 (or 50 past the regex's shortest match, if that is longer) that match it,
-after its checksum. A regex that more than 1 in 1,000 of
+nine alphabets (digits, hex, HEX, lower, upper, alphanumeric, Base64, Base64url, Base58), and of
+Base64 ended by `=` or `==` padding as encoded text is, of every length up to 200 (or 50 past the
+regex's shortest match, if that is longer) that match it, after its checksum. A regex that more than 1 in 1,000 of
 them match has to have the tag `Charset Only`, and only those may have it. When the test fails,
 it says which regex needs the tag added or removed. Ciphey ignores these regexes when it asks
 whether a whole text is a known format, and `pywhat --exclude "Charset Only"` leaves them out.
