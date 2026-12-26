@@ -1,12 +1,12 @@
 <p align='center'>
 <img src='images/logo.png'>
-<p align="center">➡️ <a href="http://discord.skerritt.blog">Discord</a> ⬅️<br>
+<p align="center">➡️ <a href="https://characterdictionary.tokyo/discord">Discord</a> ⬅️<br>
 <i>The easiest way to identify anything</i><br>
 <code>pip3 install pywhat && pywhat --help</code>
 </p>
 
 <p align="center">
-  <a href="http://discord.skerritt.blog"><img alt="Discord" src="https://img.shields.io/discord/754001738184392704"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI - Downloads" src="https://pepy.tech/badge/pywhat/month"></a>  <a href="https://twitter.com/bee_sec_san"><img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/bee_sec_san?style=social"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/pywhat"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI" src="https://img.shields.io/pypi/v/pywhat"></a> <a href="https://crates.io/crates/pywhat"><img alt="Crates.io" src="https://img.shields.io/crates/v/pywhat"></a>
+  <a href="https://characterdictionary.tokyo/discord"><img alt="Discord" src="https://img.shields.io/discord/754001738184392704"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI - Downloads" src="https://pepy.tech/badge/pywhat/month"></a>  <a href="https://twitter.com/bee_sec_san"><img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/bee_sec_san?style=social"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/pywhat"></a> <a href="https://pypi.org/project/pywhat/"><img alt="PyPI" src="https://img.shields.io/pypi/v/pywhat"></a> <a href="https://crates.io/crates/pywhat"><img alt="Crates.io" src="https://img.shields.io/crates/v/pywhat"></a>
 </p>
 <hr>
 
@@ -280,7 +280,7 @@ Not sure which rarity to give your regex? `cargo xtask rarity-score 'REGEX'` est
 Every regex needs examples in `regex.json`, which are run as tests. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add fake API keys as examples.
 
 We ask contributors to join the Discord for quicker discussions, but it's not needed:
-<a href="http://discord.skerritt.blog"><img alt="Discord" src="https://img.shields.io/discord/754001738184392704"></a>
+<a href="https://characterdictionary.tokyo/discord"><img alt="Discord" src="https://img.shields.io/discord/754001738184392704"></a>
 
 # 🙏 Thanks
 
