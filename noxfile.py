@@ -5,7 +5,8 @@ import nox
 from nox.sessions import Session
 
 nox.options.sessions = ["tests"]
-if environ.get("CI", None) == "true":
+# One upload is enough, and codecov is only in requirements.txt for Python 3.10 and newer
+if environ.get("CI", None) == "true" and environ.get("PYTHON") == "3.10":
     nox.options.sessions.append("coverage")
 
 

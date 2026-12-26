@@ -20,5 +20,6 @@ black==23.12.1
 isort==5.13.2
 mypy==1.14.1
 
-# The upload of the coverage (the "coverage" session, on CI)
-codecov
+# The upload of the coverage (the "coverage" session, on CI). Only on Python 3.10 and newer:
+# older ones have no fixed version of urllib3 and requests, which it brings in.
+codecov ; python_version >= "3.10"
