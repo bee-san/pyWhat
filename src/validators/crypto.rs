@@ -27,6 +27,10 @@
 //!   the 4 byte BLAKE2b hash of the protocol byte and the payload. 1 in 2^32 random strings pass.
 //! * `avalanche-address`: an X-Chain or P-Chain address: a chain alias, `-`, and Bech32 as in
 //!   `bech32`. 1 in 2^30 random strings pass.
+//! * `nano-address`: a Nano (XNO) account (its regex is in `pywhat/Data/regex.json`), `nano_`
+//!   or the legacy `xrb_`, then 60 characters of Nano's Base32 alphabet: 4 zero bits, a 32 byte
+//!   public key and the 5 byte BLAKE2b hash of the key, bytes reversed. 1 in 2^40 random
+//!   strings pass.
 //! * `ipfs-cid`: an IPFS CID of a SHA-256 multihash: CIDv0 (Base58 of 0x12 0x20 and 32 bytes)
 //!   or CIDv1 (`b`, then Base32 of 0x01, the dag-pb or raw codec, 0x12 0x20 and 32 bytes). There
 //!   is no checksum; about 1 in 3 random CIDv0-shaped strings decode to the right bytes.
@@ -48,6 +52,7 @@ pub(super) const VALIDATORS: super::Table = &[
     ("zcash-transparent-address", zcash_transparent_address),
     ("filecoin-address", filecoin_address),
     ("avalanche-address", avalanche_address),
+    ("nano-address", nano_address),
     ("ipfs-cid", ipfs_cid),
 ];
 
@@ -336,6 +341,42 @@ pub fn ipfs_cid(text: &str) -> bool {
         })
 }
 
+/// Nano's Base32 alphabet: no `0`, `2`, `l` or `v`.
+const NANO_ALPHABET: &[u8] = b"13456789abcdefghijkmnopqrstuwxyz";
+
+/// Whether `text` is a Nano account (`nano_` or `xrb_`) whose last 8 characters are the
+/// checksum of its public key.
+pub fn nano_address(text: &str) -> bool {
+    let Some(encoded) = text
+        .strip_prefix("nano_")
+        .or_else(|| text.strip_prefix("xrb_"))
+    else {
+        return false;
+    };
+    // 300 bits, of which the first 4 are padding: the first character is `1` or `3`
+    if encoded.len() != 60 || !matches!(encoded.as_bytes()[0], b'1' | b'3') {
+        return false;
+    }
+    let mut decoded = Vec::with_capacity(37);
+    let mut acc: u32 = 0;
+    let mut bits = -4;
+    for b in encoded.bytes() {
+        let Some(value) = NANO_ALPHABET.iter().position(|&c| c == b) else {
+            return false;
+        };
+        acc = (acc << 5) | value as u32;
+        bits += 5;
+        if bits >= 8 {
+            bits -= 8;
+            decoded.push((acc >> bits) as u8);
+            acc &= (1 << bits) - 1;
+        }
+    }
+    let mut checksum = blake2b(&decoded[..32], 5);
+    checksum.reverse();
+    checksum == decoded[32..]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -569,5 +610,38 @@ mod tests {
         ));
         assert!(!ipfs_cid("QmbWqxBEKC3P8tqsKc98xmWNzrzDtRLMiMPL8wBuTGsMn"));
         assert!(!ipfs_cid("Qm"));
+    }
+
+    #[test]
+    fn nano_addresses() {
+        // The genesis account, the same as `xrb_`, the burn address, the regex's example
+        assert!(nano_address(
+            "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"
+        ));
+        assert!(nano_address(
+            "xrb_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"
+        ));
+        assert!(nano_address(
+            "nano_1111111111111111111111111111111111111111111111111111hifc8npp"
+        ));
+        assert!(nano_address(
+            "nano_1c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5ymn"
+        ));
+        // a wrong checksum, a changed key, padding that isn't 0, too short, another prefix
+        assert!(!nano_address(
+            "nano_1c46rz7xnk98ozhzdjq7thwty844sgnqxk9496yysit1bnio1rcdzshc5ymm"
+        ));
+        assert!(!nano_address(
+            "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm737xtoncuohr3"
+        ));
+        assert!(!nano_address(
+            "nano_4t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"
+        ));
+        assert!(!nano_address(
+            "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr"
+        ));
+        assert!(!nano_address(
+            "xno_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"
+        ));
     }
 }

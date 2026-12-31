@@ -201,6 +201,8 @@ fn area_validator_factor(validator: &str, alphabet: &str) -> Option<f64> {
             Some(2f64.powi(-32))
         }
         "avalanche-address" => Some(2f64.powi(-30)),
+        // a 5 byte BLAKE2b checksum
+        "nano-address" => Some(2f64.powi(-40)),
         // no checksum: the regexes' prefixes have to do it
         "ipfs-cid" => Some(1.0),
         // --- end crypto ---
