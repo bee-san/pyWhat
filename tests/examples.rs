@@ -41,6 +41,50 @@ fn valid_examples_match() {
     assert!(checked > 400, "{checked}");
 }
 
+/// The regexes whose boundaryless form doesn't match all of every valid example.
+const CUT_WITHOUT_BOUNDARIES: &[&str] = &[
+    // The key can have spaces and slashes, so without `$` nothing says where it ends
+    "Amazon Web Services Simple Storage (AWS S3) Internal URL",
+];
+
+/// Without `^` and `$`, the first alternative that fits wins, even if a later one matches
+/// more, so the longest one has to come first. Matches that were cut are wrong, and fail
+/// their checksum.
+#[test]
+fn valid_examples_are_not_cut_in_boundaryless_mode() {
+    let whole = identifier();
+    let boundaryless = identifier().with_boundaryless_filter(Filter::default());
+    let matched = |identifier: &Identifier, name: &str, example: &str| -> Vec<String> {
+        identifier
+            .identify(example)
+            .into_iter()
+            .filter(|found| found.regex.name == name)
+            .map(|found| found.matched)
+            .collect()
+    };
+    let mut cut = Vec::new();
+    for entry in regexes() {
+        for example in &entry.valid_examples {
+            // Some examples are found by another regex with a longer name
+            if !matched(&whole, &entry.name, example).contains(example) {
+                continue;
+            }
+            let found = matched(&boundaryless, &entry.name, example);
+            if !found.contains(example) {
+                cut.push((entry.name.as_str(), format!("{example:?} as {found:?}")));
+            }
+        }
+    }
+    for name in CUT_WITHOUT_BOUNDARIES {
+        assert!(
+            cut.iter().any(|(cut, _)| cut == name),
+            "{name} isn't cut any more: remove it from CUT_WITHOUT_BOUNDARIES"
+        );
+    }
+    cut.retain(|(name, _)| !CUT_WITHOUT_BOUNDARIES.contains(name));
+    assert!(cut.is_empty(), "valid examples cut short:\n{cut:#?}");
+}
+
 #[test]
 fn invalid_examples_do_not_match() {
     let identifier = identifier();

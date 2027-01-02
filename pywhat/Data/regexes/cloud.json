@@ -136,8 +136,8 @@
          "GitLab PAT"
       ],
       "Regex": [
-         "^(glpat-[A-Za-z0-9_-]{20})$",
-         "^(glpat-[A-Za-z0-9_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7})$"
+         "^(glpat-[A-Za-z0-9_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7})$",
+         "^(glpat-[A-Za-z0-9_-]{20})$"
       ],
       "plural_name": false,
       "Description": null,
@@ -207,8 +207,8 @@
    {
       "Name": "GitLab Runner Authentication Token",
       "Regex": [
-         "^(glrt-[A-Za-z0-9_-]{20})$",
-         "^(glrt-t[0-9]_[A-Za-z0-9_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7})$"
+         "^(glrt-t[0-9]_[A-Za-z0-9_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7})$",
+         "^(glrt-[A-Za-z0-9_-]{20})$"
       ],
       "plural_name": false,
       "Description": null,
