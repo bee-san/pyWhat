@@ -513,7 +513,7 @@
    },
    {
       "Name": "Kaspa (KAS) Wallet Address",
-      "Regex": "^(kaspa:(?:[qp][02-9ac-hj-np-z]{60}|q[02-9ac-hj-np-z]{62}))$",
+      "Regex": "^(kaspa:(?:q[02-9ac-hj-np-z]{62}|[qp][02-9ac-hj-np-z]{60}))$",
       "Validator": "cashaddr",
       "plural_name": false,
       "Description": "A Kaspa address: the prefix kaspa, a colon, and a version byte, a public key or script hash, and an 8 character checksum in the CashAddr encoding.",

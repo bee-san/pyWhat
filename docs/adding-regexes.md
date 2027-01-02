@@ -74,6 +74,9 @@ every new regex has to pass. The tests check most of it.
     say why in the pull request. If `tests/charset_only.rs` can't build its DFA, decide the tag
     in your area's block of `AREAS_BY_HAND` there, with a reason.
   - No nested quantifiers that can backtrack a lot, such as `(a+)+`.
+- **Put the longest alternative first**, in `a|b` and in a list of regexes. The CLI searches
+  without `^` and `$` by default, and then the first alternative that fits wins:
+  `[0-9a-f]{8}|[0-9a-f]{17}` only finds the first 8 of 17 characters.
 - **Make it specific.** A regex that only checks which characters a text has and how long it
   is (`[0-9a-f]{40}`) matches every SHA-1 hash, and Ciphey and other tools run pyWhat on
   decoder output. Anchor it on what the format really has: a literal prefix (`ghp_`, `xoxb-`),

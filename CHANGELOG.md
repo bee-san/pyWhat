@@ -176,6 +176,9 @@ It knows 504 formats; pyWhat 5.1.0 knew 139.
 
 ### Fixed (since 5.1.0)
 
+- Without boundaries, which is the CLI's default, IPv6 addresses, EC2 instance IDs and routable GitLab
+  tokens are no longer cut short (`2001:4860:4860::8888` was found as `2001:4860:4860::`), and
+  62-character Kaspa addresses and 18 and 19 digit Solo and Switch cards are found.
 - The Azure Cosmos DB Key regex is tagged `Charset Only`: the Base64 of any 64 bytes without
   `+` or `/` matched it, so Ciphey stopped at encoded text. `tests/charset_only.rs` now samples
   Base64 with its `=` padding too (#291).
